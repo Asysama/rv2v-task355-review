@@ -1,0 +1,1879 @@
+{
+  "schema_version": "rv2v-stage-evidence/2",
+  "workflow": "engineering-workflow/3.5.0",
+  "stage": "gate-b",
+  "work_type": "pipeline",
+  "human_evaluator_login": "yilan-zhang",
+  "task": {
+    "id": "Task_355",
+    "name": "reference_guided_isolated_sign_word_caption_overlay",
+    "root": "pipelines/not_ready/Task_355_reference_guided_isolated_sign_word_caption_overlay_data-pipeline"
+  },
+  "pull_request": {
+    "repository": "hipo-dev/rv2v-reasoning",
+    "number": 58,
+    "base_branch": "dev",
+    "base_sha": "7291c061a39e8073e35415f68a84f8eff5599bb6",
+    "head_branch": "asysama/pipeline/task-355/gate-b",
+    "head_commit": "f240e9544338a511e3aa1b972a7ea71aba3772b7"
+  },
+  "code": {
+    "producing_commit": "f240e9544338a511e3aa1b972a7ea71aba3772b7",
+    "full_generation": {
+      "status": "not-applicable",
+      "reason": "Gate B validates a bounded formal Validation before Full generation.",
+      "commit": null,
+      "task_root": null,
+      "tree_sha256": null
+    },
+    "pipeline_name": "task355-popsign-word-caption-overlay",
+    "pipeline_version": "0.1.0",
+    "relevant_paths": [
+      "pipelines/not_ready/Task_355_reference_guided_isolated_sign_word_caption_overlay_data-pipeline"
+    ],
+    "relevant_tree_sha256": "6f77b8d9a6352ca9b3243d10af8d288adf13bd7aeb66bd7d37459d87edd701a9"
+  },
+  "data": {
+    "scope": "validation",
+    "s3_prefix": "s3://rv2v-data/validation/Task_355_reference_guided_isolated_sign_word_caption_overlay/runs/77990c45d93cdbddce2b4b346b84e87a991f113cf8b77420afb06fd3db8d566a/gate-b/",
+    "review_s3_prefix": "s3://rv2v-data/validation/Task_355_reference_guided_isolated_sign_word_caption_overlay/runs/77990c45d93cdbddce2b4b346b84e87a991f113cf8b77420afb06fd3db8d566a/gate-b/",
+    "sample_count": 8,
+    "core_object_count": 32,
+    "reference_object_count": 8,
+    "payload_object_count": 40,
+    "payload_bytes": 557602426,
+    "auxiliary_object_count": 0,
+    "review_sample_count": 8,
+    "review_reference_object_count": 8,
+    "review_payload_bytes": 557602426,
+    "expected_full_units": {
+      "count": 3000,
+      "derivation": "Frozen 50-label PopSign game/train inventory with exactly 60 deterministic clips per label."
+    },
+    "dataset_identity": null
+  },
+  "generation_run": {
+    "created_at_utc": "2026-08-27T11:23:12.145971Z",
+    "environment": {
+      "ffmpeg": "7.0.2",
+      "python": "3.12.13",
+      "tools": {
+        "imageio-ffmpeg": "0.6.0",
+        "numpy": "2.2.6",
+        "opencv-python-headless": "4.12.0.88",
+        "pillow": "12.3.0"
+      }
+    },
+    "generation_run_id": "77990c45d93cdbddce2b4b346b84e87a991f113cf8b77420afb06fd3db8d566a",
+    "identity": {
+      "arguments": [
+        "--inventory",
+        "design/2026-08-27_popsign-source-inventory.json",
+        "--raw-cache",
+        "/opt/task355-gate-b-f240e95/raw-cache",
+        "--output",
+        "/opt/task355-gate-b-f240e95/validation",
+        "--ordinals",
+        "2760",
+        "2270",
+        "1148",
+        "840",
+        "90",
+        "2913",
+        "662",
+        "1556",
+        "--workers",
+        "4",
+        "--commit",
+        "f240e9544338a511e3aa1b972a7ea71aba3772b7"
+      ],
+      "code_commit": "f240e9544338a511e3aa1b972a7ea71aba3772b7",
+      "config_sha256": "161414538cb6ad53cfbdd03315b6c23327db63cf32e8020ae36e4ef38d0a01f8",
+      "container_image_digest": null,
+      "dependency_lock_sha256": "daf489550ab52369200fe02f072c1881924e29e7b085f654bb0dd63c69ea9a06",
+      "entrypoint": "pipelines/not_ready/Task_355_reference_guided_isolated_sign_word_caption_overlay_data-pipeline/scripts/generate.py",
+      "order": "sealed-gate-b-selection-ordinal-ascending",
+      "seed": null,
+      "source_inventory_sha256": "5873fd659e19708c3d0145b13e6ae14989f730562215eb774f8deaa2b434c1c5",
+      "task_tree_sha256": "6f77b8d9a6352ca9b3243d10af8d288adf13bd7aeb66bd7d37459d87edd701a9"
+    },
+    "invocation": {
+      "command": "python pipelines/not_ready/Task_355_reference_guided_isolated_sign_word_caption_overlay_data-pipeline/scripts/generate.py --inventory design/2026-08-27_popsign-source-inventory.json --raw-cache /opt/task355-gate-b-f240e95/raw-cache --output /opt/task355-gate-b-f240e95/validation --ordinals 2760 2270 1148 840 90 2913 662 1556 --workers 4 --commit f240e9544338a511e3aa1b972a7ea71aba3772b7",
+      "config": {
+        "destination_policy": "canonical-gate-b-prefix-from-generation-run-id",
+        "formal_validation_sample_count": 8,
+        "region": "us-east-2",
+        "resume_policy": "verify-complete-skip-partial-reject",
+        "selection_file_sha256": "3aa3a778b08b476d8112701c130f9c356c48f9ca21e5092bfac5790bfbee7381",
+        "selection_ordinals": [
+          2760,
+          2270,
+          1148,
+          840,
+          90,
+          2913,
+          662,
+          1556
+        ],
+        "source_inventory_sha256": "5873fd659e19708c3d0145b13e6ae14989f730562215eb774f8deaa2b434c1c5",
+        "workers": 4
+      },
+      "credentials_mode": "environment"
+    },
+    "manifest_digest": "7bfafbe662cd19aec85e5b17488514c6a0056d87440bcf507c5bc9c0116db4ed",
+    "outputs": {
+      "core_object_count": 32,
+      "inventory_sha256": "e36a9945bc1668ab4f4e7368869ab9ef1290005d0ba6c860d2b433e2b9cf5344",
+      "inventory_uri": "s3://rv2v-data/evidence/Task_355_reference_guided_isolated_sign_word_caption_overlay/runs/77990c45d93cdbddce2b4b346b84e87a991f113cf8b77420afb06fd3db8d566a/gate-b/prepublication/readback/validation-s3-readback.json?versionId=9mkegM7xfiMD3mFHK3PZj4Iw7Gsos.h3",
+      "payload_bytes": 557602426,
+      "payload_object_count": 40,
+      "reference_object_count": 8,
+      "s3_prefix": "s3://rv2v-data/validation/Task_355_reference_guided_isolated_sign_word_caption_overlay/runs/77990c45d93cdbddce2b4b346b84e87a991f113cf8b77420afb06fd3db8d566a/gate-b/",
+      "sample_count": 8
+    },
+    "reproducibility": {
+      "audit_sha256": "3a31a488c690ec31942b6f124c20eb5e1dd39a7f126bac6affcaa14265c3feb9",
+      "audit_uri": "s3://rv2v-data/evidence/Task_355_reference_guided_isolated_sign_word_caption_overlay/runs/77990c45d93cdbddce2b4b346b84e87a991f113cf8b77420afb06fd3db8d566a/gate-b/prepublication/audit/byte-reproduction.json?versionId=SU3vlauMfexNMQkXnGdP0dPJH23JQKLc",
+      "clean_checkout_verified": true,
+      "equivalence": "byte-identical",
+      "no_overwrite_verified": true,
+      "resume_verified": true
+    },
+    "run_scope": "validation",
+    "schema_version": "rv2v-generation-run-manifest/2",
+    "sources": {
+      "inventory_sha256": "5873fd659e19708c3d0145b13e6ae14989f730562215eb774f8deaa2b434c1c5",
+      "inventory_uri": "s3://rv2v-data/evidence/Task_355_reference_guided_isolated_sign_word_caption_overlay/runs/77990c45d93cdbddce2b4b346b84e87a991f113cf8b77420afb06fd3db8d566a/gate-b/prepublication/source/2026-08-27_popsign-source-inventory.json?versionId=hG0RdfkJ2he5e0YAuekudRcu.lx0ePAx",
+      "object_count": 50,
+      "total_bytes": 129657405440,
+      "versioned": true
+    },
+    "task": {
+      "id": "Task_355",
+      "name": "reference_guided_isolated_sign_word_caption_overlay",
+      "root": "pipelines/not_ready/Task_355_reference_guided_isolated_sign_word_caption_overlay_data-pipeline"
+    },
+    "work_type": "pipeline",
+    "workflow": "engineering-workflow/3.5.0"
+  },
+  "samples": [
+    {
+      "sample_id": "Task_355_reference_guided_isolated_sign_word_caption_overlay_000002760",
+      "strata": [
+        "shortest-caption",
+        "label:up",
+        "caption-chars:2",
+        "participant-count:31",
+        "official-game-train"
+      ],
+      "selection_reason": "Shortest frozen caption",
+      "viewing_cues": [
+        "Read the complete Reference card before playback and match its word exactly to the Target caption.",
+        "Confirm Input and Target remain synchronized for the entire isolated sign.",
+        "Inspect the area above the bottom caption for any unintended scene change."
+      ],
+      "source": {
+        "dataset": "Georgia Tech PopSign ASL v1.0",
+        "sample_id": "up/4a.6001-up-2022_12_14_14_41_44.611-0.mp4",
+        "uri": "generator://signdata.cc.gatech.edu/popsign_v1_0/game/train/up.tar#4a.6001-up-2022_12_14_14_41_44.611-0.mp4"
+      },
+      "prompt": "Preserve the complete Input video, including its timing, framing, and scene. Overlay the exact English word shown in reference/word_card.png as the same readable bottom caption throughout the video. Do not add, remove, or alter anything outside that caption overlay.",
+      "metadata": {
+        "schema_version": "1.0",
+        "sample_id": "Task_355_reference_guided_isolated_sign_word_caption_overlay_000002760",
+        "task": {
+          "id": "Task_355",
+          "name": "reference_guided_isolated_sign_word_caption_overlay",
+          "modality": "rv2v"
+        },
+        "source": {
+          "dataset": "Georgia Tech PopSign ASL v1.0",
+          "split": "game/train",
+          "sample_id": "up/4a.6001-up-2022_12_14_14_41_44.611-0.mp4",
+          "uri": "generator://signdata.cc.gatech.edu/popsign_v1_0/game/train/up.tar#4a.6001-up-2022_12_14_14_41_44.611-0.mp4"
+        },
+        "media": {
+          "input": {
+            "file": "input_video.mp4",
+            "width": 1944,
+            "height": 2592,
+            "fps": 30.0,
+            "num_frames": 62
+          },
+          "target": {
+            "file": "target_video.mp4",
+            "width": 1944,
+            "height": 2592,
+            "fps": 30.0,
+            "num_frames": 62
+          }
+        },
+        "reference": {
+          "directory": "reference",
+          "assets": [
+            {
+              "path": "reference/word_card.png",
+              "mime_type": "image/png",
+              "bytes": 14440,
+              "sha256": "89a9a7916d7561b48ef5ee4eb2eeedd9cf762c9a328e5ceb69b40653c2a08002",
+              "properties": {
+                "width": 1944,
+                "height": 518
+              }
+            }
+          ]
+        },
+        "pipeline": {
+          "name": "task355-popsign-word-caption-overlay",
+          "version": "0.1.0",
+          "commit": "f240e9544338a511e3aa1b972a7ea71aba3772b7"
+        },
+        "optional": {
+          "source_inventory_sha256": "5873fd659e19708c3d0145b13e6ae14989f730562215eb774f8deaa2b434c1c5",
+          "source_catalog_sha256": "5f3eebe5edf7b03d1544c3d47760cadbdd962451fc9d7053587cc023b019889b",
+          "source_page_sha256": "52c08142b21acd73b49a78ab569cfaec0e24dce0216ebf380aaf3d4c4fab0ac8",
+          "source_tar_etag": "427957042",
+          "source_tar_content_length": 3130071040,
+          "source_original_member": "4a.6001-up-2022_12_14_14_41_44.611-0.mp4",
+          "source_preview_name": "275-up.mp4",
+          "anonymous_participant_id": "4a.6001",
+          "official_sign_slug": "up",
+          "display_label": "UP",
+          "caption_card_height": 518,
+          "input_video_sha256": "f5735177ab18d8ba0ea48bff359778e63098f76e1ef937d710f27de7f81255cd",
+          "decoded_frame_count": 62,
+          "outside_overlay_max_channel_delta": 3,
+          "changed_overlay_pixels": 62433504
+        },
+        "identity": {
+          "sample_fingerprint": "1962c267eaf03e37f8e7169b0d332f16205f6f95821b6f79b5ac2ad24a28ce7c"
+        }
+      },
+      "metadata_text": "{\n  \"schema_version\": \"1.0\",\n  \"sample_id\": \"Task_355_reference_guided_isolated_sign_word_caption_overlay_000002760\",\n  \"task\": {\n    \"id\": \"Task_355\",\n    \"name\": \"reference_guided_isolated_sign_word_caption_overlay\",\n    \"modality\": \"rv2v\"\n  },\n  \"source\": {\n    \"dataset\": \"Georgia Tech PopSign ASL v1.0\",\n    \"split\": \"game/train\",\n    \"sample_id\": \"up/4a.6001-up-2022_12_14_14_41_44.611-0.mp4\",\n    \"uri\": \"generator://signdata.cc.gatech.edu/popsign_v1_0/game/train/up.tar#4a.6001-up-2022_12_14_14_41_44.611-0.mp4\"\n  },\n  \"media\": {\n    \"input\": {\n      \"file\": \"input_video.mp4\",\n      \"width\": 1944,\n      \"height\": 2592,\n      \"fps\": 30.0,\n      \"num_frames\": 62\n    },\n    \"target\": {\n      \"file\": \"target_video.mp4\",\n      \"width\": 1944,\n      \"height\": 2592,\n      \"fps\": 30.0,\n      \"num_frames\": 62\n    }\n  },\n  \"reference\": {\n    \"directory\": \"reference\",\n    \"assets\": [\n      {\n        \"path\": \"reference/word_card.png\",\n        \"mime_type\": \"image/png\",\n        \"bytes\": 14440,\n        \"sha256\": \"89a9a7916d7561b48ef5ee4eb2eeedd9cf762c9a328e5ceb69b40653c2a08002\",\n        \"properties\": {\n          \"width\": 1944,\n          \"height\": 518\n        }\n      }\n    ]\n  },\n  \"pipeline\": {\n    \"name\": \"task355-popsign-word-caption-overlay\",\n    \"version\": \"0.1.0\",\n    \"commit\": \"f240e9544338a511e3aa1b972a7ea71aba3772b7\"\n  },\n  \"optional\": {\n    \"source_inventory_sha256\": \"5873fd659e19708c3d0145b13e6ae14989f730562215eb774f8deaa2b434c1c5\",\n    \"source_catalog_sha256\": \"5f3eebe5edf7b03d1544c3d47760cadbdd962451fc9d7053587cc023b019889b\",\n    \"source_page_sha256\": \"52c08142b21acd73b49a78ab569cfaec0e24dce0216ebf380aaf3d4c4fab0ac8\",\n    \"source_tar_etag\": \"427957042\",\n    \"source_tar_content_length\": 3130071040,\n    \"source_original_member\": \"4a.6001-up-2022_12_14_14_41_44.611-0.mp4\",\n    \"source_preview_name\": \"275-up.mp4\",\n    \"anonymous_participant_id\": \"4a.6001\",\n    \"official_sign_slug\": \"up\",\n    \"display_label\": \"UP\",\n    \"caption_card_height\": 518,\n    \"input_video_sha256\": \"f5735177ab18d8ba0ea48bff359778e63098f76e1ef937d710f27de7f81255cd\",\n    \"decoded_frame_count\": 62,\n    \"outside_overlay_max_channel_delta\": 3,\n    \"changed_overlay_pixels\": 62433504\n  },\n  \"identity\": {\n    \"sample_fingerprint\": \"1962c267eaf03e37f8e7169b0d332f16205f6f95821b6f79b5ac2ad24a28ce7c\"\n  }\n}\n",
+      "files": {
+        "input_video.mp4": {
+          "bytes": 3649857,
+          "sha256": "f5735177ab18d8ba0ea48bff359778e63098f76e1ef937d710f27de7f81255cd"
+        },
+        "target_video.mp4": {
+          "bytes": 62276074,
+          "sha256": "dc4a47a9e44fae4926aed64c4e83c85da5299449957172cc1f90190654bd5fcb"
+        },
+        "prompt.txt": {
+          "bytes": 266,
+          "sha256": "0f333a6877deca70cd48f550ac89f03a7236fdb206640db6fe1082d869c8a8d7"
+        },
+        "metadata.json": {
+          "bytes": 2302,
+          "sha256": "520794a792daad4ee6aa32cda3e57ea00426816893d0e7e30d0c367cdfba78e0"
+        }
+      },
+      "media": {
+        "input": {
+          "url": "https://github.com/Asysama/rv2v-task355-review/releases/download/gate-b-run-77990c45d93c/Task_355_reference_guided_isolated_sign_word_caption_overlay_000002760--input_video.mp4",
+          "bytes": 3649857,
+          "sha256": "f5735177ab18d8ba0ea48bff359778e63098f76e1ef937d710f27de7f81255cd",
+          "width": 1944,
+          "height": 2592,
+          "fps": 30.0,
+          "num_frames": 62
+        },
+        "target": {
+          "url": "https://github.com/Asysama/rv2v-task355-review/releases/download/gate-b-run-77990c45d93c/Task_355_reference_guided_isolated_sign_word_caption_overlay_000002760--target_video.mp4",
+          "bytes": 62276074,
+          "sha256": "dc4a47a9e44fae4926aed64c4e83c85da5299449957172cc1f90190654bd5fcb",
+          "width": 1944,
+          "height": 2592,
+          "fps": 30.0,
+          "num_frames": 62
+        }
+      },
+      "references": [
+        {
+          "path": "reference/word_card.png",
+          "mime_type": "image/png",
+          "bytes": 14440,
+          "sha256": "89a9a7916d7561b48ef5ee4eb2eeedd9cf762c9a328e5ceb69b40653c2a08002",
+          "properties": {
+            "width": 1944,
+            "height": 518
+          },
+          "url": "https://github.com/Asysama/rv2v-task355-review/releases/download/gate-b-run-77990c45d93c/Task_355_reference_guided_isolated_sign_word_caption_overlay_000002760--reference--word_card.png",
+          "presentation_kind": "image"
+        }
+      ],
+      "automated_checks": [
+        {
+          "id": "metadata-1.0",
+          "status": "PASS",
+          "summary": "Canonical Metadata 1.0 validation passed.",
+          "evidence": {
+            "schema_version": "1.0",
+            "commit": "f240e9544338a511e3aa1b972a7ea71aba3772b7"
+          }
+        },
+        {
+          "id": "full-frame-overlay",
+          "status": "PASS",
+          "summary": "Every decoded frame preserves the scene above the caption overlay.",
+          "evidence": {
+            "decoded_frames": 62,
+            "outside_overlay_max_channel_delta": 3,
+            "changed_overlay_pixels": 62433504
+          }
+        },
+        {
+          "id": "s3-exact-version-readback",
+          "status": "PASS",
+          "summary": "All five sample objects passed exact-VersionId byte readback.",
+          "evidence": {
+            "objects": 5,
+            "receipt_sha256": "e4d1ffbee7cb7d51ce3c7d757d3a8ffc08a603bfb99956a1df47f2cd7e5e0613"
+          }
+        }
+      ]
+    },
+    {
+      "sample_id": "Task_355_reference_guided_isolated_sign_word_caption_overlay_000002270",
+      "strata": [
+        "longest-caption",
+        "label:refrigerator",
+        "caption-chars:12",
+        "participant-count:17",
+        "official-game-train"
+      ],
+      "selection_reason": "Longest single-word frozen caption",
+      "viewing_cues": [
+        "Read the complete Reference card before playback and match its word exactly to the Target caption.",
+        "Confirm Input and Target remain synchronized for the entire isolated sign.",
+        "Inspect the area above the bottom caption for any unintended scene change."
+      ],
+      "source": {
+        "dataset": "Georgia Tech PopSign ASL v1.0",
+        "sample_id": "refrigerator/gtsignstudy4a.8049-refrigerator-2023_01_26_07_07_46.989-0.mp4",
+        "uri": "generator://signdata.cc.gatech.edu/popsign_v1_0/game/train/refrigerator.tar#gtsignstudy4a.8049-refrigerator-2023_01_26_07_07_46.989-0.mp4"
+      },
+      "prompt": "Preserve the complete Input video, including its timing, framing, and scene. Overlay the exact English word shown in reference/word_card.png as the same readable bottom caption throughout the video. Do not add, remove, or alter anything outside that caption overlay.",
+      "metadata": {
+        "schema_version": "1.0",
+        "sample_id": "Task_355_reference_guided_isolated_sign_word_caption_overlay_000002270",
+        "task": {
+          "id": "Task_355",
+          "name": "reference_guided_isolated_sign_word_caption_overlay",
+          "modality": "rv2v"
+        },
+        "source": {
+          "dataset": "Georgia Tech PopSign ASL v1.0",
+          "split": "game/train",
+          "sample_id": "refrigerator/gtsignstudy4a.8049-refrigerator-2023_01_26_07_07_46.989-0.mp4",
+          "uri": "generator://signdata.cc.gatech.edu/popsign_v1_0/game/train/refrigerator.tar#gtsignstudy4a.8049-refrigerator-2023_01_26_07_07_46.989-0.mp4"
+        },
+        "media": {
+          "input": {
+            "file": "input_video.mp4",
+            "width": 1944,
+            "height": 2592,
+            "fps": 120.0,
+            "num_frames": 134
+          },
+          "target": {
+            "file": "target_video.mp4",
+            "width": 1944,
+            "height": 2592,
+            "fps": 120.0,
+            "num_frames": 134
+          }
+        },
+        "reference": {
+          "directory": "reference",
+          "assets": [
+            {
+              "path": "reference/word_card.png",
+              "mime_type": "image/png",
+              "bytes": 35225,
+              "sha256": "c0689eb9dbd7da715bf993241f365f96814c894926b710e1f6a3dd60a3b0762c",
+              "properties": {
+                "width": 1944,
+                "height": 518
+              }
+            }
+          ]
+        },
+        "pipeline": {
+          "name": "task355-popsign-word-caption-overlay",
+          "version": "0.1.0",
+          "commit": "f240e9544338a511e3aa1b972a7ea71aba3772b7"
+        },
+        "optional": {
+          "source_inventory_sha256": "5873fd659e19708c3d0145b13e6ae14989f730562215eb774f8deaa2b434c1c5",
+          "source_catalog_sha256": "5f3eebe5edf7b03d1544c3d47760cadbdd962451fc9d7053587cc023b019889b",
+          "source_page_sha256": "d2ff2c71d9961f68a9ea513a08b8bef9aa0b707dea3aedb6bd0bcaa3f40eced9",
+          "source_tar_etag": "3816426826",
+          "source_tar_content_length": 1647063040,
+          "source_original_member": "gtsignstudy4a.8049-refrigerator-2023_01_26_07_07_46.989-0.mp4",
+          "source_preview_name": "60-refrigerator.mp4",
+          "anonymous_participant_id": "gtsignstudy4a.8049",
+          "official_sign_slug": "refrigerator",
+          "display_label": "REFRIGERATOR",
+          "caption_card_height": 518,
+          "input_video_sha256": "b2b8e3953227b3e234353c03e2083d228952b2c5ea64600398ee780d648eeff6",
+          "decoded_frame_count": 134,
+          "outside_overlay_max_channel_delta": 3,
+          "changed_overlay_pixels": 134936855
+        },
+        "identity": {
+          "sample_fingerprint": "06b0fa0dcc5a1e99aa0bf53dc1b3525f943cda0d86c38f55f3b38c8d559e01a9"
+        }
+      },
+      "metadata_text": "{\n  \"schema_version\": \"1.0\",\n  \"sample_id\": \"Task_355_reference_guided_isolated_sign_word_caption_overlay_000002270\",\n  \"task\": {\n    \"id\": \"Task_355\",\n    \"name\": \"reference_guided_isolated_sign_word_caption_overlay\",\n    \"modality\": \"rv2v\"\n  },\n  \"source\": {\n    \"dataset\": \"Georgia Tech PopSign ASL v1.0\",\n    \"split\": \"game/train\",\n    \"sample_id\": \"refrigerator/gtsignstudy4a.8049-refrigerator-2023_01_26_07_07_46.989-0.mp4\",\n    \"uri\": \"generator://signdata.cc.gatech.edu/popsign_v1_0/game/train/refrigerator.tar#gtsignstudy4a.8049-refrigerator-2023_01_26_07_07_46.989-0.mp4\"\n  },\n  \"media\": {\n    \"input\": {\n      \"file\": \"input_video.mp4\",\n      \"width\": 1944,\n      \"height\": 2592,\n      \"fps\": 120.0,\n      \"num_frames\": 134\n    },\n    \"target\": {\n      \"file\": \"target_video.mp4\",\n      \"width\": 1944,\n      \"height\": 2592,\n      \"fps\": 120.0,\n      \"num_frames\": 134\n    }\n  },\n  \"reference\": {\n    \"directory\": \"reference\",\n    \"assets\": [\n      {\n        \"path\": \"reference/word_card.png\",\n        \"mime_type\": \"image/png\",\n        \"bytes\": 35225,\n        \"sha256\": \"c0689eb9dbd7da715bf993241f365f96814c894926b710e1f6a3dd60a3b0762c\",\n        \"properties\": {\n          \"width\": 1944,\n          \"height\": 518\n        }\n      }\n    ]\n  },\n  \"pipeline\": {\n    \"name\": \"task355-popsign-word-caption-overlay\",\n    \"version\": \"0.1.0\",\n    \"commit\": \"f240e9544338a511e3aa1b972a7ea71aba3772b7\"\n  },\n  \"optional\": {\n    \"source_inventory_sha256\": \"5873fd659e19708c3d0145b13e6ae14989f730562215eb774f8deaa2b434c1c5\",\n    \"source_catalog_sha256\": \"5f3eebe5edf7b03d1544c3d47760cadbdd962451fc9d7053587cc023b019889b\",\n    \"source_page_sha256\": \"d2ff2c71d9961f68a9ea513a08b8bef9aa0b707dea3aedb6bd0bcaa3f40eced9\",\n    \"source_tar_etag\": \"3816426826\",\n    \"source_tar_content_length\": 1647063040,\n    \"source_original_member\": \"gtsignstudy4a.8049-refrigerator-2023_01_26_07_07_46.989-0.mp4\",\n    \"source_preview_name\": \"60-refrigerator.mp4\",\n    \"anonymous_participant_id\": \"gtsignstudy4a.8049\",\n    \"official_sign_slug\": \"refrigerator\",\n    \"display_label\": \"REFRIGERATOR\",\n    \"caption_card_height\": 518,\n    \"input_video_sha256\": \"b2b8e3953227b3e234353c03e2083d228952b2c5ea64600398ee780d648eeff6\",\n    \"decoded_frame_count\": 134,\n    \"outside_overlay_max_channel_delta\": 3,\n    \"changed_overlay_pixels\": 134936855\n  },\n  \"identity\": {\n    \"sample_fingerprint\": \"06b0fa0dcc5a1e99aa0bf53dc1b3525f943cda0d86c38f55f3b38c8d559e01a9\"\n  }\n}\n",
+      "files": {
+        "input_video.mp4": {
+          "bytes": 2809436,
+          "sha256": "b2b8e3953227b3e234353c03e2083d228952b2c5ea64600398ee780d648eeff6"
+        },
+        "target_video.mp4": {
+          "bytes": 34074915,
+          "sha256": "52c0f4ad1697a6afffff7025ee18bbb55bb0366a31d4341a2746ad6546c68779"
+        },
+        "prompt.txt": {
+          "bytes": 266,
+          "sha256": "0f333a6877deca70cd48f550ac89f03a7236fdb206640db6fe1082d869c8a8d7"
+        },
+        "metadata.json": {
+          "bytes": 2432,
+          "sha256": "69f42fa615f52cf3b032765f72467ac4aec016292cd6a482a077aaa1d52452f8"
+        }
+      },
+      "media": {
+        "input": {
+          "url": "https://github.com/Asysama/rv2v-task355-review/releases/download/gate-b-run-77990c45d93c/Task_355_reference_guided_isolated_sign_word_caption_overlay_000002270--input_video.mp4",
+          "bytes": 2809436,
+          "sha256": "b2b8e3953227b3e234353c03e2083d228952b2c5ea64600398ee780d648eeff6",
+          "width": 1944,
+          "height": 2592,
+          "fps": 120.0,
+          "num_frames": 134
+        },
+        "target": {
+          "url": "https://github.com/Asysama/rv2v-task355-review/releases/download/gate-b-run-77990c45d93c/Task_355_reference_guided_isolated_sign_word_caption_overlay_000002270--target_video.mp4",
+          "bytes": 34074915,
+          "sha256": "52c0f4ad1697a6afffff7025ee18bbb55bb0366a31d4341a2746ad6546c68779",
+          "width": 1944,
+          "height": 2592,
+          "fps": 120.0,
+          "num_frames": 134
+        }
+      },
+      "references": [
+        {
+          "path": "reference/word_card.png",
+          "mime_type": "image/png",
+          "bytes": 35225,
+          "sha256": "c0689eb9dbd7da715bf993241f365f96814c894926b710e1f6a3dd60a3b0762c",
+          "properties": {
+            "width": 1944,
+            "height": 518
+          },
+          "url": "https://github.com/Asysama/rv2v-task355-review/releases/download/gate-b-run-77990c45d93c/Task_355_reference_guided_isolated_sign_word_caption_overlay_000002270--reference--word_card.png",
+          "presentation_kind": "image"
+        }
+      ],
+      "automated_checks": [
+        {
+          "id": "metadata-1.0",
+          "status": "PASS",
+          "summary": "Canonical Metadata 1.0 validation passed.",
+          "evidence": {
+            "schema_version": "1.0",
+            "commit": "f240e9544338a511e3aa1b972a7ea71aba3772b7"
+          }
+        },
+        {
+          "id": "full-frame-overlay",
+          "status": "PASS",
+          "summary": "Every decoded frame preserves the scene above the caption overlay.",
+          "evidence": {
+            "decoded_frames": 134,
+            "outside_overlay_max_channel_delta": 3,
+            "changed_overlay_pixels": 134936855
+          }
+        },
+        {
+          "id": "s3-exact-version-readback",
+          "status": "PASS",
+          "summary": "All five sample objects passed exact-VersionId byte readback.",
+          "evidence": {
+            "objects": 5,
+            "receipt_sha256": "e4d1ffbee7cb7d51ce3c7d757d3a8ffc08a603bfb99956a1df47f2cd7e5e0613"
+          }
+        }
+      ]
+    },
+    {
+      "sample_id": "Task_355_reference_guided_isolated_sign_word_caption_overlay_000001148",
+      "strata": [
+        "compound-caption",
+        "label:glasswindow",
+        "caption-chars:14",
+        "participant-count:18",
+        "official-game-train"
+      ],
+      "selection_reason": "Compound-word formatting override",
+      "viewing_cues": [
+        "Read the complete Reference card before playback and match its word exactly to the Target caption.",
+        "Confirm Input and Target remain synchronized for the entire isolated sign.",
+        "Inspect the area above the bottom caption for any unintended scene change."
+      ],
+      "source": {
+        "dataset": "Georgia Tech PopSign ASL v1.0",
+        "sample_id": "glasswindow/4a.8028-glasswindow-2023_01_10_15_10_43.540-1.mp4",
+        "uri": "generator://signdata.cc.gatech.edu/popsign_v1_0/game/train/glasswindow.tar#4a.8028-glasswindow-2023_01_10_15_10_43.540-1.mp4"
+      },
+      "prompt": "Preserve the complete Input video, including its timing, framing, and scene. Overlay the exact English word shown in reference/word_card.png as the same readable bottom caption throughout the video. Do not add, remove, or alter anything outside that caption overlay.",
+      "metadata": {
+        "schema_version": "1.0",
+        "sample_id": "Task_355_reference_guided_isolated_sign_word_caption_overlay_000001148",
+        "task": {
+          "id": "Task_355",
+          "name": "reference_guided_isolated_sign_word_caption_overlay",
+          "modality": "rv2v"
+        },
+        "source": {
+          "dataset": "Georgia Tech PopSign ASL v1.0",
+          "split": "game/train",
+          "sample_id": "glasswindow/4a.8028-glasswindow-2023_01_10_15_10_43.540-1.mp4",
+          "uri": "generator://signdata.cc.gatech.edu/popsign_v1_0/game/train/glasswindow.tar#4a.8028-glasswindow-2023_01_10_15_10_43.540-1.mp4"
+        },
+        "media": {
+          "input": {
+            "file": "input_video.mp4",
+            "width": 1944,
+            "height": 2592,
+            "fps": 29.916666666666668,
+            "num_frames": 75
+          },
+          "target": {
+            "file": "target_video.mp4",
+            "width": 1944,
+            "height": 2592,
+            "fps": 29.916666666666668,
+            "num_frames": 75
+          }
+        },
+        "reference": {
+          "directory": "reference",
+          "assets": [
+            {
+              "path": "reference/word_card.png",
+              "mime_type": "image/png",
+              "bytes": 53811,
+              "sha256": "64daeb3f9c6c9bf4f28a4527176a0fb052e295354374199581efaff1751ca56c",
+              "properties": {
+                "width": 1944,
+                "height": 518
+              }
+            }
+          ]
+        },
+        "pipeline": {
+          "name": "task355-popsign-word-caption-overlay",
+          "version": "0.1.0",
+          "commit": "f240e9544338a511e3aa1b972a7ea71aba3772b7"
+        },
+        "optional": {
+          "source_inventory_sha256": "5873fd659e19708c3d0145b13e6ae14989f730562215eb774f8deaa2b434c1c5",
+          "source_catalog_sha256": "5f3eebe5edf7b03d1544c3d47760cadbdd962451fc9d7053587cc023b019889b",
+          "source_page_sha256": "00e7c0f0fb0db95c9c4007da997e94b30a53b761c8d41db26f7097719a31658f",
+          "source_tar_etag": "304472085",
+          "source_tar_content_length": 1651445760,
+          "source_original_member": "4a.8028-glasswindow-2023_01_10_15_10_43.540-1.mp4",
+          "source_preview_name": "176-glasswindow.mp4",
+          "anonymous_participant_id": "4a.8028",
+          "official_sign_slug": "glasswindow",
+          "display_label": "GLASS / WINDOW",
+          "caption_card_height": 518,
+          "input_video_sha256": "6fe9d3037fdea9d77871b3d815e618f9a41553c00890d2019f3f4c744ff47241",
+          "decoded_frame_count": 75,
+          "outside_overlay_max_channel_delta": 3,
+          "changed_overlay_pixels": 75524392
+        },
+        "identity": {
+          "sample_fingerprint": "b21a28bc64dfd88f407481a4c99c99c9f8c543e27d0718dfb3cae41949f6c51f"
+        }
+      },
+      "metadata_text": "{\n  \"schema_version\": \"1.0\",\n  \"sample_id\": \"Task_355_reference_guided_isolated_sign_word_caption_overlay_000001148\",\n  \"task\": {\n    \"id\": \"Task_355\",\n    \"name\": \"reference_guided_isolated_sign_word_caption_overlay\",\n    \"modality\": \"rv2v\"\n  },\n  \"source\": {\n    \"dataset\": \"Georgia Tech PopSign ASL v1.0\",\n    \"split\": \"game/train\",\n    \"sample_id\": \"glasswindow/4a.8028-glasswindow-2023_01_10_15_10_43.540-1.mp4\",\n    \"uri\": \"generator://signdata.cc.gatech.edu/popsign_v1_0/game/train/glasswindow.tar#4a.8028-glasswindow-2023_01_10_15_10_43.540-1.mp4\"\n  },\n  \"media\": {\n    \"input\": {\n      \"file\": \"input_video.mp4\",\n      \"width\": 1944,\n      \"height\": 2592,\n      \"fps\": 29.916666666666668,\n      \"num_frames\": 75\n    },\n    \"target\": {\n      \"file\": \"target_video.mp4\",\n      \"width\": 1944,\n      \"height\": 2592,\n      \"fps\": 29.916666666666668,\n      \"num_frames\": 75\n    }\n  },\n  \"reference\": {\n    \"directory\": \"reference\",\n    \"assets\": [\n      {\n        \"path\": \"reference/word_card.png\",\n        \"mime_type\": \"image/png\",\n        \"bytes\": 53811,\n        \"sha256\": \"64daeb3f9c6c9bf4f28a4527176a0fb052e295354374199581efaff1751ca56c\",\n        \"properties\": {\n          \"width\": 1944,\n          \"height\": 518\n        }\n      }\n    ]\n  },\n  \"pipeline\": {\n    \"name\": \"task355-popsign-word-caption-overlay\",\n    \"version\": \"0.1.0\",\n    \"commit\": \"f240e9544338a511e3aa1b972a7ea71aba3772b7\"\n  },\n  \"optional\": {\n    \"source_inventory_sha256\": \"5873fd659e19708c3d0145b13e6ae14989f730562215eb774f8deaa2b434c1c5\",\n    \"source_catalog_sha256\": \"5f3eebe5edf7b03d1544c3d47760cadbdd962451fc9d7053587cc023b019889b\",\n    \"source_page_sha256\": \"00e7c0f0fb0db95c9c4007da997e94b30a53b761c8d41db26f7097719a31658f\",\n    \"source_tar_etag\": \"304472085\",\n    \"source_tar_content_length\": 1651445760,\n    \"source_original_member\": \"4a.8028-glasswindow-2023_01_10_15_10_43.540-1.mp4\",\n    \"source_preview_name\": \"176-glasswindow.mp4\",\n    \"anonymous_participant_id\": \"4a.8028\",\n    \"official_sign_slug\": \"glasswindow\",\n    \"display_label\": \"GLASS / WINDOW\",\n    \"caption_card_height\": 518,\n    \"input_video_sha256\": \"6fe9d3037fdea9d77871b3d815e618f9a41553c00890d2019f3f4c744ff47241\",\n    \"decoded_frame_count\": 75,\n    \"outside_overlay_max_channel_delta\": 3,\n    \"changed_overlay_pixels\": 75524392\n  },\n  \"identity\": {\n    \"sample_fingerprint\": \"b21a28bc64dfd88f407481a4c99c99c9f8c543e27d0718dfb3cae41949f6c51f\"\n  }\n}\n",
+      "files": {
+        "input_video.mp4": {
+          "bytes": 7326036,
+          "sha256": "6fe9d3037fdea9d77871b3d815e618f9a41553c00890d2019f3f4c744ff47241"
+        },
+        "target_video.mp4": {
+          "bytes": 78241787,
+          "sha256": "73f319ee7a85d2f3d0ff3c96b16fc59894352b18b9f083ce6799b8836679c71b"
+        },
+        "prompt.txt": {
+          "bytes": 266,
+          "sha256": "0f333a6877deca70cd48f550ac89f03a7236fdb206640db6fe1082d869c8a8d7"
+        },
+        "metadata.json": {
+          "bytes": 2405,
+          "sha256": "f398415505fd82e12d04242225119ddaac5f6eba1c21f68a8224a6b4d4063092"
+        }
+      },
+      "media": {
+        "input": {
+          "url": "https://github.com/Asysama/rv2v-task355-review/releases/download/gate-b-run-77990c45d93c/Task_355_reference_guided_isolated_sign_word_caption_overlay_000001148--input_video.mp4",
+          "bytes": 7326036,
+          "sha256": "6fe9d3037fdea9d77871b3d815e618f9a41553c00890d2019f3f4c744ff47241",
+          "width": 1944,
+          "height": 2592,
+          "fps": 29.916666666666668,
+          "num_frames": 75
+        },
+        "target": {
+          "url": "https://github.com/Asysama/rv2v-task355-review/releases/download/gate-b-run-77990c45d93c/Task_355_reference_guided_isolated_sign_word_caption_overlay_000001148--target_video.mp4",
+          "bytes": 78241787,
+          "sha256": "73f319ee7a85d2f3d0ff3c96b16fc59894352b18b9f083ce6799b8836679c71b",
+          "width": 1944,
+          "height": 2592,
+          "fps": 29.916666666666668,
+          "num_frames": 75
+        }
+      },
+      "references": [
+        {
+          "path": "reference/word_card.png",
+          "mime_type": "image/png",
+          "bytes": 53811,
+          "sha256": "64daeb3f9c6c9bf4f28a4527176a0fb052e295354374199581efaff1751ca56c",
+          "properties": {
+            "width": 1944,
+            "height": 518
+          },
+          "url": "https://github.com/Asysama/rv2v-task355-review/releases/download/gate-b-run-77990c45d93c/Task_355_reference_guided_isolated_sign_word_caption_overlay_000001148--reference--word_card.png",
+          "presentation_kind": "image"
+        }
+      ],
+      "automated_checks": [
+        {
+          "id": "metadata-1.0",
+          "status": "PASS",
+          "summary": "Canonical Metadata 1.0 validation passed.",
+          "evidence": {
+            "schema_version": "1.0",
+            "commit": "f240e9544338a511e3aa1b972a7ea71aba3772b7"
+          }
+        },
+        {
+          "id": "full-frame-overlay",
+          "status": "PASS",
+          "summary": "Every decoded frame preserves the scene above the caption overlay.",
+          "evidence": {
+            "decoded_frames": 75,
+            "outside_overlay_max_channel_delta": 3,
+            "changed_overlay_pixels": 75524392
+          }
+        },
+        {
+          "id": "s3-exact-version-readback",
+          "status": "PASS",
+          "summary": "All five sample objects passed exact-VersionId byte readback.",
+          "evidence": {
+            "objects": 5,
+            "receipt_sha256": "e4d1ffbee7cb7d51ce3c7d757d3a8ffc08a603bfb99956a1df47f2cd7e5e0613"
+          }
+        }
+      ]
+    },
+    {
+      "sample_id": "Task_355_reference_guided_isolated_sign_word_caption_overlay_000000840",
+      "strata": [
+        "fewest-participants",
+        "label:every",
+        "caption-chars:5",
+        "participant-count:14",
+        "official-game-train"
+      ],
+      "selection_reason": "Fewest represented source participants",
+      "viewing_cues": [
+        "Read the complete Reference card before playback and match its word exactly to the Target caption.",
+        "Confirm Input and Target remain synchronized for the entire isolated sign.",
+        "Inspect the area above the bottom caption for any unintended scene change."
+      ],
+      "source": {
+        "dataset": "Georgia Tech PopSign ASL v1.0",
+        "sample_id": "every/4a.7003-every-2023_01_01_13_46_41.848-0.mp4",
+        "uri": "generator://signdata.cc.gatech.edu/popsign_v1_0/game/train/every.tar#4a.7003-every-2023_01_01_13_46_41.848-0.mp4"
+      },
+      "prompt": "Preserve the complete Input video, including its timing, framing, and scene. Overlay the exact English word shown in reference/word_card.png as the same readable bottom caption throughout the video. Do not add, remove, or alter anything outside that caption overlay.",
+      "metadata": {
+        "schema_version": "1.0",
+        "sample_id": "Task_355_reference_guided_isolated_sign_word_caption_overlay_000000840",
+        "task": {
+          "id": "Task_355",
+          "name": "reference_guided_isolated_sign_word_caption_overlay",
+          "modality": "rv2v"
+        },
+        "source": {
+          "dataset": "Georgia Tech PopSign ASL v1.0",
+          "split": "game/train",
+          "sample_id": "every/4a.7003-every-2023_01_01_13_46_41.848-0.mp4",
+          "uri": "generator://signdata.cc.gatech.edu/popsign_v1_0/game/train/every.tar#4a.7003-every-2023_01_01_13_46_41.848-0.mp4"
+        },
+        "media": {
+          "input": {
+            "file": "input_video.mp4",
+            "width": 1944,
+            "height": 2592,
+            "fps": 30.0,
+            "num_frames": 47
+          },
+          "target": {
+            "file": "target_video.mp4",
+            "width": 1944,
+            "height": 2592,
+            "fps": 30.0,
+            "num_frames": 47
+          }
+        },
+        "reference": {
+          "directory": "reference",
+          "assets": [
+            {
+              "path": "reference/word_card.png",
+              "mime_type": "image/png",
+              "bytes": 28405,
+              "sha256": "b72c3718c8a911e59f5a1bb48acebb2a858412da22c603b9a4d73a175d7724bb",
+              "properties": {
+                "width": 1944,
+                "height": 518
+              }
+            }
+          ]
+        },
+        "pipeline": {
+          "name": "task355-popsign-word-caption-overlay",
+          "version": "0.1.0",
+          "commit": "f240e9544338a511e3aa1b972a7ea71aba3772b7"
+        },
+        "optional": {
+          "source_inventory_sha256": "5873fd659e19708c3d0145b13e6ae14989f730562215eb774f8deaa2b434c1c5",
+          "source_catalog_sha256": "5f3eebe5edf7b03d1544c3d47760cadbdd962451fc9d7053587cc023b019889b",
+          "source_page_sha256": "9cef08bd161a840da093b994691033f49d3e233e958cdb54093f9b35e3b04342",
+          "source_tar_etag": "500077576",
+          "source_tar_content_length": 1218488320,
+          "source_original_member": "4a.7003-every-2023_01_01_13_46_41.848-0.mp4",
+          "source_preview_name": "57-every.mp4",
+          "anonymous_participant_id": "4a.7003",
+          "official_sign_slug": "every",
+          "display_label": "EVERY",
+          "caption_card_height": 518,
+          "input_video_sha256": "866318dfadb63876205b6f16d9b89b90add4d069085f360ee78e4e1890ab9a7e",
+          "decoded_frame_count": 47,
+          "outside_overlay_max_channel_delta": 3,
+          "changed_overlay_pixels": 47328618
+        },
+        "identity": {
+          "sample_fingerprint": "1b59ebcf2019d2f42b32429c0dec28668bc177ecd8482d93b2aa05d769295336"
+        }
+      },
+      "metadata_text": "{\n  \"schema_version\": \"1.0\",\n  \"sample_id\": \"Task_355_reference_guided_isolated_sign_word_caption_overlay_000000840\",\n  \"task\": {\n    \"id\": \"Task_355\",\n    \"name\": \"reference_guided_isolated_sign_word_caption_overlay\",\n    \"modality\": \"rv2v\"\n  },\n  \"source\": {\n    \"dataset\": \"Georgia Tech PopSign ASL v1.0\",\n    \"split\": \"game/train\",\n    \"sample_id\": \"every/4a.7003-every-2023_01_01_13_46_41.848-0.mp4\",\n    \"uri\": \"generator://signdata.cc.gatech.edu/popsign_v1_0/game/train/every.tar#4a.7003-every-2023_01_01_13_46_41.848-0.mp4\"\n  },\n  \"media\": {\n    \"input\": {\n      \"file\": \"input_video.mp4\",\n      \"width\": 1944,\n      \"height\": 2592,\n      \"fps\": 30.0,\n      \"num_frames\": 47\n    },\n    \"target\": {\n      \"file\": \"target_video.mp4\",\n      \"width\": 1944,\n      \"height\": 2592,\n      \"fps\": 30.0,\n      \"num_frames\": 47\n    }\n  },\n  \"reference\": {\n    \"directory\": \"reference\",\n    \"assets\": [\n      {\n        \"path\": \"reference/word_card.png\",\n        \"mime_type\": \"image/png\",\n        \"bytes\": 28405,\n        \"sha256\": \"b72c3718c8a911e59f5a1bb48acebb2a858412da22c603b9a4d73a175d7724bb\",\n        \"properties\": {\n          \"width\": 1944,\n          \"height\": 518\n        }\n      }\n    ]\n  },\n  \"pipeline\": {\n    \"name\": \"task355-popsign-word-caption-overlay\",\n    \"version\": \"0.1.0\",\n    \"commit\": \"f240e9544338a511e3aa1b972a7ea71aba3772b7\"\n  },\n  \"optional\": {\n    \"source_inventory_sha256\": \"5873fd659e19708c3d0145b13e6ae14989f730562215eb774f8deaa2b434c1c5\",\n    \"source_catalog_sha256\": \"5f3eebe5edf7b03d1544c3d47760cadbdd962451fc9d7053587cc023b019889b\",\n    \"source_page_sha256\": \"9cef08bd161a840da093b994691033f49d3e233e958cdb54093f9b35e3b04342\",\n    \"source_tar_etag\": \"500077576\",\n    \"source_tar_content_length\": 1218488320,\n    \"source_original_member\": \"4a.7003-every-2023_01_01_13_46_41.848-0.mp4\",\n    \"source_preview_name\": \"57-every.mp4\",\n    \"anonymous_participant_id\": \"4a.7003\",\n    \"official_sign_slug\": \"every\",\n    \"display_label\": \"EVERY\",\n    \"caption_card_height\": 518,\n    \"input_video_sha256\": \"866318dfadb63876205b6f16d9b89b90add4d069085f360ee78e4e1890ab9a7e\",\n    \"decoded_frame_count\": 47,\n    \"outside_overlay_max_channel_delta\": 3,\n    \"changed_overlay_pixels\": 47328618\n  },\n  \"identity\": {\n    \"sample_fingerprint\": \"1b59ebcf2019d2f42b32429c0dec28668bc177ecd8482d93b2aa05d769295336\"\n  }\n}\n",
+      "files": {
+        "input_video.mp4": {
+          "bytes": 2716790,
+          "sha256": "866318dfadb63876205b6f16d9b89b90add4d069085f360ee78e4e1890ab9a7e"
+        },
+        "target_video.mp4": {
+          "bytes": 39937549,
+          "sha256": "69bf0501c9f629f7a45530ac322d995ee84ef20ce077544834e2aba76f26eb60"
+        },
+        "prompt.txt": {
+          "bytes": 266,
+          "sha256": "0f333a6877deca70cd48f550ac89f03a7236fdb206640db6fe1082d869c8a8d7"
+        },
+        "metadata.json": {
+          "bytes": 2325,
+          "sha256": "f94f743f8b9c742572ae8372a23f38bdc0d22b428f032fb125c1ae3a2ce42889"
+        }
+      },
+      "media": {
+        "input": {
+          "url": "https://github.com/Asysama/rv2v-task355-review/releases/download/gate-b-run-77990c45d93c/Task_355_reference_guided_isolated_sign_word_caption_overlay_000000840--input_video.mp4",
+          "bytes": 2716790,
+          "sha256": "866318dfadb63876205b6f16d9b89b90add4d069085f360ee78e4e1890ab9a7e",
+          "width": 1944,
+          "height": 2592,
+          "fps": 30.0,
+          "num_frames": 47
+        },
+        "target": {
+          "url": "https://github.com/Asysama/rv2v-task355-review/releases/download/gate-b-run-77990c45d93c/Task_355_reference_guided_isolated_sign_word_caption_overlay_000000840--target_video.mp4",
+          "bytes": 39937549,
+          "sha256": "69bf0501c9f629f7a45530ac322d995ee84ef20ce077544834e2aba76f26eb60",
+          "width": 1944,
+          "height": 2592,
+          "fps": 30.0,
+          "num_frames": 47
+        }
+      },
+      "references": [
+        {
+          "path": "reference/word_card.png",
+          "mime_type": "image/png",
+          "bytes": 28405,
+          "sha256": "b72c3718c8a911e59f5a1bb48acebb2a858412da22c603b9a4d73a175d7724bb",
+          "properties": {
+            "width": 1944,
+            "height": 518
+          },
+          "url": "https://github.com/Asysama/rv2v-task355-review/releases/download/gate-b-run-77990c45d93c/Task_355_reference_guided_isolated_sign_word_caption_overlay_000000840--reference--word_card.png",
+          "presentation_kind": "image"
+        }
+      ],
+      "automated_checks": [
+        {
+          "id": "metadata-1.0",
+          "status": "PASS",
+          "summary": "Canonical Metadata 1.0 validation passed.",
+          "evidence": {
+            "schema_version": "1.0",
+            "commit": "f240e9544338a511e3aa1b972a7ea71aba3772b7"
+          }
+        },
+        {
+          "id": "full-frame-overlay",
+          "status": "PASS",
+          "summary": "Every decoded frame preserves the scene above the caption overlay.",
+          "evidence": {
+            "decoded_frames": 47,
+            "outside_overlay_max_channel_delta": 3,
+            "changed_overlay_pixels": 47328618
+          }
+        },
+        {
+          "id": "s3-exact-version-readback",
+          "status": "PASS",
+          "summary": "All five sample objects passed exact-VersionId byte readback.",
+          "evidence": {
+            "objects": 5,
+            "receipt_sha256": "e4d1ffbee7cb7d51ce3c7d757d3a8ffc08a603bfb99956a1df47f2cd7e5e0613"
+          }
+        }
+      ]
+    },
+    {
+      "sample_id": "Task_355_reference_guided_isolated_sign_word_caption_overlay_000000090",
+      "strata": [
+        "most-participants",
+        "label:another",
+        "caption-chars:7",
+        "participant-count:31",
+        "official-game-train"
+      ],
+      "selection_reason": "Most represented source participants",
+      "viewing_cues": [
+        "Read the complete Reference card before playback and match its word exactly to the Target caption.",
+        "Confirm Input and Target remain synchronized for the entire isolated sign.",
+        "Inspect the area above the bottom caption for any unintended scene change."
+      ],
+      "source": {
+        "dataset": "Georgia Tech PopSign ASL v1.0",
+        "sample_id": "another/gtsignstudy4a.8050-another-2023_01_27_16_02_03.933-0.mp4",
+        "uri": "generator://signdata.cc.gatech.edu/popsign_v1_0/game/train/another.tar#gtsignstudy4a.8050-another-2023_01_27_16_02_03.933-0.mp4"
+      },
+      "prompt": "Preserve the complete Input video, including its timing, framing, and scene. Overlay the exact English word shown in reference/word_card.png as the same readable bottom caption throughout the video. Do not add, remove, or alter anything outside that caption overlay.",
+      "metadata": {
+        "schema_version": "1.0",
+        "sample_id": "Task_355_reference_guided_isolated_sign_word_caption_overlay_000000090",
+        "task": {
+          "id": "Task_355",
+          "name": "reference_guided_isolated_sign_word_caption_overlay",
+          "modality": "rv2v"
+        },
+        "source": {
+          "dataset": "Georgia Tech PopSign ASL v1.0",
+          "split": "game/train",
+          "sample_id": "another/gtsignstudy4a.8050-another-2023_01_27_16_02_03.933-0.mp4",
+          "uri": "generator://signdata.cc.gatech.edu/popsign_v1_0/game/train/another.tar#gtsignstudy4a.8050-another-2023_01_27_16_02_03.933-0.mp4"
+        },
+        "media": {
+          "input": {
+            "file": "input_video.mp4",
+            "width": 1944,
+            "height": 2592,
+            "fps": 30.0,
+            "num_frames": 84
+          },
+          "target": {
+            "file": "target_video.mp4",
+            "width": 1944,
+            "height": 2592,
+            "fps": 30.0,
+            "num_frames": 84
+          }
+        },
+        "reference": {
+          "directory": "reference",
+          "assets": [
+            {
+              "path": "reference/word_card.png",
+              "mime_type": "image/png",
+              "bytes": 38275,
+              "sha256": "f2096b7ddc373e9a6b22b619c91e9b6cd29a7a585a091f693642b15d43bd7e1d",
+              "properties": {
+                "width": 1944,
+                "height": 518
+              }
+            }
+          ]
+        },
+        "pipeline": {
+          "name": "task355-popsign-word-caption-overlay",
+          "version": "0.1.0",
+          "commit": "f240e9544338a511e3aa1b972a7ea71aba3772b7"
+        },
+        "optional": {
+          "source_inventory_sha256": "5873fd659e19708c3d0145b13e6ae14989f730562215eb774f8deaa2b434c1c5",
+          "source_catalog_sha256": "5f3eebe5edf7b03d1544c3d47760cadbdd962451fc9d7053587cc023b019889b",
+          "source_page_sha256": "7c5aecd208b8301cacc9d41cb8ecbbc7d18f2b9eb3e55c944ec91de459097df5",
+          "source_tar_etag": "3748270934",
+          "source_tar_content_length": 3153049600,
+          "source_original_member": "gtsignstudy4a.8050-another-2023_01_27_16_02_03.933-0.mp4",
+          "source_preview_name": "298-another.mp4",
+          "anonymous_participant_id": "gtsignstudy4a.8050",
+          "official_sign_slug": "another",
+          "display_label": "ANOTHER",
+          "caption_card_height": 518,
+          "input_video_sha256": "dcd92cc96df2898bd87fd26202b321d9e188bac361bd0698dd67713c62ff0dc7",
+          "decoded_frame_count": 84,
+          "outside_overlay_max_channel_delta": 3,
+          "changed_overlay_pixels": 84587326
+        },
+        "identity": {
+          "sample_fingerprint": "e4f1db9ff5584d14dab1856c58c5f97981725b35fde127151b4397fedc7aeb4e"
+        }
+      },
+      "metadata_text": "{\n  \"schema_version\": \"1.0\",\n  \"sample_id\": \"Task_355_reference_guided_isolated_sign_word_caption_overlay_000000090\",\n  \"task\": {\n    \"id\": \"Task_355\",\n    \"name\": \"reference_guided_isolated_sign_word_caption_overlay\",\n    \"modality\": \"rv2v\"\n  },\n  \"source\": {\n    \"dataset\": \"Georgia Tech PopSign ASL v1.0\",\n    \"split\": \"game/train\",\n    \"sample_id\": \"another/gtsignstudy4a.8050-another-2023_01_27_16_02_03.933-0.mp4\",\n    \"uri\": \"generator://signdata.cc.gatech.edu/popsign_v1_0/game/train/another.tar#gtsignstudy4a.8050-another-2023_01_27_16_02_03.933-0.mp4\"\n  },\n  \"media\": {\n    \"input\": {\n      \"file\": \"input_video.mp4\",\n      \"width\": 1944,\n      \"height\": 2592,\n      \"fps\": 30.0,\n      \"num_frames\": 84\n    },\n    \"target\": {\n      \"file\": \"target_video.mp4\",\n      \"width\": 1944,\n      \"height\": 2592,\n      \"fps\": 30.0,\n      \"num_frames\": 84\n    }\n  },\n  \"reference\": {\n    \"directory\": \"reference\",\n    \"assets\": [\n      {\n        \"path\": \"reference/word_card.png\",\n        \"mime_type\": \"image/png\",\n        \"bytes\": 38275,\n        \"sha256\": \"f2096b7ddc373e9a6b22b619c91e9b6cd29a7a585a091f693642b15d43bd7e1d\",\n        \"properties\": {\n          \"width\": 1944,\n          \"height\": 518\n        }\n      }\n    ]\n  },\n  \"pipeline\": {\n    \"name\": \"task355-popsign-word-caption-overlay\",\n    \"version\": \"0.1.0\",\n    \"commit\": \"f240e9544338a511e3aa1b972a7ea71aba3772b7\"\n  },\n  \"optional\": {\n    \"source_inventory_sha256\": \"5873fd659e19708c3d0145b13e6ae14989f730562215eb774f8deaa2b434c1c5\",\n    \"source_catalog_sha256\": \"5f3eebe5edf7b03d1544c3d47760cadbdd962451fc9d7053587cc023b019889b\",\n    \"source_page_sha256\": \"7c5aecd208b8301cacc9d41cb8ecbbc7d18f2b9eb3e55c944ec91de459097df5\",\n    \"source_tar_etag\": \"3748270934\",\n    \"source_tar_content_length\": 3153049600,\n    \"source_original_member\": \"gtsignstudy4a.8050-another-2023_01_27_16_02_03.933-0.mp4\",\n    \"source_preview_name\": \"298-another.mp4\",\n    \"anonymous_participant_id\": \"gtsignstudy4a.8050\",\n    \"official_sign_slug\": \"another\",\n    \"display_label\": \"ANOTHER\",\n    \"caption_card_height\": 518,\n    \"input_video_sha256\": \"dcd92cc96df2898bd87fd26202b321d9e188bac361bd0698dd67713c62ff0dc7\",\n    \"decoded_frame_count\": 84,\n    \"outside_overlay_max_channel_delta\": 3,\n    \"changed_overlay_pixels\": 84587326\n  },\n  \"identity\": {\n    \"sample_fingerprint\": \"e4f1db9ff5584d14dab1856c58c5f97981725b35fde127151b4397fedc7aeb4e\"\n  }\n}\n",
+      "files": {
+        "input_video.mp4": {
+          "bytes": 5485693,
+          "sha256": "dcd92cc96df2898bd87fd26202b321d9e188bac361bd0698dd67713c62ff0dc7"
+        },
+        "target_video.mp4": {
+          "bytes": 80420786,
+          "sha256": "0d39b1e790c3afe67a7357da2aa5541351edf3d49b088292ef379cad338a87c1"
+        },
+        "prompt.txt": {
+          "bytes": 266,
+          "sha256": "0f333a6877deca70cd48f550ac89f03a7236fdb206640db6fe1082d869c8a8d7"
+        },
+        "metadata.json": {
+          "bytes": 2387,
+          "sha256": "c917f0a192493c93df90f4d7e96e8da0b8cd4582291fcd6c282be0b5f3c0b13e"
+        }
+      },
+      "media": {
+        "input": {
+          "url": "https://github.com/Asysama/rv2v-task355-review/releases/download/gate-b-run-77990c45d93c/Task_355_reference_guided_isolated_sign_word_caption_overlay_000000090--input_video.mp4",
+          "bytes": 5485693,
+          "sha256": "dcd92cc96df2898bd87fd26202b321d9e188bac361bd0698dd67713c62ff0dc7",
+          "width": 1944,
+          "height": 2592,
+          "fps": 30.0,
+          "num_frames": 84
+        },
+        "target": {
+          "url": "https://github.com/Asysama/rv2v-task355-review/releases/download/gate-b-run-77990c45d93c/Task_355_reference_guided_isolated_sign_word_caption_overlay_000000090--target_video.mp4",
+          "bytes": 80420786,
+          "sha256": "0d39b1e790c3afe67a7357da2aa5541351edf3d49b088292ef379cad338a87c1",
+          "width": 1944,
+          "height": 2592,
+          "fps": 30.0,
+          "num_frames": 84
+        }
+      },
+      "references": [
+        {
+          "path": "reference/word_card.png",
+          "mime_type": "image/png",
+          "bytes": 38275,
+          "sha256": "f2096b7ddc373e9a6b22b619c91e9b6cd29a7a585a091f693642b15d43bd7e1d",
+          "properties": {
+            "width": 1944,
+            "height": 518
+          },
+          "url": "https://github.com/Asysama/rv2v-task355-review/releases/download/gate-b-run-77990c45d93c/Task_355_reference_guided_isolated_sign_word_caption_overlay_000000090--reference--word_card.png",
+          "presentation_kind": "image"
+        }
+      ],
+      "automated_checks": [
+        {
+          "id": "metadata-1.0",
+          "status": "PASS",
+          "summary": "Canonical Metadata 1.0 validation passed.",
+          "evidence": {
+            "schema_version": "1.0",
+            "commit": "f240e9544338a511e3aa1b972a7ea71aba3772b7"
+          }
+        },
+        {
+          "id": "full-frame-overlay",
+          "status": "PASS",
+          "summary": "Every decoded frame preserves the scene above the caption overlay.",
+          "evidence": {
+            "decoded_frames": 84,
+            "outside_overlay_max_channel_delta": 3,
+            "changed_overlay_pixels": 84587326
+          }
+        },
+        {
+          "id": "s3-exact-version-readback",
+          "status": "PASS",
+          "summary": "All five sample objects passed exact-VersionId byte readback.",
+          "evidence": {
+            "objects": 5,
+            "receipt_sha256": "e4d1ffbee7cb7d51ce3c7d757d3a8ffc08a603bfb99956a1df47f2cd7e5e0613"
+          }
+        }
+      ]
+    },
+    {
+      "sample_id": "Task_355_reference_guided_isolated_sign_word_caption_overlay_000002913",
+      "strata": [
+        "smallest-tar",
+        "label:why",
+        "caption-chars:3",
+        "participant-count:23",
+        "official-game-train"
+      ],
+      "selection_reason": "Smallest immutable source tar",
+      "viewing_cues": [
+        "Read the complete Reference card before playback and match its word exactly to the Target caption.",
+        "Confirm Input and Target remain synchronized for the entire isolated sign.",
+        "Inspect the area above the bottom caption for any unintended scene change."
+      ],
+      "source": {
+        "dataset": "Georgia Tech PopSign ASL v1.0",
+        "sample_id": "why/4a.8030-why-2023_01_26_19_41_22.980-0.mp4",
+        "uri": "generator://signdata.cc.gatech.edu/popsign_v1_0/game/train/why.tar#4a.8030-why-2023_01_26_19_41_22.980-0.mp4"
+      },
+      "prompt": "Preserve the complete Input video, including its timing, framing, and scene. Overlay the exact English word shown in reference/word_card.png as the same readable bottom caption throughout the video. Do not add, remove, or alter anything outside that caption overlay.",
+      "metadata": {
+        "schema_version": "1.0",
+        "sample_id": "Task_355_reference_guided_isolated_sign_word_caption_overlay_000002913",
+        "task": {
+          "id": "Task_355",
+          "name": "reference_guided_isolated_sign_word_caption_overlay",
+          "modality": "rv2v"
+        },
+        "source": {
+          "dataset": "Georgia Tech PopSign ASL v1.0",
+          "split": "game/train",
+          "sample_id": "why/4a.8030-why-2023_01_26_19_41_22.980-0.mp4",
+          "uri": "generator://signdata.cc.gatech.edu/popsign_v1_0/game/train/why.tar#4a.8030-why-2023_01_26_19_41_22.980-0.mp4"
+        },
+        "media": {
+          "input": {
+            "file": "input_video.mp4",
+            "width": 1944,
+            "height": 2592,
+            "fps": 29.916666666666668,
+            "num_frames": 78
+          },
+          "target": {
+            "file": "target_video.mp4",
+            "width": 1944,
+            "height": 2592,
+            "fps": 29.916666666666668,
+            "num_frames": 78
+          }
+        },
+        "reference": {
+          "directory": "reference",
+          "assets": [
+            {
+              "path": "reference/word_card.png",
+              "mime_type": "image/png",
+              "bytes": 26094,
+              "sha256": "55b437b1877976fdd7dd0b31dba6041d0272875f16a310d2bd96a52b210f3ab1",
+              "properties": {
+                "width": 1944,
+                "height": 518
+              }
+            }
+          ]
+        },
+        "pipeline": {
+          "name": "task355-popsign-word-caption-overlay",
+          "version": "0.1.0",
+          "commit": "f240e9544338a511e3aa1b972a7ea71aba3772b7"
+        },
+        "optional": {
+          "source_inventory_sha256": "5873fd659e19708c3d0145b13e6ae14989f730562215eb774f8deaa2b434c1c5",
+          "source_catalog_sha256": "5f3eebe5edf7b03d1544c3d47760cadbdd962451fc9d7053587cc023b019889b",
+          "source_page_sha256": "246d18dfb214ce55532f3023478b38da6e272413f21c35c6f8182fad2fa0f4ad",
+          "source_tar_etag": "2710139124",
+          "source_tar_content_length": 1264875520,
+          "source_original_member": "4a.8030-why-2023_01_26_19_41_22.980-0.mp4",
+          "source_preview_name": "184-why.mp4",
+          "anonymous_participant_id": "4a.8030",
+          "official_sign_slug": "why",
+          "display_label": "WHY",
+          "caption_card_height": 518,
+          "input_video_sha256": "775b22c95b27e81efde818c9cc8485e55bbdc058c1f29f5bf0a705a9fe63a555",
+          "decoded_frame_count": 78,
+          "outside_overlay_max_channel_delta": 3,
+          "changed_overlay_pixels": 78545376
+        },
+        "identity": {
+          "sample_fingerprint": "24a37841f76bf067063d9b040e4149fff2f04f1cf0ff29aecc8898b91ac37716"
+        }
+      },
+      "metadata_text": "{\n  \"schema_version\": \"1.0\",\n  \"sample_id\": \"Task_355_reference_guided_isolated_sign_word_caption_overlay_000002913\",\n  \"task\": {\n    \"id\": \"Task_355\",\n    \"name\": \"reference_guided_isolated_sign_word_caption_overlay\",\n    \"modality\": \"rv2v\"\n  },\n  \"source\": {\n    \"dataset\": \"Georgia Tech PopSign ASL v1.0\",\n    \"split\": \"game/train\",\n    \"sample_id\": \"why/4a.8030-why-2023_01_26_19_41_22.980-0.mp4\",\n    \"uri\": \"generator://signdata.cc.gatech.edu/popsign_v1_0/game/train/why.tar#4a.8030-why-2023_01_26_19_41_22.980-0.mp4\"\n  },\n  \"media\": {\n    \"input\": {\n      \"file\": \"input_video.mp4\",\n      \"width\": 1944,\n      \"height\": 2592,\n      \"fps\": 29.916666666666668,\n      \"num_frames\": 78\n    },\n    \"target\": {\n      \"file\": \"target_video.mp4\",\n      \"width\": 1944,\n      \"height\": 2592,\n      \"fps\": 29.916666666666668,\n      \"num_frames\": 78\n    }\n  },\n  \"reference\": {\n    \"directory\": \"reference\",\n    \"assets\": [\n      {\n        \"path\": \"reference/word_card.png\",\n        \"mime_type\": \"image/png\",\n        \"bytes\": 26094,\n        \"sha256\": \"55b437b1877976fdd7dd0b31dba6041d0272875f16a310d2bd96a52b210f3ab1\",\n        \"properties\": {\n          \"width\": 1944,\n          \"height\": 518\n        }\n      }\n    ]\n  },\n  \"pipeline\": {\n    \"name\": \"task355-popsign-word-caption-overlay\",\n    \"version\": \"0.1.0\",\n    \"commit\": \"f240e9544338a511e3aa1b972a7ea71aba3772b7\"\n  },\n  \"optional\": {\n    \"source_inventory_sha256\": \"5873fd659e19708c3d0145b13e6ae14989f730562215eb774f8deaa2b434c1c5\",\n    \"source_catalog_sha256\": \"5f3eebe5edf7b03d1544c3d47760cadbdd962451fc9d7053587cc023b019889b\",\n    \"source_page_sha256\": \"246d18dfb214ce55532f3023478b38da6e272413f21c35c6f8182fad2fa0f4ad\",\n    \"source_tar_etag\": \"2710139124\",\n    \"source_tar_content_length\": 1264875520,\n    \"source_original_member\": \"4a.8030-why-2023_01_26_19_41_22.980-0.mp4\",\n    \"source_preview_name\": \"184-why.mp4\",\n    \"anonymous_participant_id\": \"4a.8030\",\n    \"official_sign_slug\": \"why\",\n    \"display_label\": \"WHY\",\n    \"caption_card_height\": 518,\n    \"input_video_sha256\": \"775b22c95b27e81efde818c9cc8485e55bbdc058c1f29f5bf0a705a9fe63a555\",\n    \"decoded_frame_count\": 78,\n    \"outside_overlay_max_channel_delta\": 3,\n    \"changed_overlay_pixels\": 78545376\n  },\n  \"identity\": {\n    \"sample_fingerprint\": \"24a37841f76bf067063d9b040e4149fff2f04f1cf0ff29aecc8898b91ac37716\"\n  }\n}\n",
+      "files": {
+        "input_video.mp4": {
+          "bytes": 10713879,
+          "sha256": "775b22c95b27e81efde818c9cc8485e55bbdc058c1f29f5bf0a705a9fe63a555"
+        },
+        "target_video.mp4": {
+          "bytes": 110841202,
+          "sha256": "627ede609ca2da6bf7501d289813db180888625c9acec7c3cccd7071ba6c0e6e"
+        },
+        "prompt.txt": {
+          "bytes": 266,
+          "sha256": "0f333a6877deca70cd48f550ac89f03a7236fdb206640db6fe1082d869c8a8d7"
+        },
+        "metadata.json": {
+          "bytes": 2339,
+          "sha256": "d378c6c8c388afab9656dc2ba9a1902d1ea74a70648011642e55058d0f3f811c"
+        }
+      },
+      "media": {
+        "input": {
+          "url": "https://github.com/Asysama/rv2v-task355-review/releases/download/gate-b-run-77990c45d93c/Task_355_reference_guided_isolated_sign_word_caption_overlay_000002913--input_video.mp4",
+          "bytes": 10713879,
+          "sha256": "775b22c95b27e81efde818c9cc8485e55bbdc058c1f29f5bf0a705a9fe63a555",
+          "width": 1944,
+          "height": 2592,
+          "fps": 29.916666666666668,
+          "num_frames": 78
+        },
+        "target": {
+          "url": "https://github.com/Asysama/rv2v-task355-review/releases/download/gate-b-run-77990c45d93c/Task_355_reference_guided_isolated_sign_word_caption_overlay_000002913--target_video.mp4",
+          "bytes": 110841202,
+          "sha256": "627ede609ca2da6bf7501d289813db180888625c9acec7c3cccd7071ba6c0e6e",
+          "width": 1944,
+          "height": 2592,
+          "fps": 29.916666666666668,
+          "num_frames": 78
+        }
+      },
+      "references": [
+        {
+          "path": "reference/word_card.png",
+          "mime_type": "image/png",
+          "bytes": 26094,
+          "sha256": "55b437b1877976fdd7dd0b31dba6041d0272875f16a310d2bd96a52b210f3ab1",
+          "properties": {
+            "width": 1944,
+            "height": 518
+          },
+          "url": "https://github.com/Asysama/rv2v-task355-review/releases/download/gate-b-run-77990c45d93c/Task_355_reference_guided_isolated_sign_word_caption_overlay_000002913--reference--word_card.png",
+          "presentation_kind": "image"
+        }
+      ],
+      "automated_checks": [
+        {
+          "id": "metadata-1.0",
+          "status": "PASS",
+          "summary": "Canonical Metadata 1.0 validation passed.",
+          "evidence": {
+            "schema_version": "1.0",
+            "commit": "f240e9544338a511e3aa1b972a7ea71aba3772b7"
+          }
+        },
+        {
+          "id": "full-frame-overlay",
+          "status": "PASS",
+          "summary": "Every decoded frame preserves the scene above the caption overlay.",
+          "evidence": {
+            "decoded_frames": 78,
+            "outside_overlay_max_channel_delta": 3,
+            "changed_overlay_pixels": 78545376
+          }
+        },
+        {
+          "id": "s3-exact-version-readback",
+          "status": "PASS",
+          "summary": "All five sample objects passed exact-VersionId byte readback.",
+          "evidence": {
+            "objects": 5,
+            "receipt_sha256": "e4d1ffbee7cb7d51ce3c7d757d3a8ffc08a603bfb99956a1df47f2cd7e5e0613"
+          }
+        }
+      ]
+    },
+    {
+      "sample_id": "Task_355_reference_guided_isolated_sign_word_caption_overlay_000000662",
+      "strata": [
+        "largest-tar",
+        "label:dance",
+        "caption-chars:5",
+        "participant-count:31",
+        "official-game-train"
+      ],
+      "selection_reason": "Largest immutable source tar",
+      "viewing_cues": [
+        "Read the complete Reference card before playback and match its word exactly to the Target caption.",
+        "Confirm Input and Target remain synchronized for the entire isolated sign.",
+        "Inspect the area above the bottom caption for any unintended scene change."
+      ],
+      "source": {
+        "dataset": "Georgia Tech PopSign ASL v1.0",
+        "sample_id": "dance/4a.7005-dance-2022_12_19_18_09_34.143-0.mp4",
+        "uri": "generator://signdata.cc.gatech.edu/popsign_v1_0/game/train/dance.tar#4a.7005-dance-2022_12_19_18_09_34.143-0.mp4"
+      },
+      "prompt": "Preserve the complete Input video, including its timing, framing, and scene. Overlay the exact English word shown in reference/word_card.png as the same readable bottom caption throughout the video. Do not add, remove, or alter anything outside that caption overlay.",
+      "metadata": {
+        "schema_version": "1.0",
+        "sample_id": "Task_355_reference_guided_isolated_sign_word_caption_overlay_000000662",
+        "task": {
+          "id": "Task_355",
+          "name": "reference_guided_isolated_sign_word_caption_overlay",
+          "modality": "rv2v"
+        },
+        "source": {
+          "dataset": "Georgia Tech PopSign ASL v1.0",
+          "split": "game/train",
+          "sample_id": "dance/4a.7005-dance-2022_12_19_18_09_34.143-0.mp4",
+          "uri": "generator://signdata.cc.gatech.edu/popsign_v1_0/game/train/dance.tar#4a.7005-dance-2022_12_19_18_09_34.143-0.mp4"
+        },
+        "media": {
+          "input": {
+            "file": "input_video.mp4",
+            "width": 1944,
+            "height": 2592,
+            "fps": 120.0,
+            "num_frames": 228
+          },
+          "target": {
+            "file": "target_video.mp4",
+            "width": 1944,
+            "height": 2592,
+            "fps": 120.0,
+            "num_frames": 228
+          }
+        },
+        "reference": {
+          "directory": "reference",
+          "assets": [
+            {
+              "path": "reference/word_card.png",
+              "mime_type": "image/png",
+              "bytes": 37660,
+              "sha256": "0192a69363eade9357da63b93eb8c9ae9f78d25fce129286ab80bb7eb9082a05",
+              "properties": {
+                "width": 1944,
+                "height": 518
+              }
+            }
+          ]
+        },
+        "pipeline": {
+          "name": "task355-popsign-word-caption-overlay",
+          "version": "0.1.0",
+          "commit": "f240e9544338a511e3aa1b972a7ea71aba3772b7"
+        },
+        "optional": {
+          "source_inventory_sha256": "5873fd659e19708c3d0145b13e6ae14989f730562215eb774f8deaa2b434c1c5",
+          "source_catalog_sha256": "5f3eebe5edf7b03d1544c3d47760cadbdd962451fc9d7053587cc023b019889b",
+          "source_page_sha256": "a10baa8cac31d52d5fa97423922d839bb1b91863cc77cf214ea32338c6e6f79c",
+          "source_tar_etag": "2928313335",
+          "source_tar_content_length": 3606722560,
+          "source_original_member": "4a.7005-dance-2022_12_19_18_09_34.143-0.mp4",
+          "source_preview_name": "184-dance.mp4",
+          "anonymous_participant_id": "4a.7005",
+          "official_sign_slug": "dance",
+          "display_label": "DANCE",
+          "caption_card_height": 518,
+          "input_video_sha256": "c3ee2e68e38596196b6b3a969fa6b89740728191ca644d95be9163958a0f80b4",
+          "decoded_frame_count": 228,
+          "outside_overlay_max_channel_delta": 3,
+          "changed_overlay_pixels": 229594176
+        },
+        "identity": {
+          "sample_fingerprint": "cf8f5b1b9c46547743ce00a0ab8e884f1541bfa4c03f5774153ea801ebadbac9"
+        }
+      },
+      "metadata_text": "{\n  \"schema_version\": \"1.0\",\n  \"sample_id\": \"Task_355_reference_guided_isolated_sign_word_caption_overlay_000000662\",\n  \"task\": {\n    \"id\": \"Task_355\",\n    \"name\": \"reference_guided_isolated_sign_word_caption_overlay\",\n    \"modality\": \"rv2v\"\n  },\n  \"source\": {\n    \"dataset\": \"Georgia Tech PopSign ASL v1.0\",\n    \"split\": \"game/train\",\n    \"sample_id\": \"dance/4a.7005-dance-2022_12_19_18_09_34.143-0.mp4\",\n    \"uri\": \"generator://signdata.cc.gatech.edu/popsign_v1_0/game/train/dance.tar#4a.7005-dance-2022_12_19_18_09_34.143-0.mp4\"\n  },\n  \"media\": {\n    \"input\": {\n      \"file\": \"input_video.mp4\",\n      \"width\": 1944,\n      \"height\": 2592,\n      \"fps\": 120.0,\n      \"num_frames\": 228\n    },\n    \"target\": {\n      \"file\": \"target_video.mp4\",\n      \"width\": 1944,\n      \"height\": 2592,\n      \"fps\": 120.0,\n      \"num_frames\": 228\n    }\n  },\n  \"reference\": {\n    \"directory\": \"reference\",\n    \"assets\": [\n      {\n        \"path\": \"reference/word_card.png\",\n        \"mime_type\": \"image/png\",\n        \"bytes\": 37660,\n        \"sha256\": \"0192a69363eade9357da63b93eb8c9ae9f78d25fce129286ab80bb7eb9082a05\",\n        \"properties\": {\n          \"width\": 1944,\n          \"height\": 518\n        }\n      }\n    ]\n  },\n  \"pipeline\": {\n    \"name\": \"task355-popsign-word-caption-overlay\",\n    \"version\": \"0.1.0\",\n    \"commit\": \"f240e9544338a511e3aa1b972a7ea71aba3772b7\"\n  },\n  \"optional\": {\n    \"source_inventory_sha256\": \"5873fd659e19708c3d0145b13e6ae14989f730562215eb774f8deaa2b434c1c5\",\n    \"source_catalog_sha256\": \"5f3eebe5edf7b03d1544c3d47760cadbdd962451fc9d7053587cc023b019889b\",\n    \"source_page_sha256\": \"a10baa8cac31d52d5fa97423922d839bb1b91863cc77cf214ea32338c6e6f79c\",\n    \"source_tar_etag\": \"2928313335\",\n    \"source_tar_content_length\": 3606722560,\n    \"source_original_member\": \"4a.7005-dance-2022_12_19_18_09_34.143-0.mp4\",\n    \"source_preview_name\": \"184-dance.mp4\",\n    \"anonymous_participant_id\": \"4a.7005\",\n    \"official_sign_slug\": \"dance\",\n    \"display_label\": \"DANCE\",\n    \"caption_card_height\": 518,\n    \"input_video_sha256\": \"c3ee2e68e38596196b6b3a969fa6b89740728191ca644d95be9163958a0f80b4\",\n    \"decoded_frame_count\": 228,\n    \"outside_overlay_max_channel_delta\": 3,\n    \"changed_overlay_pixels\": 229594176\n  },\n  \"identity\": {\n    \"sample_fingerprint\": \"cf8f5b1b9c46547743ce00a0ab8e884f1541bfa4c03f5774153ea801ebadbac9\"\n  }\n}\n",
+      "files": {
+        "input_video.mp4": {
+          "bytes": 4889305,
+          "sha256": "c3ee2e68e38596196b6b3a969fa6b89740728191ca644d95be9163958a0f80b4"
+        },
+        "target_video.mp4": {
+          "bytes": 50292742,
+          "sha256": "21e691812fff9d086a405df496c5421b122dadf8cd7c1b40b63c78118362f01c"
+        },
+        "prompt.txt": {
+          "bytes": 266,
+          "sha256": "0f333a6877deca70cd48f550ac89f03a7236fdb206640db6fe1082d869c8a8d7"
+        },
+        "metadata.json": {
+          "bytes": 2333,
+          "sha256": "1a76197bbc5cfbd2bf663e6870d2b01512e12f547164dd7077797b88add9ab53"
+        }
+      },
+      "media": {
+        "input": {
+          "url": "https://github.com/Asysama/rv2v-task355-review/releases/download/gate-b-run-77990c45d93c/Task_355_reference_guided_isolated_sign_word_caption_overlay_000000662--input_video.mp4",
+          "bytes": 4889305,
+          "sha256": "c3ee2e68e38596196b6b3a969fa6b89740728191ca644d95be9163958a0f80b4",
+          "width": 1944,
+          "height": 2592,
+          "fps": 120.0,
+          "num_frames": 228
+        },
+        "target": {
+          "url": "https://github.com/Asysama/rv2v-task355-review/releases/download/gate-b-run-77990c45d93c/Task_355_reference_guided_isolated_sign_word_caption_overlay_000000662--target_video.mp4",
+          "bytes": 50292742,
+          "sha256": "21e691812fff9d086a405df496c5421b122dadf8cd7c1b40b63c78118362f01c",
+          "width": 1944,
+          "height": 2592,
+          "fps": 120.0,
+          "num_frames": 228
+        }
+      },
+      "references": [
+        {
+          "path": "reference/word_card.png",
+          "mime_type": "image/png",
+          "bytes": 37660,
+          "sha256": "0192a69363eade9357da63b93eb8c9ae9f78d25fce129286ab80bb7eb9082a05",
+          "properties": {
+            "width": 1944,
+            "height": 518
+          },
+          "url": "https://github.com/Asysama/rv2v-task355-review/releases/download/gate-b-run-77990c45d93c/Task_355_reference_guided_isolated_sign_word_caption_overlay_000000662--reference--word_card.png",
+          "presentation_kind": "image"
+        }
+      ],
+      "automated_checks": [
+        {
+          "id": "metadata-1.0",
+          "status": "PASS",
+          "summary": "Canonical Metadata 1.0 validation passed.",
+          "evidence": {
+            "schema_version": "1.0",
+            "commit": "f240e9544338a511e3aa1b972a7ea71aba3772b7"
+          }
+        },
+        {
+          "id": "full-frame-overlay",
+          "status": "PASS",
+          "summary": "Every decoded frame preserves the scene above the caption overlay.",
+          "evidence": {
+            "decoded_frames": 228,
+            "outside_overlay_max_channel_delta": 3,
+            "changed_overlay_pixels": 229594176
+          }
+        },
+        {
+          "id": "s3-exact-version-readback",
+          "status": "PASS",
+          "summary": "All five sample objects passed exact-VersionId byte readback.",
+          "evidence": {
+            "objects": 5,
+            "receipt_sha256": "e4d1ffbee7cb7d51ce3c7d757d3a8ffc08a603bfb99956a1df47f2cd7e5e0613"
+          }
+        }
+      ]
+    },
+    {
+      "sample_id": "Task_355_reference_guided_isolated_sign_word_caption_overlay_000001556",
+      "strata": [
+        "middle-vocabulary",
+        "label:jeans",
+        "caption-chars:5",
+        "participant-count:18",
+        "official-game-train"
+      ],
+      "selection_reason": "Middle alphabetic vocabulary cell",
+      "viewing_cues": [
+        "Read the complete Reference card before playback and match its word exactly to the Target caption.",
+        "Confirm Input and Target remain synchronized for the entire isolated sign.",
+        "Inspect the area above the bottom caption for any unintended scene change."
+      ],
+      "source": {
+        "dataset": "Georgia Tech PopSign ASL v1.0",
+        "sample_id": "jeans/gtsignstudy4a.8048-jeans-2023_01_27_15_42_53.445-0.mp4",
+        "uri": "generator://signdata.cc.gatech.edu/popsign_v1_0/game/train/jeans.tar#gtsignstudy4a.8048-jeans-2023_01_27_15_42_53.445-0.mp4"
+      },
+      "prompt": "Preserve the complete Input video, including its timing, framing, and scene. Overlay the exact English word shown in reference/word_card.png as the same readable bottom caption throughout the video. Do not add, remove, or alter anything outside that caption overlay.",
+      "metadata": {
+        "schema_version": "1.0",
+        "sample_id": "Task_355_reference_guided_isolated_sign_word_caption_overlay_000001556",
+        "task": {
+          "id": "Task_355",
+          "name": "reference_guided_isolated_sign_word_caption_overlay",
+          "modality": "rv2v"
+        },
+        "source": {
+          "dataset": "Georgia Tech PopSign ASL v1.0",
+          "split": "game/train",
+          "sample_id": "jeans/gtsignstudy4a.8048-jeans-2023_01_27_15_42_53.445-0.mp4",
+          "uri": "generator://signdata.cc.gatech.edu/popsign_v1_0/game/train/jeans.tar#gtsignstudy4a.8048-jeans-2023_01_27_15_42_53.445-0.mp4"
+        },
+        "media": {
+          "input": {
+            "file": "input_video.mp4",
+            "width": 1944,
+            "height": 2592,
+            "fps": 120.0,
+            "num_frames": 294
+          },
+          "target": {
+            "file": "target_video.mp4",
+            "width": 1944,
+            "height": 2592,
+            "fps": 120.0,
+            "num_frames": 294
+          }
+        },
+        "reference": {
+          "directory": "reference",
+          "assets": [
+            {
+              "path": "reference/word_card.png",
+              "mime_type": "image/png",
+              "bytes": 35877,
+              "sha256": "d24e884a89ce6aa39ea0d81b4ab730fdb76f4c86365748f3d9bd948ff67460a4",
+              "properties": {
+                "width": 1944,
+                "height": 518
+              }
+            }
+          ]
+        },
+        "pipeline": {
+          "name": "task355-popsign-word-caption-overlay",
+          "version": "0.1.0",
+          "commit": "f240e9544338a511e3aa1b972a7ea71aba3772b7"
+        },
+        "optional": {
+          "source_inventory_sha256": "5873fd659e19708c3d0145b13e6ae14989f730562215eb774f8deaa2b434c1c5",
+          "source_catalog_sha256": "5f3eebe5edf7b03d1544c3d47760cadbdd962451fc9d7053587cc023b019889b",
+          "source_page_sha256": "a38c19b906b23506fa0a29002f105d977917889ddb161634f5717b4ed38ccd15",
+          "source_tar_etag": "2655918799",
+          "source_tar_content_length": 1313873920,
+          "source_original_member": "gtsignstudy4a.8048-jeans-2023_01_27_15_42_53.445-0.mp4",
+          "source_preview_name": "62-jeans.mp4",
+          "anonymous_participant_id": "gtsignstudy4a.8048",
+          "official_sign_slug": "jeans",
+          "display_label": "JEANS",
+          "caption_card_height": 518,
+          "input_video_sha256": "c84704cd25e382b74d06ac82dade9638094dbab207573ef90411abb0f4852369",
+          "decoded_frame_count": 294,
+          "outside_overlay_max_channel_delta": 3,
+          "changed_overlay_pixels": 296055639
+        },
+        "identity": {
+          "sample_fingerprint": "fe075e93ba215c3953a3958eddfbff975714400961bfe8753288c243c0e68f8a"
+        }
+      },
+      "metadata_text": "{\n  \"schema_version\": \"1.0\",\n  \"sample_id\": \"Task_355_reference_guided_isolated_sign_word_caption_overlay_000001556\",\n  \"task\": {\n    \"id\": \"Task_355\",\n    \"name\": \"reference_guided_isolated_sign_word_caption_overlay\",\n    \"modality\": \"rv2v\"\n  },\n  \"source\": {\n    \"dataset\": \"Georgia Tech PopSign ASL v1.0\",\n    \"split\": \"game/train\",\n    \"sample_id\": \"jeans/gtsignstudy4a.8048-jeans-2023_01_27_15_42_53.445-0.mp4\",\n    \"uri\": \"generator://signdata.cc.gatech.edu/popsign_v1_0/game/train/jeans.tar#gtsignstudy4a.8048-jeans-2023_01_27_15_42_53.445-0.mp4\"\n  },\n  \"media\": {\n    \"input\": {\n      \"file\": \"input_video.mp4\",\n      \"width\": 1944,\n      \"height\": 2592,\n      \"fps\": 120.0,\n      \"num_frames\": 294\n    },\n    \"target\": {\n      \"file\": \"target_video.mp4\",\n      \"width\": 1944,\n      \"height\": 2592,\n      \"fps\": 120.0,\n      \"num_frames\": 294\n    }\n  },\n  \"reference\": {\n    \"directory\": \"reference\",\n    \"assets\": [\n      {\n        \"path\": \"reference/word_card.png\",\n        \"mime_type\": \"image/png\",\n        \"bytes\": 35877,\n        \"sha256\": \"d24e884a89ce6aa39ea0d81b4ab730fdb76f4c86365748f3d9bd948ff67460a4\",\n        \"properties\": {\n          \"width\": 1944,\n          \"height\": 518\n        }\n      }\n    ]\n  },\n  \"pipeline\": {\n    \"name\": \"task355-popsign-word-caption-overlay\",\n    \"version\": \"0.1.0\",\n    \"commit\": \"f240e9544338a511e3aa1b972a7ea71aba3772b7\"\n  },\n  \"optional\": {\n    \"source_inventory_sha256\": \"5873fd659e19708c3d0145b13e6ae14989f730562215eb774f8deaa2b434c1c5\",\n    \"source_catalog_sha256\": \"5f3eebe5edf7b03d1544c3d47760cadbdd962451fc9d7053587cc023b019889b\",\n    \"source_page_sha256\": \"a38c19b906b23506fa0a29002f105d977917889ddb161634f5717b4ed38ccd15\",\n    \"source_tar_etag\": \"2655918799\",\n    \"source_tar_content_length\": 1313873920,\n    \"source_original_member\": \"gtsignstudy4a.8048-jeans-2023_01_27_15_42_53.445-0.mp4\",\n    \"source_preview_name\": \"62-jeans.mp4\",\n    \"anonymous_participant_id\": \"gtsignstudy4a.8048\",\n    \"official_sign_slug\": \"jeans\",\n    \"display_label\": \"JEANS\",\n    \"caption_card_height\": 518,\n    \"input_video_sha256\": \"c84704cd25e382b74d06ac82dade9638094dbab207573ef90411abb0f4852369\",\n    \"decoded_frame_count\": 294,\n    \"outside_overlay_max_channel_delta\": 3,\n    \"changed_overlay_pixels\": 296055639\n  },\n  \"identity\": {\n    \"sample_fingerprint\": \"fe075e93ba215c3953a3958eddfbff975714400961bfe8753288c243c0e68f8a\"\n  }\n}\n",
+      "files": {
+        "input_video.mp4": {
+          "bytes": 4228257,
+          "sha256": "c84704cd25e382b74d06ac82dade9638094dbab207573ef90411abb0f4852369"
+        },
+        "target_video.mp4": {
+          "bytes": 59407304,
+          "sha256": "e585d5b4987b3916e39c5296e5124c212f13f7e3e791249d9b2c6ee2baa99c36"
+        },
+        "prompt.txt": {
+          "bytes": 266,
+          "sha256": "0f333a6877deca70cd48f550ac89f03a7236fdb206640db6fe1082d869c8a8d7"
+        },
+        "metadata.json": {
+          "bytes": 2376,
+          "sha256": "66eb844ec86abcc6c1068d832ef0ed4ad7abadc824d35775f33a35cd22279c84"
+        }
+      },
+      "media": {
+        "input": {
+          "url": "https://github.com/Asysama/rv2v-task355-review/releases/download/gate-b-run-77990c45d93c/Task_355_reference_guided_isolated_sign_word_caption_overlay_000001556--input_video.mp4",
+          "bytes": 4228257,
+          "sha256": "c84704cd25e382b74d06ac82dade9638094dbab207573ef90411abb0f4852369",
+          "width": 1944,
+          "height": 2592,
+          "fps": 120.0,
+          "num_frames": 294
+        },
+        "target": {
+          "url": "https://github.com/Asysama/rv2v-task355-review/releases/download/gate-b-run-77990c45d93c/Task_355_reference_guided_isolated_sign_word_caption_overlay_000001556--target_video.mp4",
+          "bytes": 59407304,
+          "sha256": "e585d5b4987b3916e39c5296e5124c212f13f7e3e791249d9b2c6ee2baa99c36",
+          "width": 1944,
+          "height": 2592,
+          "fps": 120.0,
+          "num_frames": 294
+        }
+      },
+      "references": [
+        {
+          "path": "reference/word_card.png",
+          "mime_type": "image/png",
+          "bytes": 35877,
+          "sha256": "d24e884a89ce6aa39ea0d81b4ab730fdb76f4c86365748f3d9bd948ff67460a4",
+          "properties": {
+            "width": 1944,
+            "height": 518
+          },
+          "url": "https://github.com/Asysama/rv2v-task355-review/releases/download/gate-b-run-77990c45d93c/Task_355_reference_guided_isolated_sign_word_caption_overlay_000001556--reference--word_card.png",
+          "presentation_kind": "image"
+        }
+      ],
+      "automated_checks": [
+        {
+          "id": "metadata-1.0",
+          "status": "PASS",
+          "summary": "Canonical Metadata 1.0 validation passed.",
+          "evidence": {
+            "schema_version": "1.0",
+            "commit": "f240e9544338a511e3aa1b972a7ea71aba3772b7"
+          }
+        },
+        {
+          "id": "full-frame-overlay",
+          "status": "PASS",
+          "summary": "Every decoded frame preserves the scene above the caption overlay.",
+          "evidence": {
+            "decoded_frames": 294,
+            "outside_overlay_max_channel_delta": 3,
+            "changed_overlay_pixels": 296055639
+          }
+        },
+        {
+          "id": "s3-exact-version-readback",
+          "status": "PASS",
+          "summary": "All five sample objects passed exact-VersionId byte readback.",
+          "evidence": {
+            "objects": 5,
+            "receipt_sha256": "e4d1ffbee7cb7d51ce3c7d757d3a8ffc08a603bfb99956a1df47f2cd7e5e0613"
+          }
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "stratum": "caption-chars:12",
+      "count": 1,
+      "sample_ids": [
+        "Task_355_reference_guided_isolated_sign_word_caption_overlay_000002270"
+      ]
+    },
+    {
+      "stratum": "caption-chars:14",
+      "count": 1,
+      "sample_ids": [
+        "Task_355_reference_guided_isolated_sign_word_caption_overlay_000001148"
+      ]
+    },
+    {
+      "stratum": "caption-chars:2",
+      "count": 1,
+      "sample_ids": [
+        "Task_355_reference_guided_isolated_sign_word_caption_overlay_000002760"
+      ]
+    },
+    {
+      "stratum": "caption-chars:3",
+      "count": 1,
+      "sample_ids": [
+        "Task_355_reference_guided_isolated_sign_word_caption_overlay_000002913"
+      ]
+    },
+    {
+      "stratum": "caption-chars:5",
+      "count": 3,
+      "sample_ids": [
+        "Task_355_reference_guided_isolated_sign_word_caption_overlay_000000840",
+        "Task_355_reference_guided_isolated_sign_word_caption_overlay_000000662",
+        "Task_355_reference_guided_isolated_sign_word_caption_overlay_000001556"
+      ]
+    },
+    {
+      "stratum": "caption-chars:7",
+      "count": 1,
+      "sample_ids": [
+        "Task_355_reference_guided_isolated_sign_word_caption_overlay_000000090"
+      ]
+    },
+    {
+      "stratum": "compound-caption",
+      "count": 1,
+      "sample_ids": [
+        "Task_355_reference_guided_isolated_sign_word_caption_overlay_000001148"
+      ]
+    },
+    {
+      "stratum": "fewest-participants",
+      "count": 1,
+      "sample_ids": [
+        "Task_355_reference_guided_isolated_sign_word_caption_overlay_000000840"
+      ]
+    },
+    {
+      "stratum": "label:another",
+      "count": 1,
+      "sample_ids": [
+        "Task_355_reference_guided_isolated_sign_word_caption_overlay_000000090"
+      ]
+    },
+    {
+      "stratum": "label:dance",
+      "count": 1,
+      "sample_ids": [
+        "Task_355_reference_guided_isolated_sign_word_caption_overlay_000000662"
+      ]
+    },
+    {
+      "stratum": "label:every",
+      "count": 1,
+      "sample_ids": [
+        "Task_355_reference_guided_isolated_sign_word_caption_overlay_000000840"
+      ]
+    },
+    {
+      "stratum": "label:glasswindow",
+      "count": 1,
+      "sample_ids": [
+        "Task_355_reference_guided_isolated_sign_word_caption_overlay_000001148"
+      ]
+    },
+    {
+      "stratum": "label:jeans",
+      "count": 1,
+      "sample_ids": [
+        "Task_355_reference_guided_isolated_sign_word_caption_overlay_000001556"
+      ]
+    },
+    {
+      "stratum": "label:refrigerator",
+      "count": 1,
+      "sample_ids": [
+        "Task_355_reference_guided_isolated_sign_word_caption_overlay_000002270"
+      ]
+    },
+    {
+      "stratum": "label:up",
+      "count": 1,
+      "sample_ids": [
+        "Task_355_reference_guided_isolated_sign_word_caption_overlay_000002760"
+      ]
+    },
+    {
+      "stratum": "label:why",
+      "count": 1,
+      "sample_ids": [
+        "Task_355_reference_guided_isolated_sign_word_caption_overlay_000002913"
+      ]
+    },
+    {
+      "stratum": "largest-tar",
+      "count": 1,
+      "sample_ids": [
+        "Task_355_reference_guided_isolated_sign_word_caption_overlay_000000662"
+      ]
+    },
+    {
+      "stratum": "longest-caption",
+      "count": 1,
+      "sample_ids": [
+        "Task_355_reference_guided_isolated_sign_word_caption_overlay_000002270"
+      ]
+    },
+    {
+      "stratum": "middle-vocabulary",
+      "count": 1,
+      "sample_ids": [
+        "Task_355_reference_guided_isolated_sign_word_caption_overlay_000001556"
+      ]
+    },
+    {
+      "stratum": "most-participants",
+      "count": 1,
+      "sample_ids": [
+        "Task_355_reference_guided_isolated_sign_word_caption_overlay_000000090"
+      ]
+    },
+    {
+      "stratum": "official-game-train",
+      "count": 8,
+      "sample_ids": [
+        "Task_355_reference_guided_isolated_sign_word_caption_overlay_000002760",
+        "Task_355_reference_guided_isolated_sign_word_caption_overlay_000002270",
+        "Task_355_reference_guided_isolated_sign_word_caption_overlay_000001148",
+        "Task_355_reference_guided_isolated_sign_word_caption_overlay_000000840",
+        "Task_355_reference_guided_isolated_sign_word_caption_overlay_000000090",
+        "Task_355_reference_guided_isolated_sign_word_caption_overlay_000002913",
+        "Task_355_reference_guided_isolated_sign_word_caption_overlay_000000662",
+        "Task_355_reference_guided_isolated_sign_word_caption_overlay_000001556"
+      ]
+    },
+    {
+      "stratum": "participant-count:14",
+      "count": 1,
+      "sample_ids": [
+        "Task_355_reference_guided_isolated_sign_word_caption_overlay_000000840"
+      ]
+    },
+    {
+      "stratum": "participant-count:17",
+      "count": 1,
+      "sample_ids": [
+        "Task_355_reference_guided_isolated_sign_word_caption_overlay_000002270"
+      ]
+    },
+    {
+      "stratum": "participant-count:18",
+      "count": 2,
+      "sample_ids": [
+        "Task_355_reference_guided_isolated_sign_word_caption_overlay_000001148",
+        "Task_355_reference_guided_isolated_sign_word_caption_overlay_000001556"
+      ]
+    },
+    {
+      "stratum": "participant-count:23",
+      "count": 1,
+      "sample_ids": [
+        "Task_355_reference_guided_isolated_sign_word_caption_overlay_000002913"
+      ]
+    },
+    {
+      "stratum": "participant-count:31",
+      "count": 3,
+      "sample_ids": [
+        "Task_355_reference_guided_isolated_sign_word_caption_overlay_000002760",
+        "Task_355_reference_guided_isolated_sign_word_caption_overlay_000000090",
+        "Task_355_reference_guided_isolated_sign_word_caption_overlay_000000662"
+      ]
+    },
+    {
+      "stratum": "shortest-caption",
+      "count": 1,
+      "sample_ids": [
+        "Task_355_reference_guided_isolated_sign_word_caption_overlay_000002760"
+      ]
+    },
+    {
+      "stratum": "smallest-tar",
+      "count": 1,
+      "sample_ids": [
+        "Task_355_reference_guided_isolated_sign_word_caption_overlay_000002913"
+      ]
+    }
+  ],
+  "automated_checks": [
+    {
+      "id": "repository",
+      "status": "PASS",
+      "summary": "Draft PR #58 binds the clean exact producing commit and complete Task tree.",
+      "evidence": {
+        "pr": 58,
+        "base_sha": "7291c061a39e8073e35415f68a84f8eff5599bb6",
+        "commit": "f240e9544338a511e3aa1b972a7ea71aba3772b7",
+        "tree_sha256": "6f77b8d9a6352ca9b3243d10af8d288adf13bd7aeb66bd7d37459d87edd701a9",
+        "foundation": "SUCCESS"
+      }
+    },
+    {
+      "id": "source-census",
+      "status": "PASS",
+      "summary": "Frozen source census contains exactly 3,000 unique public PopSign units.",
+      "evidence": {
+        "labels": 50,
+        "units": 3000,
+        "unique_members": 3000,
+        "source_inventory_sha256": "5873fd659e19708c3d0145b13e6ae14989f730562215eb774f8deaa2b434c1c5"
+      }
+    },
+    {
+      "id": "task-tests",
+      "status": "PASS",
+      "summary": "Exact implementation passed task, foundation, compile, CLI, and dependency checks.",
+      "evidence": {
+        "task_tests": "13/13 PASS",
+        "foundation_tests": "7/7 PASS",
+        "compileall": "PASS",
+        "cli_help": "4/4 PASS",
+        "pip_check": "PASS"
+      }
+    },
+    {
+      "id": "validation-payload",
+      "status": "PASS",
+      "summary": "Eight formal samples contain 32 core and 8 Reference objects.",
+      "evidence": {
+        "samples": 8,
+        "core_objects": 32,
+        "reference_objects": 8,
+        "payload_objects": 40,
+        "payload_bytes": 557602426
+      }
+    },
+    {
+      "id": "reproducibility",
+      "status": "PASS",
+      "summary": "Fresh reproduction is byte-identical and resume skips all complete samples.",
+      "evidence": {
+        "byte_identical": true,
+        "files": 40,
+        "resume_skipped": 8,
+        "payload_inventory_sha256": "5a46af185063d0705855d0ee2fe67eb4ac6bd4e0fa4595d10d5d835cd6a6f4f8"
+      }
+    },
+    {
+      "id": "full-frame-audit",
+      "status": "PASS",
+      "summary": "All 1,002 frames preserve non-overlay content within the declared codec tolerance.",
+      "evidence": {
+        "samples": 8,
+        "decoded_frames": 1002,
+        "maximum_outside_overlay_channel_delta": 3
+      }
+    },
+    {
+      "id": "s3-readback",
+      "status": "PASS",
+      "summary": "All 40 canonical objects passed create-only exact-VersionId SHA-256 readback.",
+      "evidence": {
+        "objects": 40,
+        "bytes": 557602426,
+        "receipt_sha256": "e4d1ffbee7cb7d51ce3c7d757d3a8ffc08a603bfb99956a1df47f2cd7e5e0613"
+      }
+    }
+  ],
+  "presentation": {
+    "title": "Task 355 Gate B Review",
+    "task_summary": "Use the Reference word card to verify that Target preserves the complete isolated-sign Input and adds only the exact bottom English caption.",
+    "privacy_mode": "public",
+    "playback_mode": "synchronized",
+    "review_question": "Does every Target preserve the complete Input and add exactly the Reference word as a readable bottom caption, with no unintended change elsewhere?"
+  },
+  "audit": {
+    "scope": "source",
+    "source_or_full_unit_count": 3000,
+    "machine_audited_unit_count": 3000,
+    "machine_passed_unit_count": 3000,
+    "machine_failed_unit_count": 0,
+    "formal_validation_unit_count": 8,
+    "human_reviewed_unit_count": 8,
+    "report_uri": "s3://rv2v-data/evidence/Task_355_reference_guided_isolated_sign_word_caption_overlay/runs/77990c45d93cdbddce2b4b346b84e87a991f113cf8b77420afb06fd3db8d566a/gate-b/prepublication/source/2026-08-27_gate-a-inventory-audit.json?versionId=rM9V..9Nsk3XBqoBQs_mHAiuCHpF3NZO",
+    "sha256": "d8b6cdebac32b86fbf45a280e62a8d3da7a1e99c7da746af4a9996915c739779"
+  },
+  "generated_at_utc": "2026-08-27T11:37:35.444576Z",
+  "evidence_digest": "a3b52c2c6eabba1b5ed11b9e2a6234847768f32fc5ca10c2db442c626398f7fd"
+}

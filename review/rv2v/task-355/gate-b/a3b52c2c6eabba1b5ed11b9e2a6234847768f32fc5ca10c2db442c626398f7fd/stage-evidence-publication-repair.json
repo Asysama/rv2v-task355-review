@@ -1,0 +1,24 @@
+{
+  "canonical_record": {
+    "bytes": 95567,
+    "evidence_digest": "a3b52c2c6eabba1b5ed11b9e2a6234847768f32fc5ca10c2db442c626398f7fd",
+    "key": "evidence/Task_355_reference_guided_isolated_sign_word_caption_overlay/runs/77990c45d93cdbddce2b4b346b84e87a991f113cf8b77420afb06fd3db8d566a/gate-b/stage/stage-evidence-a3b52c2c6eabba1b5ed11b9e2a6234847768f32fc5ca10c2db442c626398f7fd.json",
+    "sha256": "0390cc40ff10c2b55ce5df68ed7f61233fc9626191e4ab3a482b6d6e9b848116",
+    "valid_after_readback": true,
+    "version_id": "CaqTA9.f.OEOGmtggqS.k5k5HUCxAfxa",
+    "versioned_uri": "s3://rv2v-data/evidence/Task_355_reference_guided_isolated_sign_word_caption_overlay/runs/77990c45d93cdbddce2b4b346b84e87a991f113cf8b77420afb06fd3db8d566a/gate-b/stage/stage-evidence-a3b52c2c6eabba1b5ed11b9e2a6234847768f32fc5ca10c2db442c626398f7fd.json?versionId=CaqTA9.f.OEOGmtggqS.k5k5HUCxAfxa"
+  },
+  "generation_run_id": "77990c45d93cdbddce2b4b346b84e87a991f113cf8b77420afb06fd3db8d566a",
+  "producing_commit": "f240e9544338a511e3aa1b972a7ea71aba3772b7",
+  "reason": "Initial JSON serialization sorted embedded Metadata keys and fails canonical Metadata 1.0 order on readback; canonical Validation payload and producing commit are unchanged.",
+  "recorded_at_utc": "2026-08-27T11:38:55.128701Z",
+  "schema_version": "task355-stage-evidence-publication-repair/1",
+  "superseded_diagnostic": {
+    "bytes": 95567,
+    "key": "evidence/Task_355_reference_guided_isolated_sign_word_caption_overlay/runs/77990c45d93cdbddce2b4b346b84e87a991f113cf8b77420afb06fd3db8d566a/gate-b/stage/stage-evidence.json",
+    "sha256": "f9103187637df53a1762d0a0862c0f4cee695d30b4a83fd2fcb5dd2c47c36284",
+    "valid_after_readback": false,
+    "version_id": "3ltTj52nmPOOi5mTNN1RGlk4mz6Vuxwl"
+  },
+  "task_id": "Task_355"
+}

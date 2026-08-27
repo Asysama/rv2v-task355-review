@@ -1,0 +1,1541 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https:; media-src https:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+  <title>Task_355 · Gate B · RV2V Workflow 3.5.1</title>
+  <style>
+    :root{--bg:#071019;--panel:#0e2030;--panel2:#132b3e;--line:#2d526d;--text:#edf8ff;--muted:#a8bdcc;--cyan:#62dcff;--green:#56e0a4;--amber:#ffd06b;--red:#ff7c83}
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(circle at 12% 0,#174767 0,transparent 28%),var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,sans-serif}
+    main,.top{width:min(1440px,94vw);margin:auto}
+    .top{padding:42px 0 18px}
+    h1{font-size:clamp(38px,5vw,68px);line-height:1.02;margin:.15em 0}
+    h2{font-size:clamp(22px,2.4vw,34px);line-height:1.15;margin:.2em 0;overflow-wrap:anywhere}
+    h3{font-size:18px;margin:.15em 0}
+    .eyebrow{font:800 11px ui-monospace,monospace;letter-spacing:.13em;color:var(--cyan)}
+    .lede{font-size:18px;max-width:1050px;color:#d7e6ef}
+    .notice{padding:14px 16px;border:1px solid #84671e;background:#2b210c;border-radius:13px;color:#ffe5a6}
+    .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}
+    .compact-metrics{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+    .metric,.identity{border:1px solid var(--line);border-radius:14px;background:#091a28;padding:14px}
+    .metric b{display:block;color:var(--cyan);font-size:25px}
+    .identity{display:grid;grid-template-columns:190px 1fr;gap:6px 12px}
+    code{overflow-wrap:anywhere;color:#ccecff}
+    .role-panel{margin:10px 0 22px;padding:16px;border:1px solid var(--line);border-radius:14px;background:#091a28}
+    .contract-panel{margin:22px 0;padding:18px;border:1px solid var(--line);border-radius:14px;background:#091a28}
+    .status{display:inline-block;padding:2px 8px;border-radius:999px;font:800 11px ui-monospace,monospace}
+    .status.pass{color:var(--green);border:1px solid #287b5b;background:#092a20}
+    .status.fail{color:var(--red);border:1px solid #87464a;background:#301318}
+    .role-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    button{border:1px solid #477693;border-radius:9px;background:#123a54;color:var(--text);padding:9px 12px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
+    button:hover:not(:disabled){background:#18506f}
+    button.primary{background:#12617b;border-color:#45bfe7}
+    button.active{outline:3px solid var(--cyan)}
+    button.selected{outline:3px solid var(--green)}
+    button:disabled{opacity:.35;cursor:not-allowed}
+    input[type=file]{max-width:290px;color:var(--muted)}
+    .sample{margin:28px 0;padding:20px;border:1px solid var(--line);border-radius:19px;background:linear-gradient(145deg,var(--panel2),#081622);box-shadow:0 18px 45px #0004}
+    .sample-head,.section-heading{display:flex;justify-content:space-between;gap:18px;align-items:flex-start}
+    .chips{margin-top:8px}
+    .chip{display:inline-block;margin:0 6px 5px 0;padding:3px 8px;border:1px solid #3e6f8f;border-radius:999px;color:#c8e5f5;font:700 11px ui-monospace,monospace}
+    .completion{color:var(--amber);font:700 12px ui-monospace,monospace;text-align:right}
+    .completion.done{color:var(--green)}
+    .selection{color:#d4e4ee}
+    .playbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px;margin:14px 0;background:#06131e;border-radius:11px}
+    .playbar span{color:var(--muted)}
+    .media-section{margin:18px 0}
+    .count-badge{min-width:32px;padding:4px 9px;text-align:center;border:1px solid #3e6f8f;border-radius:999px;color:var(--cyan);font-weight:800}
+    .references{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:10px}
+    .comparison{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-top:10px}
+    .prediction{border-color:#2ca978;box-shadow:0 0 0 1px #2ca97855}
+    .prediction-proof{display:grid;gap:4px;margin-top:10px;padding:12px 14px;border:1px solid #287b5b;border-radius:11px;background:#092a20;color:#ccefe0}
+    .prediction-proof b{color:var(--green)}
+    figure{margin:0;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#02070b}
+    figcaption{display:flex;justify-content:space-between;gap:10px;padding:9px 11px;color:var(--muted);overflow-wrap:anywhere}
+    .media-label{color:var(--cyan);font:800 11px ui-monospace,monospace;letter-spacing:.08em;white-space:nowrap}
+    img,video{display:block;width:100%;max-height:560px;object-fit:contain;background:#000}
+    .reference img,.reference video{height:260px}
+    .download-reference{display:flex;min-height:260px;flex-direction:column;justify-content:center;align-items:center;gap:8px;padding:24px;color:var(--cyan);text-align:center;text-decoration:none;background:linear-gradient(145deg,#0c2638,#06121d)}
+    .download-reference span{max-width:260px;color:var(--muted)}
+    .prompt{margin:16px 0;padding:15px;border-left:4px solid var(--cyan);background:#071824;font-size:18px}
+    .prompt span{display:block;color:var(--cyan);font:800 11px ui-monospace,monospace;margin-bottom:5px}
+    .prompt p{margin:0;white-space:pre-wrap}
+    .cues{padding:12px 15px;background:#0a1a27;border-radius:10px}
+    details{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:10px}
+    summary{cursor:pointer;font-weight:700}
+    pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#03101a;padding:12px;border-radius:8px}
+    .check-list{padding-left:22px}
+    .check-list b{color:var(--green)}
+    .human-checklist{margin-top:16px;padding:14px;border:1px solid var(--line);border-radius:12px;background:#071824}
+    .table-wrap{overflow-x:auto}
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+    th{color:var(--muted);font-size:12px}
+    .human-cell{width:150px;text-align:center}
+    .human-cell input{width:22px;height:22px;accent-color:var(--green)}
+    .sample-check-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0} .sample-check-actions span{color:var(--muted);font:700 12px ui-monospace,monospace} .sample-check-actions button.done{border-color:#278c68;background:#123f32;color:var(--green)}
+    .decision{position:sticky;bottom:12px;margin:35px 0;padding:17px;border:1px solid #4d7996;border-radius:16px;background:#071723ee;backdrop-filter:blur(12px);z-index:20;box-shadow:0 16px 42px #0008} .decision-head{display:flex;align-items:center;justify-content:space-between;gap:12px} .decision-head h2{margin:.15em 0} .decision-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap} .decision button.selected{outline:3px solid var(--green)}
+    .decision.is-collapsed{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:calc(76px + env(safe-area-inset-bottom));width:54px;height:54px;margin:0;padding:0;border-radius:50%;z-index:1000} .decision.is-collapsed .decision-body,.decision.is-collapsed h2{display:none} .decision.is-collapsed .decision-head{width:100%;height:100%;display:block} .decision.is-collapsed #decision-toggle{width:100%;height:100%;padding:0;border:0;border-radius:50%;font-size:22px}
+    .next-incomplete{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));width:54px;height:54px;padding:0;border-radius:50%;z-index:1000;font-size:21px;box-shadow:0 10px 28px #0009} .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0} .review-focus{outline:4px solid var(--amber)!important;outline-offset:5px;animation:review-pulse 1.2s ease-out} @keyframes review-pulse{0%{box-shadow:0 0 0 0 #ffd06baa}100%{box-shadow:0 0 0 18px transparent}}
+    .footer-note{margin:22px 0 70px;color:var(--muted);text-align:center}
+    @media(max-width:900px){.metrics,.pair,.comparison{grid-template-columns:1fr}.identity{grid-template-columns:1fr}.sample-head{display:block}.completion{display:block;margin-top:10px;text-align:left}}
+  </style>
+</head>
+<body data-mode="synchronized"
+  data-evidence="a3b52c2c6eabba1b5ed11b9e2a6234847768f32fc5ca10c2db442c626398f7fd" data-workflow="engineering-workflow/3.5.0"
+  data-workflow-release="engineering-workflow/3.5.1">
+<header class="top">
+  <span class="eyebrow">HIPPOCAMPAL · RV2V · WORKFLOW 3.5.1 · GATE B</span>
+  <h1>Task_355<br>reference_guided_isolated_sign_word_caption_overlay</h1>
+  <p class="lede">Use the Reference word card to verify that Target preserves the complete isolated-sign Input and adds only the exact bottom English caption.</p>
+  <p class="notice"><b>public review evidence.</b>
+    synchronized playback. Owner completes this page first;
+    the Human Evaluator reviews the same immutable evidence after official Owner PASS.</p>
+  <div class="metrics">
+    
+    <div class="metric"><b>8</b>Validation data units</div>
+    <div class="metric"><b>32</b>core objects</div>
+    <div class="metric"><b>8</b>Reference objects</div>
+    <div class="metric"><b>40</b>total payload objects</div>
+    <div class="metric"><b>557,602,426</b>payload bytes</div>
+    <div class="metric"><b>8</b>review samples</div>
+    <div class="metric"><b>28</b>declared strata</div>
+  </div>
+  <div class="identity">
+    
+    <b>Repository / PR</b><span>hipo-dev/rv2v-reasoning · #58</span>
+    <b>Human Evaluator</b><code>yilan-zhang</code>
+    <b>Exact PR head</b><code>f240e9544338a511e3aa1b972a7ea71aba3772b7</code>
+    <b>Producing commit</b><code>f240e9544338a511e3aa1b972a7ea71aba3772b7</code>
+    <b>Full generation commit</b><code>not applicable at Gate B</code>
+    <b>Full task root</b><code>not applicable at Gate B</code>
+    <b>Full tree</b><code>not applicable at Gate B</code>
+    <b>Pipeline</b><span>task355-popsign-word-caption-overlay · 0.1.0</span>
+    <b>Generation run ID</b><code>77990c45d93cdbddce2b4b346b84e87a991f113cf8b77420afb06fd3db8d566a</code>
+    <b>Run manifest digest</b><code>7bfafbe662cd19aec85e5b17488514c6a0056d87440bcf507c5bc9c0116db4ed</code>
+    <b>Canonical data identity</b><code>s3://rv2v-data/validation/Task_355_reference_guided_isolated_sign_word_caption_overlay/runs/77990c45d93cdbddce2b4b346b84e87a991f113cf8b77420afb06fd3db8d566a/gate-b/</code>
+    <b>Review evidence identity</b><code>s3://rv2v-data/validation/Task_355_reference_guided_isolated_sign_word_caption_overlay/runs/77990c45d93cdbddce2b4b346b84e87a991f113cf8b77420afb06fd3db8d566a/gate-b/</code>
+    <b>Dataset identity</b><code>not applicable at Gate B</code>
+    <b>Evidence digest</b><code>a3b52c2c6eabba1b5ed11b9e2a6234847768f32fc5ca10c2db442c626398f7fd</code>
+    <b>Generated</b><code>2026-08-27T11:37:35.444576Z</code>
+  </div>
+</header>
+<main>
+  <section class="role-panel">
+    <span class="eyebrow">REVIEW SESSION</span>
+    <h2>Reviewer role</h2>
+    <p>Each role is stored separately in this browser. Human Evaluator controls remain locked
+      until an official Owner PASS attestation is imported.</p>
+    <div class="role-controls">
+      <button type="button" data-role-select="owner">Owner</button>
+      <button type="button" data-role-select="human-evaluator">Human Evaluator</button>
+      <label>Import official Owner attestation <input type="file" id="import-attestation" accept="application/json"></label>
+      <span id="role-state"></span>
+    </div>
+  </section>
+  
+  <section class="contract-panel" id="machine-result">
+    <span class="eyebrow">AUTOMATED AUDIT</span><h2>Machine result</h2>
+    <div class="metrics compact-metrics">
+      <div class="metric"><b>3,000</b>source scope</div>
+      <div class="metric"><b>3,000</b>machine audited</div>
+      <div class="metric"><b>3,000</b>machine PASS</div>
+      <div class="metric"><b>0</b>machine FAIL</div>
+      <div class="metric"><b>8</b>formal Validation</div>
+      <div class="metric"><b>8</b>human reviewed</div>
+    </div>
+    <p>Audit report: <code>s3://rv2v-data/evidence/Task_355_reference_guided_isolated_sign_word_caption_overlay/runs/77990c45d93cdbddce2b4b346b84e87a991f113cf8b77420afb06fd3db8d566a/gate-b/prepublication/source/2026-08-27_gate-a-inventory-audit.json?versionId=rM9V..9Nsk3XBqoBQs_mHAiuCHpF3NZO</code> · SHA-256 <code>d8b6cdebac32b86fbf45a280e62a8d3da7a1e99c7da746af4a9996915c739779</code></p>
+    <div class="table-wrap"><table><thead><tr><th>Check</th><th>Status</th><th>Summary</th></tr></thead>
+      <tbody><tr><td><code>repository</code></td><td><span class="status pass">PASS</span></td><td>Draft PR #58 binds the clean exact producing commit and complete Task tree.</td></tr><tr><td><code>source-census</code></td><td><span class="status pass">PASS</span></td><td>Frozen source census contains exactly 3,000 unique public PopSign units.</td></tr><tr><td><code>task-tests</code></td><td><span class="status pass">PASS</span></td><td>Exact implementation passed task, foundation, compile, CLI, and dependency checks.</td></tr><tr><td><code>validation-payload</code></td><td><span class="status pass">PASS</span></td><td>Eight formal samples contain 32 core and 8 Reference objects.</td></tr><tr><td><code>reproducibility</code></td><td><span class="status pass">PASS</span></td><td>Fresh reproduction is byte-identical and resume skips all complete samples.</td></tr><tr><td><code>full-frame-audit</code></td><td><span class="status pass">PASS</span></td><td>All 1,002 frames preserve non-overlay content within the declared codec tolerance.</td></tr><tr><td><code>s3-readback</code></td><td><span class="status pass">PASS</span></td><td>All 40 canonical objects passed create-only exact-VersionId SHA-256 readback.</td></tr></tbody></table></div>
+  </section>
+  
+  <section class="contract-panel" id="coverage">
+    <span class="eyebrow">FORMAL VALIDATION SELECTION</span><h2>Coverage</h2>
+    <p>8 reviewed samples across 28 declared strata. Every reviewed sample is bound below.</p>
+    <p>Expected Full units: <b>3,000</b> · Frozen 50-label PopSign game/train inventory with exactly 60 deterministic clips per label.</p>
+    <div class="table-wrap"><table><thead><tr><th>Stratum</th><th>Count</th><th>Sample IDs</th></tr></thead>
+      <tbody><tr><td>caption-chars:12</td><td>1</td><td><code>Task_355_reference_guided_isolated_sign_word_caption_overlay_000002270</code></td></tr><tr><td>caption-chars:14</td><td>1</td><td><code>Task_355_reference_guided_isolated_sign_word_caption_overlay_000001148</code></td></tr><tr><td>caption-chars:2</td><td>1</td><td><code>Task_355_reference_guided_isolated_sign_word_caption_overlay_000002760</code></td></tr><tr><td>caption-chars:3</td><td>1</td><td><code>Task_355_reference_guided_isolated_sign_word_caption_overlay_000002913</code></td></tr><tr><td>caption-chars:5</td><td>3</td><td><code>Task_355_reference_guided_isolated_sign_word_caption_overlay_000000840, Task_355_reference_guided_isolated_sign_word_caption_overlay_000000662, Task_355_reference_guided_isolated_sign_word_caption_overlay_000001556</code></td></tr><tr><td>caption-chars:7</td><td>1</td><td><code>Task_355_reference_guided_isolated_sign_word_caption_overlay_000000090</code></td></tr><tr><td>compound-caption</td><td>1</td><td><code>Task_355_reference_guided_isolated_sign_word_caption_overlay_000001148</code></td></tr><tr><td>fewest-participants</td><td>1</td><td><code>Task_355_reference_guided_isolated_sign_word_caption_overlay_000000840</code></td></tr><tr><td>label:another</td><td>1</td><td><code>Task_355_reference_guided_isolated_sign_word_caption_overlay_000000090</code></td></tr><tr><td>label:dance</td><td>1</td><td><code>Task_355_reference_guided_isolated_sign_word_caption_overlay_000000662</code></td></tr><tr><td>label:every</td><td>1</td><td><code>Task_355_reference_guided_isolated_sign_word_caption_overlay_000000840</code></td></tr><tr><td>label:glasswindow</td><td>1</td><td><code>Task_355_reference_guided_isolated_sign_word_caption_overlay_000001148</code></td></tr><tr><td>label:jeans</td><td>1</td><td><code>Task_355_reference_guided_isolated_sign_word_caption_overlay_000001556</code></td></tr><tr><td>label:refrigerator</td><td>1</td><td><code>Task_355_reference_guided_isolated_sign_word_caption_overlay_000002270</code></td></tr><tr><td>label:up</td><td>1</td><td><code>Task_355_reference_guided_isolated_sign_word_caption_overlay_000002760</code></td></tr><tr><td>label:why</td><td>1</td><td><code>Task_355_reference_guided_isolated_sign_word_caption_overlay_000002913</code></td></tr><tr><td>largest-tar</td><td>1</td><td><code>Task_355_reference_guided_isolated_sign_word_caption_overlay_000000662</code></td></tr><tr><td>longest-caption</td><td>1</td><td><code>Task_355_reference_guided_isolated_sign_word_caption_overlay_000002270</code></td></tr><tr><td>middle-vocabulary</td><td>1</td><td><code>Task_355_reference_guided_isolated_sign_word_caption_overlay_000001556</code></td></tr><tr><td>most-participants</td><td>1</td><td><code>Task_355_reference_guided_isolated_sign_word_caption_overlay_000000090</code></td></tr><tr><td>official-game-train</td><td>8</td><td><code>Task_355_reference_guided_isolated_sign_word_caption_overlay_000002760, Task_355_reference_guided_isolated_sign_word_caption_overlay_000002270, Task_355_reference_guided_isolated_sign_word_caption_overlay_000001148, Task_355_reference_guided_isolated_sign_word_caption_overlay_000000840, Task_355_reference_guided_isolated_sign_word_caption_overlay_000000090, Task_355_reference_guided_isolated_sign_word_caption_overlay_000002913, Task_355_reference_guided_isolated_sign_word_caption_overlay_000000662, Task_355_reference_guided_isolated_sign_word_caption_overlay_000001556</code></td></tr><tr><td>participant-count:14</td><td>1</td><td><code>Task_355_reference_guided_isolated_sign_word_caption_overlay_000000840</code></td></tr><tr><td>participant-count:17</td><td>1</td><td><code>Task_355_reference_guided_isolated_sign_word_caption_overlay_000002270</code></td></tr><tr><td>participant-count:18</td><td>2</td><td><code>Task_355_reference_guided_isolated_sign_word_caption_overlay_000001148, Task_355_reference_guided_isolated_sign_word_caption_overlay_000001556</code></td></tr><tr><td>participant-count:23</td><td>1</td><td><code>Task_355_reference_guided_isolated_sign_word_caption_overlay_000002913</code></td></tr><tr><td>participant-count:31</td><td>3</td><td><code>Task_355_reference_guided_isolated_sign_word_caption_overlay_000002760, Task_355_reference_guided_isolated_sign_word_caption_overlay_000000090, Task_355_reference_guided_isolated_sign_word_caption_overlay_000000662</code></td></tr><tr><td>shortest-caption</td><td>1</td><td><code>Task_355_reference_guided_isolated_sign_word_caption_overlay_000002760</code></td></tr><tr><td>smallest-tar</td><td>1</td><td><code>Task_355_reference_guided_isolated_sign_word_caption_overlay_000002913</code></td></tr></tbody></table></div>
+  </section>
+  
+<article class="sample" data-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000002760">
+  <header class="sample-head">
+    <div>
+      <span class="eyebrow">SAMPLE 01</span>
+      <h2>Task_355_reference_guided_isolated_sign_word_caption_overlay_000002760</h2>
+      <div class="chips"><span class="chip">shortest-caption</span><span class="chip">label:up</span><span class="chip">caption-chars:2</span><span class="chip">participant-count:31</span><span class="chip">official-game-train</span></div>
+    </div>
+    <span class="completion" data-completion>Required media not completed</span>
+  </header>
+  <p class="selection"><b>Source:</b> Georgia Tech PopSign ASL v1.0 · <code>up/4a.6001-up-2022_12_14_14_41_44.611-0.mp4</code><br>
+    <b>Selection:</b> Shortest frozen caption</p>
+  <section class="media-section">
+    <div class="section-heading"><div><span class="eyebrow">CONDITIONING ASSETS</span><h3>References</h3></div><span class="count-badge">1</span></div>
+    <div class="references"><figure class="reference"><figcaption><span class="media-label">REFERENCE 01</span><span>reference/word_card.png · image/png · 14,440 bytes</span></figcaption><img loading="lazy" src="https://github.com/Asysama/rv2v-task355-review/releases/download/gate-b-run-77990c45d93c/Task_355_reference_guided_isolated_sign_word_caption_overlay_000002760--reference--word_card.png" alt="reference/word_card.png" data-reference-kind="image"></figure></div>
+  </section>
+  <div class="playbar">
+    <button class="primary" type="button" data-start-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000002760">Start complete review</button>
+    <span data-play-status>Reference videos, Input, and Target are not completed.</span>
+  </div>
+  <section class="media-section">
+    <div class="section-heading"><div><span class="eyebrow">VIDEO PAIR</span><h3>Input / Target</h3></div></div>
+    <div class="pair comparison">
+    <figure><figcaption><span class="media-label">INPUT</span><span>62 frames · 1944×2592 · 30.0 fps</span></figcaption><video controls playsinline preload="metadata" src="https://github.com/Asysama/rv2v-task355-review/releases/download/gate-b-run-77990c45d93c/Task_355_reference_guided_isolated_sign_word_caption_overlay_000002760--input_video.mp4" data-media-id="Task_355_reference_guided_isolated_sign_word_caption_overlay_000002760:input" data-sample-id="Task_355_reference_guided_isolated_sign_word_caption_overlay_000002760" data-role="input"></video></figure>
+    
+    <figure><figcaption><span class="media-label">GROUND-TRUTH TARGET</span><span>evaluator-only · 62 frames · 1944×2592 · 30.0 fps</span></figcaption><video controls playsinline preload="metadata" src="https://github.com/Asysama/rv2v-task355-review/releases/download/gate-b-run-77990c45d93c/Task_355_reference_guided_isolated_sign_word_caption_overlay_000002760--target_video.mp4" data-media-id="Task_355_reference_guided_isolated_sign_word_caption_overlay_000002760:target" data-sample-id="Task_355_reference_guided_isolated_sign_word_caption_overlay_000002760" data-role="target"></video></figure>
+    </div>
+    
+  </section>
+  <section class="prompt"><span>EXACT PROMPT</span><p>Preserve the complete Input video, including its timing, framing, and scene. Overlay the exact English word shown in reference/word_card.png as the same readable bottom caption throughout the video. Do not add, remove, or alter anything outside that caption overlay.</p></section>
+  <section class="cues"><b>Watch for</b><ol><li>Read the complete Reference card before playback and match its word exactly to the Target caption.</li><li>Confirm Input and Target remain synchronized for the entire isolated sign.</li><li>Inspect the area above the bottom caption for any unintended scene change.</li></ol></section>
+  <details><summary>Complete exact metadata.json</summary><pre>{
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;sample_id&quot;: &quot;Task_355_reference_guided_isolated_sign_word_caption_overlay_000002760&quot;,
+  &quot;task&quot;: {
+    &quot;id&quot;: &quot;Task_355&quot;,
+    &quot;name&quot;: &quot;reference_guided_isolated_sign_word_caption_overlay&quot;,
+    &quot;modality&quot;: &quot;rv2v&quot;
+  },
+  &quot;source&quot;: {
+    &quot;dataset&quot;: &quot;Georgia Tech PopSign ASL v1.0&quot;,
+    &quot;split&quot;: &quot;game/train&quot;,
+    &quot;sample_id&quot;: &quot;up/4a.6001-up-2022_12_14_14_41_44.611-0.mp4&quot;,
+    &quot;uri&quot;: &quot;generator://signdata.cc.gatech.edu/popsign_v1_0/game/train/up.tar#4a.6001-up-2022_12_14_14_41_44.611-0.mp4&quot;
+  },
+  &quot;media&quot;: {
+    &quot;input&quot;: {
+      &quot;file&quot;: &quot;input_video.mp4&quot;,
+      &quot;width&quot;: 1944,
+      &quot;height&quot;: 2592,
+      &quot;fps&quot;: 30.0,
+      &quot;num_frames&quot;: 62
+    },
+    &quot;target&quot;: {
+      &quot;file&quot;: &quot;target_video.mp4&quot;,
+      &quot;width&quot;: 1944,
+      &quot;height&quot;: 2592,
+      &quot;fps&quot;: 30.0,
+      &quot;num_frames&quot;: 62
+    }
+  },
+  &quot;reference&quot;: {
+    &quot;directory&quot;: &quot;reference&quot;,
+    &quot;assets&quot;: [
+      {
+        &quot;path&quot;: &quot;reference/word_card.png&quot;,
+        &quot;mime_type&quot;: &quot;image/png&quot;,
+        &quot;bytes&quot;: 14440,
+        &quot;sha256&quot;: &quot;89a9a7916d7561b48ef5ee4eb2eeedd9cf762c9a328e5ceb69b40653c2a08002&quot;,
+        &quot;properties&quot;: {
+          &quot;width&quot;: 1944,
+          &quot;height&quot;: 518
+        }
+      }
+    ]
+  },
+  &quot;pipeline&quot;: {
+    &quot;name&quot;: &quot;task355-popsign-word-caption-overlay&quot;,
+    &quot;version&quot;: &quot;0.1.0&quot;,
+    &quot;commit&quot;: &quot;f240e9544338a511e3aa1b972a7ea71aba3772b7&quot;
+  },
+  &quot;optional&quot;: {
+    &quot;source_inventory_sha256&quot;: &quot;5873fd659e19708c3d0145b13e6ae14989f730562215eb774f8deaa2b434c1c5&quot;,
+    &quot;source_catalog_sha256&quot;: &quot;5f3eebe5edf7b03d1544c3d47760cadbdd962451fc9d7053587cc023b019889b&quot;,
+    &quot;source_page_sha256&quot;: &quot;52c08142b21acd73b49a78ab569cfaec0e24dce0216ebf380aaf3d4c4fab0ac8&quot;,
+    &quot;source_tar_etag&quot;: &quot;427957042&quot;,
+    &quot;source_tar_content_length&quot;: 3130071040,
+    &quot;source_original_member&quot;: &quot;4a.6001-up-2022_12_14_14_41_44.611-0.mp4&quot;,
+    &quot;source_preview_name&quot;: &quot;275-up.mp4&quot;,
+    &quot;anonymous_participant_id&quot;: &quot;4a.6001&quot;,
+    &quot;official_sign_slug&quot;: &quot;up&quot;,
+    &quot;display_label&quot;: &quot;UP&quot;,
+    &quot;caption_card_height&quot;: 518,
+    &quot;input_video_sha256&quot;: &quot;f5735177ab18d8ba0ea48bff359778e63098f76e1ef937d710f27de7f81255cd&quot;,
+    &quot;decoded_frame_count&quot;: 62,
+    &quot;outside_overlay_max_channel_delta&quot;: 3,
+    &quot;changed_overlay_pixels&quot;: 62433504
+  },
+  &quot;identity&quot;: {
+    &quot;sample_fingerprint&quot;: &quot;1962c267eaf03e37f8e7169b0d332f16205f6f95821b6f79b5ac2ad24a28ce7c&quot;
+  }
+}
+</pre></details>
+  <details><summary>Per-sample automated checks</summary><ul class="check-list"><li><b>metadata-1.0: PASS</b> — Canonical Metadata 1.0 validation passed.</li><li><b>full-frame-overlay: PASS</b> — Every decoded frame preserves the scene above the caption overlay.</li><li><b>s3-exact-version-readback: PASS</b> — All five sample objects passed exact-VersionId byte readback.</li></ul></details>
+  <section class="human-checklist">
+    <div class="section-heading"><div><span class="eyebrow">HUMAN GATE</span><h3>Required human checks</h3></div></div>
+    <p>Exactly three checks are required. The active reviewer can edit only their own column.</p>
+    <div class="sample-check-actions">
+      <button type="button" data-complete-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000002760">
+        ✓ Check all for this sample
+      </button>
+      <span data-sample-check-state>0 / 3 checks complete</span>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>Question</th><th>Owner</th><th>Human Evaluator</th></tr></thead>
+    <tbody><tr><th>Completed Input, Target, and every Reference review</th><td class="human-cell"><input type="checkbox" data-human-check data-review-role="owner" data-check-id="complete_media_review" data-check-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000002760" aria-label="owner: Completed Input, Target, and every Reference review"></td><td class="human-cell"><input type="checkbox" data-human-check data-review-role="human-evaluator" data-check-id="complete_media_review" data-check-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000002760" aria-label="human-evaluator: Completed Input, Target, and every Reference review"></td></tr><tr><th>Prompt and task semantics agree with the media</th><td class="human-cell"><input type="checkbox" data-human-check data-review-role="owner" data-check-id="prompt_task_semantics" data-check-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000002760" aria-label="owner: Prompt and task semantics agree with the media"></td><td class="human-cell"><input type="checkbox" data-human-check data-review-role="human-evaluator" data-check-id="prompt_task_semantics" data-check-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000002760" aria-label="human-evaluator: Prompt and task semantics agree with the media"></td></tr><tr><th>Metadata and automated results agree</th><td class="human-cell"><input type="checkbox" data-human-check data-review-role="owner" data-check-id="metadata_automated_agreement" data-check-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000002760" aria-label="owner: Metadata and automated results agree"></td><td class="human-cell"><input type="checkbox" data-human-check data-review-role="human-evaluator" data-check-id="metadata_automated_agreement" data-check-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000002760" aria-label="human-evaluator: Metadata and automated results agree"></td></tr></tbody></table></div>
+  </section>
+</article>
+<article class="sample" data-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000002270">
+  <header class="sample-head">
+    <div>
+      <span class="eyebrow">SAMPLE 02</span>
+      <h2>Task_355_reference_guided_isolated_sign_word_caption_overlay_000002270</h2>
+      <div class="chips"><span class="chip">longest-caption</span><span class="chip">label:refrigerator</span><span class="chip">caption-chars:12</span><span class="chip">participant-count:17</span><span class="chip">official-game-train</span></div>
+    </div>
+    <span class="completion" data-completion>Required media not completed</span>
+  </header>
+  <p class="selection"><b>Source:</b> Georgia Tech PopSign ASL v1.0 · <code>refrigerator/gtsignstudy4a.8049-refrigerator-2023_01_26_07_07_46.989-0.mp4</code><br>
+    <b>Selection:</b> Longest single-word frozen caption</p>
+  <section class="media-section">
+    <div class="section-heading"><div><span class="eyebrow">CONDITIONING ASSETS</span><h3>References</h3></div><span class="count-badge">1</span></div>
+    <div class="references"><figure class="reference"><figcaption><span class="media-label">REFERENCE 01</span><span>reference/word_card.png · image/png · 35,225 bytes</span></figcaption><img loading="lazy" src="https://github.com/Asysama/rv2v-task355-review/releases/download/gate-b-run-77990c45d93c/Task_355_reference_guided_isolated_sign_word_caption_overlay_000002270--reference--word_card.png" alt="reference/word_card.png" data-reference-kind="image"></figure></div>
+  </section>
+  <div class="playbar">
+    <button class="primary" type="button" data-start-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000002270">Start complete review</button>
+    <span data-play-status>Reference videos, Input, and Target are not completed.</span>
+  </div>
+  <section class="media-section">
+    <div class="section-heading"><div><span class="eyebrow">VIDEO PAIR</span><h3>Input / Target</h3></div></div>
+    <div class="pair comparison">
+    <figure><figcaption><span class="media-label">INPUT</span><span>134 frames · 1944×2592 · 120.0 fps</span></figcaption><video controls playsinline preload="metadata" src="https://github.com/Asysama/rv2v-task355-review/releases/download/gate-b-run-77990c45d93c/Task_355_reference_guided_isolated_sign_word_caption_overlay_000002270--input_video.mp4" data-media-id="Task_355_reference_guided_isolated_sign_word_caption_overlay_000002270:input" data-sample-id="Task_355_reference_guided_isolated_sign_word_caption_overlay_000002270" data-role="input"></video></figure>
+    
+    <figure><figcaption><span class="media-label">GROUND-TRUTH TARGET</span><span>evaluator-only · 134 frames · 1944×2592 · 120.0 fps</span></figcaption><video controls playsinline preload="metadata" src="https://github.com/Asysama/rv2v-task355-review/releases/download/gate-b-run-77990c45d93c/Task_355_reference_guided_isolated_sign_word_caption_overlay_000002270--target_video.mp4" data-media-id="Task_355_reference_guided_isolated_sign_word_caption_overlay_000002270:target" data-sample-id="Task_355_reference_guided_isolated_sign_word_caption_overlay_000002270" data-role="target"></video></figure>
+    </div>
+    
+  </section>
+  <section class="prompt"><span>EXACT PROMPT</span><p>Preserve the complete Input video, including its timing, framing, and scene. Overlay the exact English word shown in reference/word_card.png as the same readable bottom caption throughout the video. Do not add, remove, or alter anything outside that caption overlay.</p></section>
+  <section class="cues"><b>Watch for</b><ol><li>Read the complete Reference card before playback and match its word exactly to the Target caption.</li><li>Confirm Input and Target remain synchronized for the entire isolated sign.</li><li>Inspect the area above the bottom caption for any unintended scene change.</li></ol></section>
+  <details><summary>Complete exact metadata.json</summary><pre>{
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;sample_id&quot;: &quot;Task_355_reference_guided_isolated_sign_word_caption_overlay_000002270&quot;,
+  &quot;task&quot;: {
+    &quot;id&quot;: &quot;Task_355&quot;,
+    &quot;name&quot;: &quot;reference_guided_isolated_sign_word_caption_overlay&quot;,
+    &quot;modality&quot;: &quot;rv2v&quot;
+  },
+  &quot;source&quot;: {
+    &quot;dataset&quot;: &quot;Georgia Tech PopSign ASL v1.0&quot;,
+    &quot;split&quot;: &quot;game/train&quot;,
+    &quot;sample_id&quot;: &quot;refrigerator/gtsignstudy4a.8049-refrigerator-2023_01_26_07_07_46.989-0.mp4&quot;,
+    &quot;uri&quot;: &quot;generator://signdata.cc.gatech.edu/popsign_v1_0/game/train/refrigerator.tar#gtsignstudy4a.8049-refrigerator-2023_01_26_07_07_46.989-0.mp4&quot;
+  },
+  &quot;media&quot;: {
+    &quot;input&quot;: {
+      &quot;file&quot;: &quot;input_video.mp4&quot;,
+      &quot;width&quot;: 1944,
+      &quot;height&quot;: 2592,
+      &quot;fps&quot;: 120.0,
+      &quot;num_frames&quot;: 134
+    },
+    &quot;target&quot;: {
+      &quot;file&quot;: &quot;target_video.mp4&quot;,
+      &quot;width&quot;: 1944,
+      &quot;height&quot;: 2592,
+      &quot;fps&quot;: 120.0,
+      &quot;num_frames&quot;: 134
+    }
+  },
+  &quot;reference&quot;: {
+    &quot;directory&quot;: &quot;reference&quot;,
+    &quot;assets&quot;: [
+      {
+        &quot;path&quot;: &quot;reference/word_card.png&quot;,
+        &quot;mime_type&quot;: &quot;image/png&quot;,
+        &quot;bytes&quot;: 35225,
+        &quot;sha256&quot;: &quot;c0689eb9dbd7da715bf993241f365f96814c894926b710e1f6a3dd60a3b0762c&quot;,
+        &quot;properties&quot;: {
+          &quot;width&quot;: 1944,
+          &quot;height&quot;: 518
+        }
+      }
+    ]
+  },
+  &quot;pipeline&quot;: {
+    &quot;name&quot;: &quot;task355-popsign-word-caption-overlay&quot;,
+    &quot;version&quot;: &quot;0.1.0&quot;,
+    &quot;commit&quot;: &quot;f240e9544338a511e3aa1b972a7ea71aba3772b7&quot;
+  },
+  &quot;optional&quot;: {
+    &quot;source_inventory_sha256&quot;: &quot;5873fd659e19708c3d0145b13e6ae14989f730562215eb774f8deaa2b434c1c5&quot;,
+    &quot;source_catalog_sha256&quot;: &quot;5f3eebe5edf7b03d1544c3d47760cadbdd962451fc9d7053587cc023b019889b&quot;,
+    &quot;source_page_sha256&quot;: &quot;d2ff2c71d9961f68a9ea513a08b8bef9aa0b707dea3aedb6bd0bcaa3f40eced9&quot;,
+    &quot;source_tar_etag&quot;: &quot;3816426826&quot;,
+    &quot;source_tar_content_length&quot;: 1647063040,
+    &quot;source_original_member&quot;: &quot;gtsignstudy4a.8049-refrigerator-2023_01_26_07_07_46.989-0.mp4&quot;,
+    &quot;source_preview_name&quot;: &quot;60-refrigerator.mp4&quot;,
+    &quot;anonymous_participant_id&quot;: &quot;gtsignstudy4a.8049&quot;,
+    &quot;official_sign_slug&quot;: &quot;refrigerator&quot;,
+    &quot;display_label&quot;: &quot;REFRIGERATOR&quot;,
+    &quot;caption_card_height&quot;: 518,
+    &quot;input_video_sha256&quot;: &quot;b2b8e3953227b3e234353c03e2083d228952b2c5ea64600398ee780d648eeff6&quot;,
+    &quot;decoded_frame_count&quot;: 134,
+    &quot;outside_overlay_max_channel_delta&quot;: 3,
+    &quot;changed_overlay_pixels&quot;: 134936855
+  },
+  &quot;identity&quot;: {
+    &quot;sample_fingerprint&quot;: &quot;06b0fa0dcc5a1e99aa0bf53dc1b3525f943cda0d86c38f55f3b38c8d559e01a9&quot;
+  }
+}
+</pre></details>
+  <details><summary>Per-sample automated checks</summary><ul class="check-list"><li><b>metadata-1.0: PASS</b> — Canonical Metadata 1.0 validation passed.</li><li><b>full-frame-overlay: PASS</b> — Every decoded frame preserves the scene above the caption overlay.</li><li><b>s3-exact-version-readback: PASS</b> — All five sample objects passed exact-VersionId byte readback.</li></ul></details>
+  <section class="human-checklist">
+    <div class="section-heading"><div><span class="eyebrow">HUMAN GATE</span><h3>Required human checks</h3></div></div>
+    <p>Exactly three checks are required. The active reviewer can edit only their own column.</p>
+    <div class="sample-check-actions">
+      <button type="button" data-complete-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000002270">
+        ✓ Check all for this sample
+      </button>
+      <span data-sample-check-state>0 / 3 checks complete</span>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>Question</th><th>Owner</th><th>Human Evaluator</th></tr></thead>
+    <tbody><tr><th>Completed Input, Target, and every Reference review</th><td class="human-cell"><input type="checkbox" data-human-check data-review-role="owner" data-check-id="complete_media_review" data-check-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000002270" aria-label="owner: Completed Input, Target, and every Reference review"></td><td class="human-cell"><input type="checkbox" data-human-check data-review-role="human-evaluator" data-check-id="complete_media_review" data-check-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000002270" aria-label="human-evaluator: Completed Input, Target, and every Reference review"></td></tr><tr><th>Prompt and task semantics agree with the media</th><td class="human-cell"><input type="checkbox" data-human-check data-review-role="owner" data-check-id="prompt_task_semantics" data-check-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000002270" aria-label="owner: Prompt and task semantics agree with the media"></td><td class="human-cell"><input type="checkbox" data-human-check data-review-role="human-evaluator" data-check-id="prompt_task_semantics" data-check-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000002270" aria-label="human-evaluator: Prompt and task semantics agree with the media"></td></tr><tr><th>Metadata and automated results agree</th><td class="human-cell"><input type="checkbox" data-human-check data-review-role="owner" data-check-id="metadata_automated_agreement" data-check-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000002270" aria-label="owner: Metadata and automated results agree"></td><td class="human-cell"><input type="checkbox" data-human-check data-review-role="human-evaluator" data-check-id="metadata_automated_agreement" data-check-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000002270" aria-label="human-evaluator: Metadata and automated results agree"></td></tr></tbody></table></div>
+  </section>
+</article>
+<article class="sample" data-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000001148">
+  <header class="sample-head">
+    <div>
+      <span class="eyebrow">SAMPLE 03</span>
+      <h2>Task_355_reference_guided_isolated_sign_word_caption_overlay_000001148</h2>
+      <div class="chips"><span class="chip">compound-caption</span><span class="chip">label:glasswindow</span><span class="chip">caption-chars:14</span><span class="chip">participant-count:18</span><span class="chip">official-game-train</span></div>
+    </div>
+    <span class="completion" data-completion>Required media not completed</span>
+  </header>
+  <p class="selection"><b>Source:</b> Georgia Tech PopSign ASL v1.0 · <code>glasswindow/4a.8028-glasswindow-2023_01_10_15_10_43.540-1.mp4</code><br>
+    <b>Selection:</b> Compound-word formatting override</p>
+  <section class="media-section">
+    <div class="section-heading"><div><span class="eyebrow">CONDITIONING ASSETS</span><h3>References</h3></div><span class="count-badge">1</span></div>
+    <div class="references"><figure class="reference"><figcaption><span class="media-label">REFERENCE 01</span><span>reference/word_card.png · image/png · 53,811 bytes</span></figcaption><img loading="lazy" src="https://github.com/Asysama/rv2v-task355-review/releases/download/gate-b-run-77990c45d93c/Task_355_reference_guided_isolated_sign_word_caption_overlay_000001148--reference--word_card.png" alt="reference/word_card.png" data-reference-kind="image"></figure></div>
+  </section>
+  <div class="playbar">
+    <button class="primary" type="button" data-start-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000001148">Start complete review</button>
+    <span data-play-status>Reference videos, Input, and Target are not completed.</span>
+  </div>
+  <section class="media-section">
+    <div class="section-heading"><div><span class="eyebrow">VIDEO PAIR</span><h3>Input / Target</h3></div></div>
+    <div class="pair comparison">
+    <figure><figcaption><span class="media-label">INPUT</span><span>75 frames · 1944×2592 · 29.916666666666668 fps</span></figcaption><video controls playsinline preload="metadata" src="https://github.com/Asysama/rv2v-task355-review/releases/download/gate-b-run-77990c45d93c/Task_355_reference_guided_isolated_sign_word_caption_overlay_000001148--input_video.mp4" data-media-id="Task_355_reference_guided_isolated_sign_word_caption_overlay_000001148:input" data-sample-id="Task_355_reference_guided_isolated_sign_word_caption_overlay_000001148" data-role="input"></video></figure>
+    
+    <figure><figcaption><span class="media-label">GROUND-TRUTH TARGET</span><span>evaluator-only · 75 frames · 1944×2592 · 29.916666666666668 fps</span></figcaption><video controls playsinline preload="metadata" src="https://github.com/Asysama/rv2v-task355-review/releases/download/gate-b-run-77990c45d93c/Task_355_reference_guided_isolated_sign_word_caption_overlay_000001148--target_video.mp4" data-media-id="Task_355_reference_guided_isolated_sign_word_caption_overlay_000001148:target" data-sample-id="Task_355_reference_guided_isolated_sign_word_caption_overlay_000001148" data-role="target"></video></figure>
+    </div>
+    
+  </section>
+  <section class="prompt"><span>EXACT PROMPT</span><p>Preserve the complete Input video, including its timing, framing, and scene. Overlay the exact English word shown in reference/word_card.png as the same readable bottom caption throughout the video. Do not add, remove, or alter anything outside that caption overlay.</p></section>
+  <section class="cues"><b>Watch for</b><ol><li>Read the complete Reference card before playback and match its word exactly to the Target caption.</li><li>Confirm Input and Target remain synchronized for the entire isolated sign.</li><li>Inspect the area above the bottom caption for any unintended scene change.</li></ol></section>
+  <details><summary>Complete exact metadata.json</summary><pre>{
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;sample_id&quot;: &quot;Task_355_reference_guided_isolated_sign_word_caption_overlay_000001148&quot;,
+  &quot;task&quot;: {
+    &quot;id&quot;: &quot;Task_355&quot;,
+    &quot;name&quot;: &quot;reference_guided_isolated_sign_word_caption_overlay&quot;,
+    &quot;modality&quot;: &quot;rv2v&quot;
+  },
+  &quot;source&quot;: {
+    &quot;dataset&quot;: &quot;Georgia Tech PopSign ASL v1.0&quot;,
+    &quot;split&quot;: &quot;game/train&quot;,
+    &quot;sample_id&quot;: &quot;glasswindow/4a.8028-glasswindow-2023_01_10_15_10_43.540-1.mp4&quot;,
+    &quot;uri&quot;: &quot;generator://signdata.cc.gatech.edu/popsign_v1_0/game/train/glasswindow.tar#4a.8028-glasswindow-2023_01_10_15_10_43.540-1.mp4&quot;
+  },
+  &quot;media&quot;: {
+    &quot;input&quot;: {
+      &quot;file&quot;: &quot;input_video.mp4&quot;,
+      &quot;width&quot;: 1944,
+      &quot;height&quot;: 2592,
+      &quot;fps&quot;: 29.916666666666668,
+      &quot;num_frames&quot;: 75
+    },
+    &quot;target&quot;: {
+      &quot;file&quot;: &quot;target_video.mp4&quot;,
+      &quot;width&quot;: 1944,
+      &quot;height&quot;: 2592,
+      &quot;fps&quot;: 29.916666666666668,
+      &quot;num_frames&quot;: 75
+    }
+  },
+  &quot;reference&quot;: {
+    &quot;directory&quot;: &quot;reference&quot;,
+    &quot;assets&quot;: [
+      {
+        &quot;path&quot;: &quot;reference/word_card.png&quot;,
+        &quot;mime_type&quot;: &quot;image/png&quot;,
+        &quot;bytes&quot;: 53811,
+        &quot;sha256&quot;: &quot;64daeb3f9c6c9bf4f28a4527176a0fb052e295354374199581efaff1751ca56c&quot;,
+        &quot;properties&quot;: {
+          &quot;width&quot;: 1944,
+          &quot;height&quot;: 518
+        }
+      }
+    ]
+  },
+  &quot;pipeline&quot;: {
+    &quot;name&quot;: &quot;task355-popsign-word-caption-overlay&quot;,
+    &quot;version&quot;: &quot;0.1.0&quot;,
+    &quot;commit&quot;: &quot;f240e9544338a511e3aa1b972a7ea71aba3772b7&quot;
+  },
+  &quot;optional&quot;: {
+    &quot;source_inventory_sha256&quot;: &quot;5873fd659e19708c3d0145b13e6ae14989f730562215eb774f8deaa2b434c1c5&quot;,
+    &quot;source_catalog_sha256&quot;: &quot;5f3eebe5edf7b03d1544c3d47760cadbdd962451fc9d7053587cc023b019889b&quot;,
+    &quot;source_page_sha256&quot;: &quot;00e7c0f0fb0db95c9c4007da997e94b30a53b761c8d41db26f7097719a31658f&quot;,
+    &quot;source_tar_etag&quot;: &quot;304472085&quot;,
+    &quot;source_tar_content_length&quot;: 1651445760,
+    &quot;source_original_member&quot;: &quot;4a.8028-glasswindow-2023_01_10_15_10_43.540-1.mp4&quot;,
+    &quot;source_preview_name&quot;: &quot;176-glasswindow.mp4&quot;,
+    &quot;anonymous_participant_id&quot;: &quot;4a.8028&quot;,
+    &quot;official_sign_slug&quot;: &quot;glasswindow&quot;,
+    &quot;display_label&quot;: &quot;GLASS / WINDOW&quot;,
+    &quot;caption_card_height&quot;: 518,
+    &quot;input_video_sha256&quot;: &quot;6fe9d3037fdea9d77871b3d815e618f9a41553c00890d2019f3f4c744ff47241&quot;,
+    &quot;decoded_frame_count&quot;: 75,
+    &quot;outside_overlay_max_channel_delta&quot;: 3,
+    &quot;changed_overlay_pixels&quot;: 75524392
+  },
+  &quot;identity&quot;: {
+    &quot;sample_fingerprint&quot;: &quot;b21a28bc64dfd88f407481a4c99c99c9f8c543e27d0718dfb3cae41949f6c51f&quot;
+  }
+}
+</pre></details>
+  <details><summary>Per-sample automated checks</summary><ul class="check-list"><li><b>metadata-1.0: PASS</b> — Canonical Metadata 1.0 validation passed.</li><li><b>full-frame-overlay: PASS</b> — Every decoded frame preserves the scene above the caption overlay.</li><li><b>s3-exact-version-readback: PASS</b> — All five sample objects passed exact-VersionId byte readback.</li></ul></details>
+  <section class="human-checklist">
+    <div class="section-heading"><div><span class="eyebrow">HUMAN GATE</span><h3>Required human checks</h3></div></div>
+    <p>Exactly three checks are required. The active reviewer can edit only their own column.</p>
+    <div class="sample-check-actions">
+      <button type="button" data-complete-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000001148">
+        ✓ Check all for this sample
+      </button>
+      <span data-sample-check-state>0 / 3 checks complete</span>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>Question</th><th>Owner</th><th>Human Evaluator</th></tr></thead>
+    <tbody><tr><th>Completed Input, Target, and every Reference review</th><td class="human-cell"><input type="checkbox" data-human-check data-review-role="owner" data-check-id="complete_media_review" data-check-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000001148" aria-label="owner: Completed Input, Target, and every Reference review"></td><td class="human-cell"><input type="checkbox" data-human-check data-review-role="human-evaluator" data-check-id="complete_media_review" data-check-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000001148" aria-label="human-evaluator: Completed Input, Target, and every Reference review"></td></tr><tr><th>Prompt and task semantics agree with the media</th><td class="human-cell"><input type="checkbox" data-human-check data-review-role="owner" data-check-id="prompt_task_semantics" data-check-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000001148" aria-label="owner: Prompt and task semantics agree with the media"></td><td class="human-cell"><input type="checkbox" data-human-check data-review-role="human-evaluator" data-check-id="prompt_task_semantics" data-check-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000001148" aria-label="human-evaluator: Prompt and task semantics agree with the media"></td></tr><tr><th>Metadata and automated results agree</th><td class="human-cell"><input type="checkbox" data-human-check data-review-role="owner" data-check-id="metadata_automated_agreement" data-check-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000001148" aria-label="owner: Metadata and automated results agree"></td><td class="human-cell"><input type="checkbox" data-human-check data-review-role="human-evaluator" data-check-id="metadata_automated_agreement" data-check-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000001148" aria-label="human-evaluator: Metadata and automated results agree"></td></tr></tbody></table></div>
+  </section>
+</article>
+<article class="sample" data-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000000840">
+  <header class="sample-head">
+    <div>
+      <span class="eyebrow">SAMPLE 04</span>
+      <h2>Task_355_reference_guided_isolated_sign_word_caption_overlay_000000840</h2>
+      <div class="chips"><span class="chip">fewest-participants</span><span class="chip">label:every</span><span class="chip">caption-chars:5</span><span class="chip">participant-count:14</span><span class="chip">official-game-train</span></div>
+    </div>
+    <span class="completion" data-completion>Required media not completed</span>
+  </header>
+  <p class="selection"><b>Source:</b> Georgia Tech PopSign ASL v1.0 · <code>every/4a.7003-every-2023_01_01_13_46_41.848-0.mp4</code><br>
+    <b>Selection:</b> Fewest represented source participants</p>
+  <section class="media-section">
+    <div class="section-heading"><div><span class="eyebrow">CONDITIONING ASSETS</span><h3>References</h3></div><span class="count-badge">1</span></div>
+    <div class="references"><figure class="reference"><figcaption><span class="media-label">REFERENCE 01</span><span>reference/word_card.png · image/png · 28,405 bytes</span></figcaption><img loading="lazy" src="https://github.com/Asysama/rv2v-task355-review/releases/download/gate-b-run-77990c45d93c/Task_355_reference_guided_isolated_sign_word_caption_overlay_000000840--reference--word_card.png" alt="reference/word_card.png" data-reference-kind="image"></figure></div>
+  </section>
+  <div class="playbar">
+    <button class="primary" type="button" data-start-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000000840">Start complete review</button>
+    <span data-play-status>Reference videos, Input, and Target are not completed.</span>
+  </div>
+  <section class="media-section">
+    <div class="section-heading"><div><span class="eyebrow">VIDEO PAIR</span><h3>Input / Target</h3></div></div>
+    <div class="pair comparison">
+    <figure><figcaption><span class="media-label">INPUT</span><span>47 frames · 1944×2592 · 30.0 fps</span></figcaption><video controls playsinline preload="metadata" src="https://github.com/Asysama/rv2v-task355-review/releases/download/gate-b-run-77990c45d93c/Task_355_reference_guided_isolated_sign_word_caption_overlay_000000840--input_video.mp4" data-media-id="Task_355_reference_guided_isolated_sign_word_caption_overlay_000000840:input" data-sample-id="Task_355_reference_guided_isolated_sign_word_caption_overlay_000000840" data-role="input"></video></figure>
+    
+    <figure><figcaption><span class="media-label">GROUND-TRUTH TARGET</span><span>evaluator-only · 47 frames · 1944×2592 · 30.0 fps</span></figcaption><video controls playsinline preload="metadata" src="https://github.com/Asysama/rv2v-task355-review/releases/download/gate-b-run-77990c45d93c/Task_355_reference_guided_isolated_sign_word_caption_overlay_000000840--target_video.mp4" data-media-id="Task_355_reference_guided_isolated_sign_word_caption_overlay_000000840:target" data-sample-id="Task_355_reference_guided_isolated_sign_word_caption_overlay_000000840" data-role="target"></video></figure>
+    </div>
+    
+  </section>
+  <section class="prompt"><span>EXACT PROMPT</span><p>Preserve the complete Input video, including its timing, framing, and scene. Overlay the exact English word shown in reference/word_card.png as the same readable bottom caption throughout the video. Do not add, remove, or alter anything outside that caption overlay.</p></section>
+  <section class="cues"><b>Watch for</b><ol><li>Read the complete Reference card before playback and match its word exactly to the Target caption.</li><li>Confirm Input and Target remain synchronized for the entire isolated sign.</li><li>Inspect the area above the bottom caption for any unintended scene change.</li></ol></section>
+  <details><summary>Complete exact metadata.json</summary><pre>{
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;sample_id&quot;: &quot;Task_355_reference_guided_isolated_sign_word_caption_overlay_000000840&quot;,
+  &quot;task&quot;: {
+    &quot;id&quot;: &quot;Task_355&quot;,
+    &quot;name&quot;: &quot;reference_guided_isolated_sign_word_caption_overlay&quot;,
+    &quot;modality&quot;: &quot;rv2v&quot;
+  },
+  &quot;source&quot;: {
+    &quot;dataset&quot;: &quot;Georgia Tech PopSign ASL v1.0&quot;,
+    &quot;split&quot;: &quot;game/train&quot;,
+    &quot;sample_id&quot;: &quot;every/4a.7003-every-2023_01_01_13_46_41.848-0.mp4&quot;,
+    &quot;uri&quot;: &quot;generator://signdata.cc.gatech.edu/popsign_v1_0/game/train/every.tar#4a.7003-every-2023_01_01_13_46_41.848-0.mp4&quot;
+  },
+  &quot;media&quot;: {
+    &quot;input&quot;: {
+      &quot;file&quot;: &quot;input_video.mp4&quot;,
+      &quot;width&quot;: 1944,
+      &quot;height&quot;: 2592,
+      &quot;fps&quot;: 30.0,
+      &quot;num_frames&quot;: 47
+    },
+    &quot;target&quot;: {
+      &quot;file&quot;: &quot;target_video.mp4&quot;,
+      &quot;width&quot;: 1944,
+      &quot;height&quot;: 2592,
+      &quot;fps&quot;: 30.0,
+      &quot;num_frames&quot;: 47
+    }
+  },
+  &quot;reference&quot;: {
+    &quot;directory&quot;: &quot;reference&quot;,
+    &quot;assets&quot;: [
+      {
+        &quot;path&quot;: &quot;reference/word_card.png&quot;,
+        &quot;mime_type&quot;: &quot;image/png&quot;,
+        &quot;bytes&quot;: 28405,
+        &quot;sha256&quot;: &quot;b72c3718c8a911e59f5a1bb48acebb2a858412da22c603b9a4d73a175d7724bb&quot;,
+        &quot;properties&quot;: {
+          &quot;width&quot;: 1944,
+          &quot;height&quot;: 518
+        }
+      }
+    ]
+  },
+  &quot;pipeline&quot;: {
+    &quot;name&quot;: &quot;task355-popsign-word-caption-overlay&quot;,
+    &quot;version&quot;: &quot;0.1.0&quot;,
+    &quot;commit&quot;: &quot;f240e9544338a511e3aa1b972a7ea71aba3772b7&quot;
+  },
+  &quot;optional&quot;: {
+    &quot;source_inventory_sha256&quot;: &quot;5873fd659e19708c3d0145b13e6ae14989f730562215eb774f8deaa2b434c1c5&quot;,
+    &quot;source_catalog_sha256&quot;: &quot;5f3eebe5edf7b03d1544c3d47760cadbdd962451fc9d7053587cc023b019889b&quot;,
+    &quot;source_page_sha256&quot;: &quot;9cef08bd161a840da093b994691033f49d3e233e958cdb54093f9b35e3b04342&quot;,
+    &quot;source_tar_etag&quot;: &quot;500077576&quot;,
+    &quot;source_tar_content_length&quot;: 1218488320,
+    &quot;source_original_member&quot;: &quot;4a.7003-every-2023_01_01_13_46_41.848-0.mp4&quot;,
+    &quot;source_preview_name&quot;: &quot;57-every.mp4&quot;,
+    &quot;anonymous_participant_id&quot;: &quot;4a.7003&quot;,
+    &quot;official_sign_slug&quot;: &quot;every&quot;,
+    &quot;display_label&quot;: &quot;EVERY&quot;,
+    &quot;caption_card_height&quot;: 518,
+    &quot;input_video_sha256&quot;: &quot;866318dfadb63876205b6f16d9b89b90add4d069085f360ee78e4e1890ab9a7e&quot;,
+    &quot;decoded_frame_count&quot;: 47,
+    &quot;outside_overlay_max_channel_delta&quot;: 3,
+    &quot;changed_overlay_pixels&quot;: 47328618
+  },
+  &quot;identity&quot;: {
+    &quot;sample_fingerprint&quot;: &quot;1b59ebcf2019d2f42b32429c0dec28668bc177ecd8482d93b2aa05d769295336&quot;
+  }
+}
+</pre></details>
+  <details><summary>Per-sample automated checks</summary><ul class="check-list"><li><b>metadata-1.0: PASS</b> — Canonical Metadata 1.0 validation passed.</li><li><b>full-frame-overlay: PASS</b> — Every decoded frame preserves the scene above the caption overlay.</li><li><b>s3-exact-version-readback: PASS</b> — All five sample objects passed exact-VersionId byte readback.</li></ul></details>
+  <section class="human-checklist">
+    <div class="section-heading"><div><span class="eyebrow">HUMAN GATE</span><h3>Required human checks</h3></div></div>
+    <p>Exactly three checks are required. The active reviewer can edit only their own column.</p>
+    <div class="sample-check-actions">
+      <button type="button" data-complete-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000000840">
+        ✓ Check all for this sample
+      </button>
+      <span data-sample-check-state>0 / 3 checks complete</span>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>Question</th><th>Owner</th><th>Human Evaluator</th></tr></thead>
+    <tbody><tr><th>Completed Input, Target, and every Reference review</th><td class="human-cell"><input type="checkbox" data-human-check data-review-role="owner" data-check-id="complete_media_review" data-check-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000000840" aria-label="owner: Completed Input, Target, and every Reference review"></td><td class="human-cell"><input type="checkbox" data-human-check data-review-role="human-evaluator" data-check-id="complete_media_review" data-check-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000000840" aria-label="human-evaluator: Completed Input, Target, and every Reference review"></td></tr><tr><th>Prompt and task semantics agree with the media</th><td class="human-cell"><input type="checkbox" data-human-check data-review-role="owner" data-check-id="prompt_task_semantics" data-check-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000000840" aria-label="owner: Prompt and task semantics agree with the media"></td><td class="human-cell"><input type="checkbox" data-human-check data-review-role="human-evaluator" data-check-id="prompt_task_semantics" data-check-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000000840" aria-label="human-evaluator: Prompt and task semantics agree with the media"></td></tr><tr><th>Metadata and automated results agree</th><td class="human-cell"><input type="checkbox" data-human-check data-review-role="owner" data-check-id="metadata_automated_agreement" data-check-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000000840" aria-label="owner: Metadata and automated results agree"></td><td class="human-cell"><input type="checkbox" data-human-check data-review-role="human-evaluator" data-check-id="metadata_automated_agreement" data-check-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000000840" aria-label="human-evaluator: Metadata and automated results agree"></td></tr></tbody></table></div>
+  </section>
+</article>
+<article class="sample" data-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000000090">
+  <header class="sample-head">
+    <div>
+      <span class="eyebrow">SAMPLE 05</span>
+      <h2>Task_355_reference_guided_isolated_sign_word_caption_overlay_000000090</h2>
+      <div class="chips"><span class="chip">most-participants</span><span class="chip">label:another</span><span class="chip">caption-chars:7</span><span class="chip">participant-count:31</span><span class="chip">official-game-train</span></div>
+    </div>
+    <span class="completion" data-completion>Required media not completed</span>
+  </header>
+  <p class="selection"><b>Source:</b> Georgia Tech PopSign ASL v1.0 · <code>another/gtsignstudy4a.8050-another-2023_01_27_16_02_03.933-0.mp4</code><br>
+    <b>Selection:</b> Most represented source participants</p>
+  <section class="media-section">
+    <div class="section-heading"><div><span class="eyebrow">CONDITIONING ASSETS</span><h3>References</h3></div><span class="count-badge">1</span></div>
+    <div class="references"><figure class="reference"><figcaption><span class="media-label">REFERENCE 01</span><span>reference/word_card.png · image/png · 38,275 bytes</span></figcaption><img loading="lazy" src="https://github.com/Asysama/rv2v-task355-review/releases/download/gate-b-run-77990c45d93c/Task_355_reference_guided_isolated_sign_word_caption_overlay_000000090--reference--word_card.png" alt="reference/word_card.png" data-reference-kind="image"></figure></div>
+  </section>
+  <div class="playbar">
+    <button class="primary" type="button" data-start-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000000090">Start complete review</button>
+    <span data-play-status>Reference videos, Input, and Target are not completed.</span>
+  </div>
+  <section class="media-section">
+    <div class="section-heading"><div><span class="eyebrow">VIDEO PAIR</span><h3>Input / Target</h3></div></div>
+    <div class="pair comparison">
+    <figure><figcaption><span class="media-label">INPUT</span><span>84 frames · 1944×2592 · 30.0 fps</span></figcaption><video controls playsinline preload="metadata" src="https://github.com/Asysama/rv2v-task355-review/releases/download/gate-b-run-77990c45d93c/Task_355_reference_guided_isolated_sign_word_caption_overlay_000000090--input_video.mp4" data-media-id="Task_355_reference_guided_isolated_sign_word_caption_overlay_000000090:input" data-sample-id="Task_355_reference_guided_isolated_sign_word_caption_overlay_000000090" data-role="input"></video></figure>
+    
+    <figure><figcaption><span class="media-label">GROUND-TRUTH TARGET</span><span>evaluator-only · 84 frames · 1944×2592 · 30.0 fps</span></figcaption><video controls playsinline preload="metadata" src="https://github.com/Asysama/rv2v-task355-review/releases/download/gate-b-run-77990c45d93c/Task_355_reference_guided_isolated_sign_word_caption_overlay_000000090--target_video.mp4" data-media-id="Task_355_reference_guided_isolated_sign_word_caption_overlay_000000090:target" data-sample-id="Task_355_reference_guided_isolated_sign_word_caption_overlay_000000090" data-role="target"></video></figure>
+    </div>
+    
+  </section>
+  <section class="prompt"><span>EXACT PROMPT</span><p>Preserve the complete Input video, including its timing, framing, and scene. Overlay the exact English word shown in reference/word_card.png as the same readable bottom caption throughout the video. Do not add, remove, or alter anything outside that caption overlay.</p></section>
+  <section class="cues"><b>Watch for</b><ol><li>Read the complete Reference card before playback and match its word exactly to the Target caption.</li><li>Confirm Input and Target remain synchronized for the entire isolated sign.</li><li>Inspect the area above the bottom caption for any unintended scene change.</li></ol></section>
+  <details><summary>Complete exact metadata.json</summary><pre>{
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;sample_id&quot;: &quot;Task_355_reference_guided_isolated_sign_word_caption_overlay_000000090&quot;,
+  &quot;task&quot;: {
+    &quot;id&quot;: &quot;Task_355&quot;,
+    &quot;name&quot;: &quot;reference_guided_isolated_sign_word_caption_overlay&quot;,
+    &quot;modality&quot;: &quot;rv2v&quot;
+  },
+  &quot;source&quot;: {
+    &quot;dataset&quot;: &quot;Georgia Tech PopSign ASL v1.0&quot;,
+    &quot;split&quot;: &quot;game/train&quot;,
+    &quot;sample_id&quot;: &quot;another/gtsignstudy4a.8050-another-2023_01_27_16_02_03.933-0.mp4&quot;,
+    &quot;uri&quot;: &quot;generator://signdata.cc.gatech.edu/popsign_v1_0/game/train/another.tar#gtsignstudy4a.8050-another-2023_01_27_16_02_03.933-0.mp4&quot;
+  },
+  &quot;media&quot;: {
+    &quot;input&quot;: {
+      &quot;file&quot;: &quot;input_video.mp4&quot;,
+      &quot;width&quot;: 1944,
+      &quot;height&quot;: 2592,
+      &quot;fps&quot;: 30.0,
+      &quot;num_frames&quot;: 84
+    },
+    &quot;target&quot;: {
+      &quot;file&quot;: &quot;target_video.mp4&quot;,
+      &quot;width&quot;: 1944,
+      &quot;height&quot;: 2592,
+      &quot;fps&quot;: 30.0,
+      &quot;num_frames&quot;: 84
+    }
+  },
+  &quot;reference&quot;: {
+    &quot;directory&quot;: &quot;reference&quot;,
+    &quot;assets&quot;: [
+      {
+        &quot;path&quot;: &quot;reference/word_card.png&quot;,
+        &quot;mime_type&quot;: &quot;image/png&quot;,
+        &quot;bytes&quot;: 38275,
+        &quot;sha256&quot;: &quot;f2096b7ddc373e9a6b22b619c91e9b6cd29a7a585a091f693642b15d43bd7e1d&quot;,
+        &quot;properties&quot;: {
+          &quot;width&quot;: 1944,
+          &quot;height&quot;: 518
+        }
+      }
+    ]
+  },
+  &quot;pipeline&quot;: {
+    &quot;name&quot;: &quot;task355-popsign-word-caption-overlay&quot;,
+    &quot;version&quot;: &quot;0.1.0&quot;,
+    &quot;commit&quot;: &quot;f240e9544338a511e3aa1b972a7ea71aba3772b7&quot;
+  },
+  &quot;optional&quot;: {
+    &quot;source_inventory_sha256&quot;: &quot;5873fd659e19708c3d0145b13e6ae14989f730562215eb774f8deaa2b434c1c5&quot;,
+    &quot;source_catalog_sha256&quot;: &quot;5f3eebe5edf7b03d1544c3d47760cadbdd962451fc9d7053587cc023b019889b&quot;,
+    &quot;source_page_sha256&quot;: &quot;7c5aecd208b8301cacc9d41cb8ecbbc7d18f2b9eb3e55c944ec91de459097df5&quot;,
+    &quot;source_tar_etag&quot;: &quot;3748270934&quot;,
+    &quot;source_tar_content_length&quot;: 3153049600,
+    &quot;source_original_member&quot;: &quot;gtsignstudy4a.8050-another-2023_01_27_16_02_03.933-0.mp4&quot;,
+    &quot;source_preview_name&quot;: &quot;298-another.mp4&quot;,
+    &quot;anonymous_participant_id&quot;: &quot;gtsignstudy4a.8050&quot;,
+    &quot;official_sign_slug&quot;: &quot;another&quot;,
+    &quot;display_label&quot;: &quot;ANOTHER&quot;,
+    &quot;caption_card_height&quot;: 518,
+    &quot;input_video_sha256&quot;: &quot;dcd92cc96df2898bd87fd26202b321d9e188bac361bd0698dd67713c62ff0dc7&quot;,
+    &quot;decoded_frame_count&quot;: 84,
+    &quot;outside_overlay_max_channel_delta&quot;: 3,
+    &quot;changed_overlay_pixels&quot;: 84587326
+  },
+  &quot;identity&quot;: {
+    &quot;sample_fingerprint&quot;: &quot;e4f1db9ff5584d14dab1856c58c5f97981725b35fde127151b4397fedc7aeb4e&quot;
+  }
+}
+</pre></details>
+  <details><summary>Per-sample automated checks</summary><ul class="check-list"><li><b>metadata-1.0: PASS</b> — Canonical Metadata 1.0 validation passed.</li><li><b>full-frame-overlay: PASS</b> — Every decoded frame preserves the scene above the caption overlay.</li><li><b>s3-exact-version-readback: PASS</b> — All five sample objects passed exact-VersionId byte readback.</li></ul></details>
+  <section class="human-checklist">
+    <div class="section-heading"><div><span class="eyebrow">HUMAN GATE</span><h3>Required human checks</h3></div></div>
+    <p>Exactly three checks are required. The active reviewer can edit only their own column.</p>
+    <div class="sample-check-actions">
+      <button type="button" data-complete-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000000090">
+        ✓ Check all for this sample
+      </button>
+      <span data-sample-check-state>0 / 3 checks complete</span>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>Question</th><th>Owner</th><th>Human Evaluator</th></tr></thead>
+    <tbody><tr><th>Completed Input, Target, and every Reference review</th><td class="human-cell"><input type="checkbox" data-human-check data-review-role="owner" data-check-id="complete_media_review" data-check-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000000090" aria-label="owner: Completed Input, Target, and every Reference review"></td><td class="human-cell"><input type="checkbox" data-human-check data-review-role="human-evaluator" data-check-id="complete_media_review" data-check-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000000090" aria-label="human-evaluator: Completed Input, Target, and every Reference review"></td></tr><tr><th>Prompt and task semantics agree with the media</th><td class="human-cell"><input type="checkbox" data-human-check data-review-role="owner" data-check-id="prompt_task_semantics" data-check-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000000090" aria-label="owner: Prompt and task semantics agree with the media"></td><td class="human-cell"><input type="checkbox" data-human-check data-review-role="human-evaluator" data-check-id="prompt_task_semantics" data-check-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000000090" aria-label="human-evaluator: Prompt and task semantics agree with the media"></td></tr><tr><th>Metadata and automated results agree</th><td class="human-cell"><input type="checkbox" data-human-check data-review-role="owner" data-check-id="metadata_automated_agreement" data-check-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000000090" aria-label="owner: Metadata and automated results agree"></td><td class="human-cell"><input type="checkbox" data-human-check data-review-role="human-evaluator" data-check-id="metadata_automated_agreement" data-check-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000000090" aria-label="human-evaluator: Metadata and automated results agree"></td></tr></tbody></table></div>
+  </section>
+</article>
+<article class="sample" data-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000002913">
+  <header class="sample-head">
+    <div>
+      <span class="eyebrow">SAMPLE 06</span>
+      <h2>Task_355_reference_guided_isolated_sign_word_caption_overlay_000002913</h2>
+      <div class="chips"><span class="chip">smallest-tar</span><span class="chip">label:why</span><span class="chip">caption-chars:3</span><span class="chip">participant-count:23</span><span class="chip">official-game-train</span></div>
+    </div>
+    <span class="completion" data-completion>Required media not completed</span>
+  </header>
+  <p class="selection"><b>Source:</b> Georgia Tech PopSign ASL v1.0 · <code>why/4a.8030-why-2023_01_26_19_41_22.980-0.mp4</code><br>
+    <b>Selection:</b> Smallest immutable source tar</p>
+  <section class="media-section">
+    <div class="section-heading"><div><span class="eyebrow">CONDITIONING ASSETS</span><h3>References</h3></div><span class="count-badge">1</span></div>
+    <div class="references"><figure class="reference"><figcaption><span class="media-label">REFERENCE 01</span><span>reference/word_card.png · image/png · 26,094 bytes</span></figcaption><img loading="lazy" src="https://github.com/Asysama/rv2v-task355-review/releases/download/gate-b-run-77990c45d93c/Task_355_reference_guided_isolated_sign_word_caption_overlay_000002913--reference--word_card.png" alt="reference/word_card.png" data-reference-kind="image"></figure></div>
+  </section>
+  <div class="playbar">
+    <button class="primary" type="button" data-start-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000002913">Start complete review</button>
+    <span data-play-status>Reference videos, Input, and Target are not completed.</span>
+  </div>
+  <section class="media-section">
+    <div class="section-heading"><div><span class="eyebrow">VIDEO PAIR</span><h3>Input / Target</h3></div></div>
+    <div class="pair comparison">
+    <figure><figcaption><span class="media-label">INPUT</span><span>78 frames · 1944×2592 · 29.916666666666668 fps</span></figcaption><video controls playsinline preload="metadata" src="https://github.com/Asysama/rv2v-task355-review/releases/download/gate-b-run-77990c45d93c/Task_355_reference_guided_isolated_sign_word_caption_overlay_000002913--input_video.mp4" data-media-id="Task_355_reference_guided_isolated_sign_word_caption_overlay_000002913:input" data-sample-id="Task_355_reference_guided_isolated_sign_word_caption_overlay_000002913" data-role="input"></video></figure>
+    
+    <figure><figcaption><span class="media-label">GROUND-TRUTH TARGET</span><span>evaluator-only · 78 frames · 1944×2592 · 29.916666666666668 fps</span></figcaption><video controls playsinline preload="metadata" src="https://github.com/Asysama/rv2v-task355-review/releases/download/gate-b-run-77990c45d93c/Task_355_reference_guided_isolated_sign_word_caption_overlay_000002913--target_video.mp4" data-media-id="Task_355_reference_guided_isolated_sign_word_caption_overlay_000002913:target" data-sample-id="Task_355_reference_guided_isolated_sign_word_caption_overlay_000002913" data-role="target"></video></figure>
+    </div>
+    
+  </section>
+  <section class="prompt"><span>EXACT PROMPT</span><p>Preserve the complete Input video, including its timing, framing, and scene. Overlay the exact English word shown in reference/word_card.png as the same readable bottom caption throughout the video. Do not add, remove, or alter anything outside that caption overlay.</p></section>
+  <section class="cues"><b>Watch for</b><ol><li>Read the complete Reference card before playback and match its word exactly to the Target caption.</li><li>Confirm Input and Target remain synchronized for the entire isolated sign.</li><li>Inspect the area above the bottom caption for any unintended scene change.</li></ol></section>
+  <details><summary>Complete exact metadata.json</summary><pre>{
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;sample_id&quot;: &quot;Task_355_reference_guided_isolated_sign_word_caption_overlay_000002913&quot;,
+  &quot;task&quot;: {
+    &quot;id&quot;: &quot;Task_355&quot;,
+    &quot;name&quot;: &quot;reference_guided_isolated_sign_word_caption_overlay&quot;,
+    &quot;modality&quot;: &quot;rv2v&quot;
+  },
+  &quot;source&quot;: {
+    &quot;dataset&quot;: &quot;Georgia Tech PopSign ASL v1.0&quot;,
+    &quot;split&quot;: &quot;game/train&quot;,
+    &quot;sample_id&quot;: &quot;why/4a.8030-why-2023_01_26_19_41_22.980-0.mp4&quot;,
+    &quot;uri&quot;: &quot;generator://signdata.cc.gatech.edu/popsign_v1_0/game/train/why.tar#4a.8030-why-2023_01_26_19_41_22.980-0.mp4&quot;
+  },
+  &quot;media&quot;: {
+    &quot;input&quot;: {
+      &quot;file&quot;: &quot;input_video.mp4&quot;,
+      &quot;width&quot;: 1944,
+      &quot;height&quot;: 2592,
+      &quot;fps&quot;: 29.916666666666668,
+      &quot;num_frames&quot;: 78
+    },
+    &quot;target&quot;: {
+      &quot;file&quot;: &quot;target_video.mp4&quot;,
+      &quot;width&quot;: 1944,
+      &quot;height&quot;: 2592,
+      &quot;fps&quot;: 29.916666666666668,
+      &quot;num_frames&quot;: 78
+    }
+  },
+  &quot;reference&quot;: {
+    &quot;directory&quot;: &quot;reference&quot;,
+    &quot;assets&quot;: [
+      {
+        &quot;path&quot;: &quot;reference/word_card.png&quot;,
+        &quot;mime_type&quot;: &quot;image/png&quot;,
+        &quot;bytes&quot;: 26094,
+        &quot;sha256&quot;: &quot;55b437b1877976fdd7dd0b31dba6041d0272875f16a310d2bd96a52b210f3ab1&quot;,
+        &quot;properties&quot;: {
+          &quot;width&quot;: 1944,
+          &quot;height&quot;: 518
+        }
+      }
+    ]
+  },
+  &quot;pipeline&quot;: {
+    &quot;name&quot;: &quot;task355-popsign-word-caption-overlay&quot;,
+    &quot;version&quot;: &quot;0.1.0&quot;,
+    &quot;commit&quot;: &quot;f240e9544338a511e3aa1b972a7ea71aba3772b7&quot;
+  },
+  &quot;optional&quot;: {
+    &quot;source_inventory_sha256&quot;: &quot;5873fd659e19708c3d0145b13e6ae14989f730562215eb774f8deaa2b434c1c5&quot;,
+    &quot;source_catalog_sha256&quot;: &quot;5f3eebe5edf7b03d1544c3d47760cadbdd962451fc9d7053587cc023b019889b&quot;,
+    &quot;source_page_sha256&quot;: &quot;246d18dfb214ce55532f3023478b38da6e272413f21c35c6f8182fad2fa0f4ad&quot;,
+    &quot;source_tar_etag&quot;: &quot;2710139124&quot;,
+    &quot;source_tar_content_length&quot;: 1264875520,
+    &quot;source_original_member&quot;: &quot;4a.8030-why-2023_01_26_19_41_22.980-0.mp4&quot;,
+    &quot;source_preview_name&quot;: &quot;184-why.mp4&quot;,
+    &quot;anonymous_participant_id&quot;: &quot;4a.8030&quot;,
+    &quot;official_sign_slug&quot;: &quot;why&quot;,
+    &quot;display_label&quot;: &quot;WHY&quot;,
+    &quot;caption_card_height&quot;: 518,
+    &quot;input_video_sha256&quot;: &quot;775b22c95b27e81efde818c9cc8485e55bbdc058c1f29f5bf0a705a9fe63a555&quot;,
+    &quot;decoded_frame_count&quot;: 78,
+    &quot;outside_overlay_max_channel_delta&quot;: 3,
+    &quot;changed_overlay_pixels&quot;: 78545376
+  },
+  &quot;identity&quot;: {
+    &quot;sample_fingerprint&quot;: &quot;24a37841f76bf067063d9b040e4149fff2f04f1cf0ff29aecc8898b91ac37716&quot;
+  }
+}
+</pre></details>
+  <details><summary>Per-sample automated checks</summary><ul class="check-list"><li><b>metadata-1.0: PASS</b> — Canonical Metadata 1.0 validation passed.</li><li><b>full-frame-overlay: PASS</b> — Every decoded frame preserves the scene above the caption overlay.</li><li><b>s3-exact-version-readback: PASS</b> — All five sample objects passed exact-VersionId byte readback.</li></ul></details>
+  <section class="human-checklist">
+    <div class="section-heading"><div><span class="eyebrow">HUMAN GATE</span><h3>Required human checks</h3></div></div>
+    <p>Exactly three checks are required. The active reviewer can edit only their own column.</p>
+    <div class="sample-check-actions">
+      <button type="button" data-complete-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000002913">
+        ✓ Check all for this sample
+      </button>
+      <span data-sample-check-state>0 / 3 checks complete</span>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>Question</th><th>Owner</th><th>Human Evaluator</th></tr></thead>
+    <tbody><tr><th>Completed Input, Target, and every Reference review</th><td class="human-cell"><input type="checkbox" data-human-check data-review-role="owner" data-check-id="complete_media_review" data-check-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000002913" aria-label="owner: Completed Input, Target, and every Reference review"></td><td class="human-cell"><input type="checkbox" data-human-check data-review-role="human-evaluator" data-check-id="complete_media_review" data-check-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000002913" aria-label="human-evaluator: Completed Input, Target, and every Reference review"></td></tr><tr><th>Prompt and task semantics agree with the media</th><td class="human-cell"><input type="checkbox" data-human-check data-review-role="owner" data-check-id="prompt_task_semantics" data-check-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000002913" aria-label="owner: Prompt and task semantics agree with the media"></td><td class="human-cell"><input type="checkbox" data-human-check data-review-role="human-evaluator" data-check-id="prompt_task_semantics" data-check-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000002913" aria-label="human-evaluator: Prompt and task semantics agree with the media"></td></tr><tr><th>Metadata and automated results agree</th><td class="human-cell"><input type="checkbox" data-human-check data-review-role="owner" data-check-id="metadata_automated_agreement" data-check-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000002913" aria-label="owner: Metadata and automated results agree"></td><td class="human-cell"><input type="checkbox" data-human-check data-review-role="human-evaluator" data-check-id="metadata_automated_agreement" data-check-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000002913" aria-label="human-evaluator: Metadata and automated results agree"></td></tr></tbody></table></div>
+  </section>
+</article>
+<article class="sample" data-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000000662">
+  <header class="sample-head">
+    <div>
+      <span class="eyebrow">SAMPLE 07</span>
+      <h2>Task_355_reference_guided_isolated_sign_word_caption_overlay_000000662</h2>
+      <div class="chips"><span class="chip">largest-tar</span><span class="chip">label:dance</span><span class="chip">caption-chars:5</span><span class="chip">participant-count:31</span><span class="chip">official-game-train</span></div>
+    </div>
+    <span class="completion" data-completion>Required media not completed</span>
+  </header>
+  <p class="selection"><b>Source:</b> Georgia Tech PopSign ASL v1.0 · <code>dance/4a.7005-dance-2022_12_19_18_09_34.143-0.mp4</code><br>
+    <b>Selection:</b> Largest immutable source tar</p>
+  <section class="media-section">
+    <div class="section-heading"><div><span class="eyebrow">CONDITIONING ASSETS</span><h3>References</h3></div><span class="count-badge">1</span></div>
+    <div class="references"><figure class="reference"><figcaption><span class="media-label">REFERENCE 01</span><span>reference/word_card.png · image/png · 37,660 bytes</span></figcaption><img loading="lazy" src="https://github.com/Asysama/rv2v-task355-review/releases/download/gate-b-run-77990c45d93c/Task_355_reference_guided_isolated_sign_word_caption_overlay_000000662--reference--word_card.png" alt="reference/word_card.png" data-reference-kind="image"></figure></div>
+  </section>
+  <div class="playbar">
+    <button class="primary" type="button" data-start-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000000662">Start complete review</button>
+    <span data-play-status>Reference videos, Input, and Target are not completed.</span>
+  </div>
+  <section class="media-section">
+    <div class="section-heading"><div><span class="eyebrow">VIDEO PAIR</span><h3>Input / Target</h3></div></div>
+    <div class="pair comparison">
+    <figure><figcaption><span class="media-label">INPUT</span><span>228 frames · 1944×2592 · 120.0 fps</span></figcaption><video controls playsinline preload="metadata" src="https://github.com/Asysama/rv2v-task355-review/releases/download/gate-b-run-77990c45d93c/Task_355_reference_guided_isolated_sign_word_caption_overlay_000000662--input_video.mp4" data-media-id="Task_355_reference_guided_isolated_sign_word_caption_overlay_000000662:input" data-sample-id="Task_355_reference_guided_isolated_sign_word_caption_overlay_000000662" data-role="input"></video></figure>
+    
+    <figure><figcaption><span class="media-label">GROUND-TRUTH TARGET</span><span>evaluator-only · 228 frames · 1944×2592 · 120.0 fps</span></figcaption><video controls playsinline preload="metadata" src="https://github.com/Asysama/rv2v-task355-review/releases/download/gate-b-run-77990c45d93c/Task_355_reference_guided_isolated_sign_word_caption_overlay_000000662--target_video.mp4" data-media-id="Task_355_reference_guided_isolated_sign_word_caption_overlay_000000662:target" data-sample-id="Task_355_reference_guided_isolated_sign_word_caption_overlay_000000662" data-role="target"></video></figure>
+    </div>
+    
+  </section>
+  <section class="prompt"><span>EXACT PROMPT</span><p>Preserve the complete Input video, including its timing, framing, and scene. Overlay the exact English word shown in reference/word_card.png as the same readable bottom caption throughout the video. Do not add, remove, or alter anything outside that caption overlay.</p></section>
+  <section class="cues"><b>Watch for</b><ol><li>Read the complete Reference card before playback and match its word exactly to the Target caption.</li><li>Confirm Input and Target remain synchronized for the entire isolated sign.</li><li>Inspect the area above the bottom caption for any unintended scene change.</li></ol></section>
+  <details><summary>Complete exact metadata.json</summary><pre>{
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;sample_id&quot;: &quot;Task_355_reference_guided_isolated_sign_word_caption_overlay_000000662&quot;,
+  &quot;task&quot;: {
+    &quot;id&quot;: &quot;Task_355&quot;,
+    &quot;name&quot;: &quot;reference_guided_isolated_sign_word_caption_overlay&quot;,
+    &quot;modality&quot;: &quot;rv2v&quot;
+  },
+  &quot;source&quot;: {
+    &quot;dataset&quot;: &quot;Georgia Tech PopSign ASL v1.0&quot;,
+    &quot;split&quot;: &quot;game/train&quot;,
+    &quot;sample_id&quot;: &quot;dance/4a.7005-dance-2022_12_19_18_09_34.143-0.mp4&quot;,
+    &quot;uri&quot;: &quot;generator://signdata.cc.gatech.edu/popsign_v1_0/game/train/dance.tar#4a.7005-dance-2022_12_19_18_09_34.143-0.mp4&quot;
+  },
+  &quot;media&quot;: {
+    &quot;input&quot;: {
+      &quot;file&quot;: &quot;input_video.mp4&quot;,
+      &quot;width&quot;: 1944,
+      &quot;height&quot;: 2592,
+      &quot;fps&quot;: 120.0,
+      &quot;num_frames&quot;: 228
+    },
+    &quot;target&quot;: {
+      &quot;file&quot;: &quot;target_video.mp4&quot;,
+      &quot;width&quot;: 1944,
+      &quot;height&quot;: 2592,
+      &quot;fps&quot;: 120.0,
+      &quot;num_frames&quot;: 228
+    }
+  },
+  &quot;reference&quot;: {
+    &quot;directory&quot;: &quot;reference&quot;,
+    &quot;assets&quot;: [
+      {
+        &quot;path&quot;: &quot;reference/word_card.png&quot;,
+        &quot;mime_type&quot;: &quot;image/png&quot;,
+        &quot;bytes&quot;: 37660,
+        &quot;sha256&quot;: &quot;0192a69363eade9357da63b93eb8c9ae9f78d25fce129286ab80bb7eb9082a05&quot;,
+        &quot;properties&quot;: {
+          &quot;width&quot;: 1944,
+          &quot;height&quot;: 518
+        }
+      }
+    ]
+  },
+  &quot;pipeline&quot;: {
+    &quot;name&quot;: &quot;task355-popsign-word-caption-overlay&quot;,
+    &quot;version&quot;: &quot;0.1.0&quot;,
+    &quot;commit&quot;: &quot;f240e9544338a511e3aa1b972a7ea71aba3772b7&quot;
+  },
+  &quot;optional&quot;: {
+    &quot;source_inventory_sha256&quot;: &quot;5873fd659e19708c3d0145b13e6ae14989f730562215eb774f8deaa2b434c1c5&quot;,
+    &quot;source_catalog_sha256&quot;: &quot;5f3eebe5edf7b03d1544c3d47760cadbdd962451fc9d7053587cc023b019889b&quot;,
+    &quot;source_page_sha256&quot;: &quot;a10baa8cac31d52d5fa97423922d839bb1b91863cc77cf214ea32338c6e6f79c&quot;,
+    &quot;source_tar_etag&quot;: &quot;2928313335&quot;,
+    &quot;source_tar_content_length&quot;: 3606722560,
+    &quot;source_original_member&quot;: &quot;4a.7005-dance-2022_12_19_18_09_34.143-0.mp4&quot;,
+    &quot;source_preview_name&quot;: &quot;184-dance.mp4&quot;,
+    &quot;anonymous_participant_id&quot;: &quot;4a.7005&quot;,
+    &quot;official_sign_slug&quot;: &quot;dance&quot;,
+    &quot;display_label&quot;: &quot;DANCE&quot;,
+    &quot;caption_card_height&quot;: 518,
+    &quot;input_video_sha256&quot;: &quot;c3ee2e68e38596196b6b3a969fa6b89740728191ca644d95be9163958a0f80b4&quot;,
+    &quot;decoded_frame_count&quot;: 228,
+    &quot;outside_overlay_max_channel_delta&quot;: 3,
+    &quot;changed_overlay_pixels&quot;: 229594176
+  },
+  &quot;identity&quot;: {
+    &quot;sample_fingerprint&quot;: &quot;cf8f5b1b9c46547743ce00a0ab8e884f1541bfa4c03f5774153ea801ebadbac9&quot;
+  }
+}
+</pre></details>
+  <details><summary>Per-sample automated checks</summary><ul class="check-list"><li><b>metadata-1.0: PASS</b> — Canonical Metadata 1.0 validation passed.</li><li><b>full-frame-overlay: PASS</b> — Every decoded frame preserves the scene above the caption overlay.</li><li><b>s3-exact-version-readback: PASS</b> — All five sample objects passed exact-VersionId byte readback.</li></ul></details>
+  <section class="human-checklist">
+    <div class="section-heading"><div><span class="eyebrow">HUMAN GATE</span><h3>Required human checks</h3></div></div>
+    <p>Exactly three checks are required. The active reviewer can edit only their own column.</p>
+    <div class="sample-check-actions">
+      <button type="button" data-complete-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000000662">
+        ✓ Check all for this sample
+      </button>
+      <span data-sample-check-state>0 / 3 checks complete</span>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>Question</th><th>Owner</th><th>Human Evaluator</th></tr></thead>
+    <tbody><tr><th>Completed Input, Target, and every Reference review</th><td class="human-cell"><input type="checkbox" data-human-check data-review-role="owner" data-check-id="complete_media_review" data-check-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000000662" aria-label="owner: Completed Input, Target, and every Reference review"></td><td class="human-cell"><input type="checkbox" data-human-check data-review-role="human-evaluator" data-check-id="complete_media_review" data-check-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000000662" aria-label="human-evaluator: Completed Input, Target, and every Reference review"></td></tr><tr><th>Prompt and task semantics agree with the media</th><td class="human-cell"><input type="checkbox" data-human-check data-review-role="owner" data-check-id="prompt_task_semantics" data-check-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000000662" aria-label="owner: Prompt and task semantics agree with the media"></td><td class="human-cell"><input type="checkbox" data-human-check data-review-role="human-evaluator" data-check-id="prompt_task_semantics" data-check-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000000662" aria-label="human-evaluator: Prompt and task semantics agree with the media"></td></tr><tr><th>Metadata and automated results agree</th><td class="human-cell"><input type="checkbox" data-human-check data-review-role="owner" data-check-id="metadata_automated_agreement" data-check-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000000662" aria-label="owner: Metadata and automated results agree"></td><td class="human-cell"><input type="checkbox" data-human-check data-review-role="human-evaluator" data-check-id="metadata_automated_agreement" data-check-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000000662" aria-label="human-evaluator: Metadata and automated results agree"></td></tr></tbody></table></div>
+  </section>
+</article>
+<article class="sample" data-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000001556">
+  <header class="sample-head">
+    <div>
+      <span class="eyebrow">SAMPLE 08</span>
+      <h2>Task_355_reference_guided_isolated_sign_word_caption_overlay_000001556</h2>
+      <div class="chips"><span class="chip">middle-vocabulary</span><span class="chip">label:jeans</span><span class="chip">caption-chars:5</span><span class="chip">participant-count:18</span><span class="chip">official-game-train</span></div>
+    </div>
+    <span class="completion" data-completion>Required media not completed</span>
+  </header>
+  <p class="selection"><b>Source:</b> Georgia Tech PopSign ASL v1.0 · <code>jeans/gtsignstudy4a.8048-jeans-2023_01_27_15_42_53.445-0.mp4</code><br>
+    <b>Selection:</b> Middle alphabetic vocabulary cell</p>
+  <section class="media-section">
+    <div class="section-heading"><div><span class="eyebrow">CONDITIONING ASSETS</span><h3>References</h3></div><span class="count-badge">1</span></div>
+    <div class="references"><figure class="reference"><figcaption><span class="media-label">REFERENCE 01</span><span>reference/word_card.png · image/png · 35,877 bytes</span></figcaption><img loading="lazy" src="https://github.com/Asysama/rv2v-task355-review/releases/download/gate-b-run-77990c45d93c/Task_355_reference_guided_isolated_sign_word_caption_overlay_000001556--reference--word_card.png" alt="reference/word_card.png" data-reference-kind="image"></figure></div>
+  </section>
+  <div class="playbar">
+    <button class="primary" type="button" data-start-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000001556">Start complete review</button>
+    <span data-play-status>Reference videos, Input, and Target are not completed.</span>
+  </div>
+  <section class="media-section">
+    <div class="section-heading"><div><span class="eyebrow">VIDEO PAIR</span><h3>Input / Target</h3></div></div>
+    <div class="pair comparison">
+    <figure><figcaption><span class="media-label">INPUT</span><span>294 frames · 1944×2592 · 120.0 fps</span></figcaption><video controls playsinline preload="metadata" src="https://github.com/Asysama/rv2v-task355-review/releases/download/gate-b-run-77990c45d93c/Task_355_reference_guided_isolated_sign_word_caption_overlay_000001556--input_video.mp4" data-media-id="Task_355_reference_guided_isolated_sign_word_caption_overlay_000001556:input" data-sample-id="Task_355_reference_guided_isolated_sign_word_caption_overlay_000001556" data-role="input"></video></figure>
+    
+    <figure><figcaption><span class="media-label">GROUND-TRUTH TARGET</span><span>evaluator-only · 294 frames · 1944×2592 · 120.0 fps</span></figcaption><video controls playsinline preload="metadata" src="https://github.com/Asysama/rv2v-task355-review/releases/download/gate-b-run-77990c45d93c/Task_355_reference_guided_isolated_sign_word_caption_overlay_000001556--target_video.mp4" data-media-id="Task_355_reference_guided_isolated_sign_word_caption_overlay_000001556:target" data-sample-id="Task_355_reference_guided_isolated_sign_word_caption_overlay_000001556" data-role="target"></video></figure>
+    </div>
+    
+  </section>
+  <section class="prompt"><span>EXACT PROMPT</span><p>Preserve the complete Input video, including its timing, framing, and scene. Overlay the exact English word shown in reference/word_card.png as the same readable bottom caption throughout the video. Do not add, remove, or alter anything outside that caption overlay.</p></section>
+  <section class="cues"><b>Watch for</b><ol><li>Read the complete Reference card before playback and match its word exactly to the Target caption.</li><li>Confirm Input and Target remain synchronized for the entire isolated sign.</li><li>Inspect the area above the bottom caption for any unintended scene change.</li></ol></section>
+  <details><summary>Complete exact metadata.json</summary><pre>{
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;sample_id&quot;: &quot;Task_355_reference_guided_isolated_sign_word_caption_overlay_000001556&quot;,
+  &quot;task&quot;: {
+    &quot;id&quot;: &quot;Task_355&quot;,
+    &quot;name&quot;: &quot;reference_guided_isolated_sign_word_caption_overlay&quot;,
+    &quot;modality&quot;: &quot;rv2v&quot;
+  },
+  &quot;source&quot;: {
+    &quot;dataset&quot;: &quot;Georgia Tech PopSign ASL v1.0&quot;,
+    &quot;split&quot;: &quot;game/train&quot;,
+    &quot;sample_id&quot;: &quot;jeans/gtsignstudy4a.8048-jeans-2023_01_27_15_42_53.445-0.mp4&quot;,
+    &quot;uri&quot;: &quot;generator://signdata.cc.gatech.edu/popsign_v1_0/game/train/jeans.tar#gtsignstudy4a.8048-jeans-2023_01_27_15_42_53.445-0.mp4&quot;
+  },
+  &quot;media&quot;: {
+    &quot;input&quot;: {
+      &quot;file&quot;: &quot;input_video.mp4&quot;,
+      &quot;width&quot;: 1944,
+      &quot;height&quot;: 2592,
+      &quot;fps&quot;: 120.0,
+      &quot;num_frames&quot;: 294
+    },
+    &quot;target&quot;: {
+      &quot;file&quot;: &quot;target_video.mp4&quot;,
+      &quot;width&quot;: 1944,
+      &quot;height&quot;: 2592,
+      &quot;fps&quot;: 120.0,
+      &quot;num_frames&quot;: 294
+    }
+  },
+  &quot;reference&quot;: {
+    &quot;directory&quot;: &quot;reference&quot;,
+    &quot;assets&quot;: [
+      {
+        &quot;path&quot;: &quot;reference/word_card.png&quot;,
+        &quot;mime_type&quot;: &quot;image/png&quot;,
+        &quot;bytes&quot;: 35877,
+        &quot;sha256&quot;: &quot;d24e884a89ce6aa39ea0d81b4ab730fdb76f4c86365748f3d9bd948ff67460a4&quot;,
+        &quot;properties&quot;: {
+          &quot;width&quot;: 1944,
+          &quot;height&quot;: 518
+        }
+      }
+    ]
+  },
+  &quot;pipeline&quot;: {
+    &quot;name&quot;: &quot;task355-popsign-word-caption-overlay&quot;,
+    &quot;version&quot;: &quot;0.1.0&quot;,
+    &quot;commit&quot;: &quot;f240e9544338a511e3aa1b972a7ea71aba3772b7&quot;
+  },
+  &quot;optional&quot;: {
+    &quot;source_inventory_sha256&quot;: &quot;5873fd659e19708c3d0145b13e6ae14989f730562215eb774f8deaa2b434c1c5&quot;,
+    &quot;source_catalog_sha256&quot;: &quot;5f3eebe5edf7b03d1544c3d47760cadbdd962451fc9d7053587cc023b019889b&quot;,
+    &quot;source_page_sha256&quot;: &quot;a38c19b906b23506fa0a29002f105d977917889ddb161634f5717b4ed38ccd15&quot;,
+    &quot;source_tar_etag&quot;: &quot;2655918799&quot;,
+    &quot;source_tar_content_length&quot;: 1313873920,
+    &quot;source_original_member&quot;: &quot;gtsignstudy4a.8048-jeans-2023_01_27_15_42_53.445-0.mp4&quot;,
+    &quot;source_preview_name&quot;: &quot;62-jeans.mp4&quot;,
+    &quot;anonymous_participant_id&quot;: &quot;gtsignstudy4a.8048&quot;,
+    &quot;official_sign_slug&quot;: &quot;jeans&quot;,
+    &quot;display_label&quot;: &quot;JEANS&quot;,
+    &quot;caption_card_height&quot;: 518,
+    &quot;input_video_sha256&quot;: &quot;c84704cd25e382b74d06ac82dade9638094dbab207573ef90411abb0f4852369&quot;,
+    &quot;decoded_frame_count&quot;: 294,
+    &quot;outside_overlay_max_channel_delta&quot;: 3,
+    &quot;changed_overlay_pixels&quot;: 296055639
+  },
+  &quot;identity&quot;: {
+    &quot;sample_fingerprint&quot;: &quot;fe075e93ba215c3953a3958eddfbff975714400961bfe8753288c243c0e68f8a&quot;
+  }
+}
+</pre></details>
+  <details><summary>Per-sample automated checks</summary><ul class="check-list"><li><b>metadata-1.0: PASS</b> — Canonical Metadata 1.0 validation passed.</li><li><b>full-frame-overlay: PASS</b> — Every decoded frame preserves the scene above the caption overlay.</li><li><b>s3-exact-version-readback: PASS</b> — All five sample objects passed exact-VersionId byte readback.</li></ul></details>
+  <section class="human-checklist">
+    <div class="section-heading"><div><span class="eyebrow">HUMAN GATE</span><h3>Required human checks</h3></div></div>
+    <p>Exactly three checks are required. The active reviewer can edit only their own column.</p>
+    <div class="sample-check-actions">
+      <button type="button" data-complete-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000001556">
+        ✓ Check all for this sample
+      </button>
+      <span data-sample-check-state>0 / 3 checks complete</span>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>Question</th><th>Owner</th><th>Human Evaluator</th></tr></thead>
+    <tbody><tr><th>Completed Input, Target, and every Reference review</th><td class="human-cell"><input type="checkbox" data-human-check data-review-role="owner" data-check-id="complete_media_review" data-check-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000001556" aria-label="owner: Completed Input, Target, and every Reference review"></td><td class="human-cell"><input type="checkbox" data-human-check data-review-role="human-evaluator" data-check-id="complete_media_review" data-check-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000001556" aria-label="human-evaluator: Completed Input, Target, and every Reference review"></td></tr><tr><th>Prompt and task semantics agree with the media</th><td class="human-cell"><input type="checkbox" data-human-check data-review-role="owner" data-check-id="prompt_task_semantics" data-check-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000001556" aria-label="owner: Prompt and task semantics agree with the media"></td><td class="human-cell"><input type="checkbox" data-human-check data-review-role="human-evaluator" data-check-id="prompt_task_semantics" data-check-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000001556" aria-label="human-evaluator: Prompt and task semantics agree with the media"></td></tr><tr><th>Metadata and automated results agree</th><td class="human-cell"><input type="checkbox" data-human-check data-review-role="owner" data-check-id="metadata_automated_agreement" data-check-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000001556" aria-label="owner: Metadata and automated results agree"></td><td class="human-cell"><input type="checkbox" data-human-check data-review-role="human-evaluator" data-check-id="metadata_automated_agreement" data-check-sample="Task_355_reference_guided_isolated_sign_word_caption_overlay_000001556" aria-label="human-evaluator: Metadata and automated results agree"></td></tr></tbody></table></div>
+  </section>
+</article>
+  <section class="decision" id="review-decision">
+    <div class="decision-head">
+      <h2>One decision</h2>
+      <button type="button" id="decision-toggle" aria-expanded="true"
+        aria-controls="decision-body" title="Collapse decision panel">Collapse</button>
+    </div>
+    <div class="decision-body" id="decision-body">
+      <p><b>Does every Target preserve the complete Input and add exactly the Reference word as a readable bottom caption, with no unintended change elsewhere?</b></p>
+      <p><span id="complete-count">0</span> / 8 samples fully played;
+        <span id="check-count">0</span> / 24
+        required checks complete for the active role. PASS/FAIL remain disabled
+        until all three checks are complete for every sample.</p>
+      <div class="decision-controls">
+        <button type="button" id="pass" disabled>PASS</button>
+        <button type="button" id="fail" disabled>FAIL</button>
+        <button type="button" id="export" disabled>Export evidence-bound response</button>
+        <span id="decision-state">No decision selected.</span>
+      </div>
+    </div>
+  </section>
+  <button type="button" class="next-incomplete" id="next-incomplete"
+    aria-label="Go to nearest incomplete review item"
+    title="Go to nearest incomplete review item">⌖</button>
+  <span class="sr-only" id="review-nav-status" role="status" aria-live="polite"></span>
+  <p class="footer-note">RV2V Workflow 3.5.1 · Reference-aware common human review</p>
+</main>
+<script>
+(() => {
+  "use strict";
+  const config = {"workflow":"engineering-workflow/3.5.0","evidenceDigest":"a3b52c2c6eabba1b5ed11b9e2a6234847768f32fc5ca10c2db442c626398f7fd","repository":"hipo-dev/rv2v-reasoning","pullRequest":58,"headCommit":"f240e9544338a511e3aa1b972a7ea71aba3772b7","sampleIds":["Task_355_reference_guided_isolated_sign_word_caption_overlay_000002760","Task_355_reference_guided_isolated_sign_word_caption_overlay_000002270","Task_355_reference_guided_isolated_sign_word_caption_overlay_000001148","Task_355_reference_guided_isolated_sign_word_caption_overlay_000000840","Task_355_reference_guided_isolated_sign_word_caption_overlay_000000090","Task_355_reference_guided_isolated_sign_word_caption_overlay_000002913","Task_355_reference_guided_isolated_sign_word_caption_overlay_000000662","Task_355_reference_guided_isolated_sign_word_caption_overlay_000001556"],"mediaBySample":{"Task_355_reference_guided_isolated_sign_word_caption_overlay_000002760":["Task_355_reference_guided_isolated_sign_word_caption_overlay_000002760:input","Task_355_reference_guided_isolated_sign_word_caption_overlay_000002760:target"],"Task_355_reference_guided_isolated_sign_word_caption_overlay_000002270":["Task_355_reference_guided_isolated_sign_word_caption_overlay_000002270:input","Task_355_reference_guided_isolated_sign_word_caption_overlay_000002270:target"],"Task_355_reference_guided_isolated_sign_word_caption_overlay_000001148":["Task_355_reference_guided_isolated_sign_word_caption_overlay_000001148:input","Task_355_reference_guided_isolated_sign_word_caption_overlay_000001148:target"],"Task_355_reference_guided_isolated_sign_word_caption_overlay_000000840":["Task_355_reference_guided_isolated_sign_word_caption_overlay_000000840:input","Task_355_reference_guided_isolated_sign_word_caption_overlay_000000840:target"],"Task_355_reference_guided_isolated_sign_word_caption_overlay_000000090":["Task_355_reference_guided_isolated_sign_word_caption_overlay_000000090:input","Task_355_reference_guided_isolated_sign_word_caption_overlay_000000090:target"],"Task_355_reference_guided_isolated_sign_word_caption_overlay_000002913":["Task_355_reference_guided_isolated_sign_word_caption_overlay_000002913:input","Task_355_reference_guided_isolated_sign_word_caption_overlay_000002913:target"],"Task_355_reference_guided_isolated_sign_word_caption_overlay_000000662":["Task_355_reference_guided_isolated_sign_word_caption_overlay_000000662:input","Task_355_reference_guided_isolated_sign_word_caption_overlay_000000662:target"],"Task_355_reference_guided_isolated_sign_word_caption_overlay_000001556":["Task_355_reference_guided_isolated_sign_word_caption_overlay_000001556:input","Task_355_reference_guided_isolated_sign_word_caption_overlay_000001556:target"]},"startMediaBySample":{"Task_355_reference_guided_isolated_sign_word_caption_overlay_000002760":["Task_355_reference_guided_isolated_sign_word_caption_overlay_000002760:input","Task_355_reference_guided_isolated_sign_word_caption_overlay_000002760:target"],"Task_355_reference_guided_isolated_sign_word_caption_overlay_000002270":["Task_355_reference_guided_isolated_sign_word_caption_overlay_000002270:input","Task_355_reference_guided_isolated_sign_word_caption_overlay_000002270:target"],"Task_355_reference_guided_isolated_sign_word_caption_overlay_000001148":["Task_355_reference_guided_isolated_sign_word_caption_overlay_000001148:input","Task_355_reference_guided_isolated_sign_word_caption_overlay_000001148:target"],"Task_355_reference_guided_isolated_sign_word_caption_overlay_000000840":["Task_355_reference_guided_isolated_sign_word_caption_overlay_000000840:input","Task_355_reference_guided_isolated_sign_word_caption_overlay_000000840:target"],"Task_355_reference_guided_isolated_sign_word_caption_overlay_000000090":["Task_355_reference_guided_isolated_sign_word_caption_overlay_000000090:input","Task_355_reference_guided_isolated_sign_word_caption_overlay_000000090:target"],"Task_355_reference_guided_isolated_sign_word_caption_overlay_000002913":["Task_355_reference_guided_isolated_sign_word_caption_overlay_000002913:input","Task_355_reference_guided_isolated_sign_word_caption_overlay_000002913:target"],"Task_355_reference_guided_isolated_sign_word_caption_overlay_000000662":["Task_355_reference_guided_isolated_sign_word_caption_overlay_000000662:input","Task_355_reference_guided_isolated_sign_word_caption_overlay_000000662:target"],"Task_355_reference_guided_isolated_sign_word_caption_overlay_000001556":["Task_355_reference_guided_isolated_sign_word_caption_overlay_000001556:input","Task_355_reference_guided_isolated_sign_word_caption_overlay_000001556:target"]},"pairBySample":{"Task_355_reference_guided_isolated_sign_word_caption_overlay_000002760":["Task_355_reference_guided_isolated_sign_word_caption_overlay_000002760:input","Task_355_reference_guided_isolated_sign_word_caption_overlay_000002760:target"],"Task_355_reference_guided_isolated_sign_word_caption_overlay_000002270":["Task_355_reference_guided_isolated_sign_word_caption_overlay_000002270:input","Task_355_reference_guided_isolated_sign_word_caption_overlay_000002270:target"],"Task_355_reference_guided_isolated_sign_word_caption_overlay_000001148":["Task_355_reference_guided_isolated_sign_word_caption_overlay_000001148:input","Task_355_reference_guided_isolated_sign_word_caption_overlay_000001148:target"],"Task_355_reference_guided_isolated_sign_word_caption_overlay_000000840":["Task_355_reference_guided_isolated_sign_word_caption_overlay_000000840:input","Task_355_reference_guided_isolated_sign_word_caption_overlay_000000840:target"],"Task_355_reference_guided_isolated_sign_word_caption_overlay_000000090":["Task_355_reference_guided_isolated_sign_word_caption_overlay_000000090:input","Task_355_reference_guided_isolated_sign_word_caption_overlay_000000090:target"],"Task_355_reference_guided_isolated_sign_word_caption_overlay_000002913":["Task_355_reference_guided_isolated_sign_word_caption_overlay_000002913:input","Task_355_reference_guided_isolated_sign_word_caption_overlay_000002913:target"],"Task_355_reference_guided_isolated_sign_word_caption_overlay_000000662":["Task_355_reference_guided_isolated_sign_word_caption_overlay_000000662:input","Task_355_reference_guided_isolated_sign_word_caption_overlay_000000662:target"],"Task_355_reference_guided_isolated_sign_word_caption_overlay_000001556":["Task_355_reference_guided_isolated_sign_word_caption_overlay_000001556:input","Task_355_reference_guided_isolated_sign_word_caption_overlay_000001556:target"]},"mode":"synchronized","hasModelPredictions":false};
+  const roles = ["owner", "human-evaluator"];
+  const checkIds = [
+    "complete_media_review",
+    "prompt_task_semantics",
+    "metadata_automated_agreement"
+  ];
+  let activeRole = "owner";
+  let officialOwner = null;
+
+  const emptyRole = () => ({played: {}, checks: {}, decision: null, notes: "", createdAt: null});
+  const key = role => `rv2v-review:${config.evidenceDigest}:${role}`;
+  function load(role) {
+    try {
+      const value = JSON.parse(localStorage.getItem(key(role)) || "null");
+      return value && typeof value === "object" ? {...emptyRole(), ...value} : emptyRole();
+    } catch (_) { return emptyRole(); }
+  }
+  const states = {owner: load("owner"), "human-evaluator": load("human-evaluator")};
+  const cards = [...document.querySelectorAll("[data-sample]")];
+  const uiKey = `rv2v-review-ui:${config.evidenceDigest}`;
+  let uiState = {};
+  try { uiState = JSON.parse(localStorage.getItem(uiKey) || "{}"); }
+  catch (_) { uiState = {}; }
+  const admitted = role => role === "owner" || Boolean(officialOwner);
+  const save = role => localStorage.setItem(key(role), JSON.stringify(states[role]));
+  const checkKey = (sampleId, checkId) => `${sampleId}:${checkId}`;
+  const officialOwnerItem = sampleId => officialOwner?.checklist?.find(
+    item => item.sample_id === sampleId
+  );
+  const checkValue = (role, sampleId, checkId) => role === "owner" && officialOwner
+    ? officialOwnerItem(sampleId)?.checks?.[checkId] === true
+    : states[role].checks[checkKey(sampleId, checkId)] === true;
+  const mediaComplete = (role, sampleId) =>
+    role === "owner" && officialOwner
+      ? checkValue(role, sampleId, "complete_media_review")
+      : config.mediaBySample[sampleId].every(
+        mediaId => states[role].played[mediaId] === true
+      );
+  const checklist = role => config.sampleIds.map(sampleId => ({
+    sample_id: sampleId,
+    checks: Object.fromEntries(checkIds.map(checkId => [
+      checkId,
+      checkValue(role, sampleId, checkId)
+    ]))
+  }));
+  const checklistComplete = role => checklist(role).every(item =>
+    checkIds.every(checkId => item.checks[checkId] === true)
+  );
+  const roleLabel = role => role === "owner" ? "Owner" : "Human Evaluator";
+
+  const decisionPanel = document.getElementById("review-decision");
+  const decisionToggle = document.getElementById("decision-toggle");
+  function setDecisionCollapsed(collapsed) {
+    uiState.decisionCollapsed = Boolean(collapsed);
+    decisionPanel.classList.toggle("is-collapsed", uiState.decisionCollapsed);
+    decisionToggle.setAttribute("aria-expanded", String(!uiState.decisionCollapsed));
+    decisionToggle.setAttribute(
+      "title",
+      uiState.decisionCollapsed ? "Open decision panel" : "Collapse decision panel"
+    );
+    decisionToggle.setAttribute(
+      "aria-label",
+      uiState.decisionCollapsed ? "Open decision panel" : "Collapse decision panel"
+    );
+    decisionToggle.textContent = uiState.decisionCollapsed ? "✎" : "Collapse";
+    try { localStorage.setItem(uiKey, JSON.stringify(uiState)); } catch (_) {}
+  }
+
+  const distanceFromViewport = element => {
+    const rect = element.getBoundingClientRect();
+    if (rect.bottom < 0) return -rect.bottom;
+    if (rect.top > window.innerHeight) return rect.top - window.innerHeight;
+    return Math.abs((rect.top + rect.bottom) / 2 - window.innerHeight / 2) / 1000;
+  };
+  function nearestIncomplete() {
+    const status = document.getElementById("review-nav-status");
+    if (!admitted(activeRole)) {
+      status.textContent = `${roleLabel(activeRole)} review is currently locked.`;
+      return null;
+    }
+    const candidates = [];
+    cards.forEach((card, order) => {
+      const sampleId = card.dataset.sample;
+      if (!mediaComplete(activeRole, sampleId)) {
+        candidates.push({
+          element: card.querySelector(".playbar"),
+          label: `${sampleId} complete playback`,
+          order
+        });
+        return;
+      }
+      const box = checkIds.map(checkId => card.querySelector(
+        `[data-human-check][data-review-role="${activeRole}"]`+
+        `[data-check-id="${checkId}"]`
+      )).find(candidate => candidate && !candidate.checked);
+      if (box) candidates.push({
+        element: box.closest("tr"),
+        label: `${sampleId} · ${box.getAttribute("aria-label")}`,
+        order
+      });
+    });
+    if (!candidates.length) {
+      status.textContent = `All required ${roleLabel(activeRole)} review items are complete.`;
+      return null;
+    }
+    candidates.sort((left, right) =>
+      distanceFromViewport(left.element) - distanceFromViewport(right.element)
+      || left.order - right.order
+    );
+    const selected = candidates[0];
+    selected.element.scrollIntoView({
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      block: "center"
+    });
+    selected.element.setAttribute("tabindex", "-1");
+    selected.element.focus({preventScroll: true});
+    selected.element.classList.remove("review-focus");
+    void selected.element.offsetWidth;
+    selected.element.classList.add("review-focus");
+    setTimeout(() => {
+      selected.element.classList.remove("review-focus");
+      selected.element.removeAttribute("tabindex");
+    }, 1400);
+    status.textContent = `Moved to nearest incomplete item: ${selected.label}.`;
+    return selected.element;
+  }
+
+  function render() {
+    let playedCount = 0;
+    document.querySelectorAll("[data-sample]").forEach(card => {
+      const sampleId = card.dataset.sample;
+      const complete = mediaComplete(activeRole, sampleId);
+      if (complete) playedCount += 1;
+      const badge = card.querySelector("[data-completion]");
+      badge.textContent = complete
+        ? `${roleLabel(activeRole)} complete playback recorded`
+        : `${roleLabel(activeRole)} has not completed required media`;
+      badge.classList.toggle("done", complete);
+      card.querySelector("[data-play-status]").textContent = complete
+        ? (config.hasModelPredictions
+          ? "Reference videos, Input, Model Prediction, and Ground-truth Target completed."
+          : "Reference videos, Input, and Target completed.")
+        : (config.hasModelPredictions
+          ? "Reference videos, Input, Model Prediction, and Ground-truth Target are not completed."
+          : "Reference videos, Input, and Target are not completed.");
+    });
+    document.querySelectorAll("[data-human-check]").forEach(box => {
+      const role = box.dataset.reviewRole;
+      const sampleId = box.dataset.checkSample;
+      const checkId = box.dataset.checkId;
+      box.checked = checkValue(role, sampleId, checkId);
+      const mediaBlocked = checkId === "complete_media_review" && !mediaComplete(role, sampleId);
+      box.disabled = (role === "owner" && Boolean(officialOwner))
+        || role !== activeRole || !admitted(role) || mediaBlocked;
+    });
+    document.querySelectorAll("[data-complete-sample]").forEach(button => {
+      const sampleId = button.dataset.completeSample;
+      const completed = checkIds.filter(checkId =>
+        checkValue(activeRole, sampleId, checkId)
+      ).length;
+      const allComplete = completed === checkIds.length;
+      const officialOwnerActive = activeRole === "owner" && Boolean(officialOwner);
+      button.disabled = !admitted(activeRole)
+        || officialOwnerActive
+        || !mediaComplete(activeRole, sampleId)
+        || allComplete;
+      button.classList.toggle("done", allComplete);
+      button.textContent = allComplete
+        ? "✓ Sample checks complete"
+        : "✓ Check all for this sample";
+      button.parentElement.querySelector("[data-sample-check-state]").textContent =
+        `${completed} / ${checkIds.length} checks complete`;
+    });
+    document.querySelectorAll("[data-role-select]").forEach(button => {
+      button.setAttribute("aria-pressed", String(button.dataset.roleSelect === activeRole));
+      button.classList.toggle("active", button.dataset.roleSelect === activeRole);
+    });
+    const officialOwnerActive = activeRole === "owner" && Boolean(officialOwner);
+    const state = officialOwnerActive
+      ? {
+          decision: officialOwner.result,
+          notes: officialOwner.notes || "",
+          createdAt: officialOwner.recorded_at_utc || officialOwner.review_exported_at_utc || null
+        }
+      : states[activeRole];
+    const completedChecks = checklist(activeRole)
+      .flatMap(item => Object.values(item.checks)).filter(Boolean).length;
+    const canDecide = admitted(activeRole) && !officialOwnerActive
+      && checklistComplete(activeRole);
+    document.getElementById("pass").disabled = !canDecide;
+    document.getElementById("fail").disabled = !canDecide;
+    document.getElementById("export").disabled =
+      officialOwnerActive || !state.decision
+      || !checklistComplete(activeRole);
+    document.getElementById("complete-count").textContent = playedCount;
+    document.getElementById("check-count").textContent = completedChecks;
+    document.getElementById("pass").classList.toggle("selected", state.decision === "PASS");
+    document.getElementById("fail").classList.toggle("selected", state.decision === "FAIL");
+    document.getElementById("decision-state").textContent = state.decision
+      ? `${state.decision} selected.`
+      : "No decision selected.";
+    document.getElementById("role-state").textContent = admitted(activeRole)
+      ? `${roleLabel(activeRole)} · local draft`
+      : "Human Evaluator is locked until an official Owner PASS is imported.";
+  }
+
+  function setRole(role) {
+    if (!roles.includes(role)) throw new Error("invalid review role");
+    if (!admitted(role)) {
+      document.getElementById("role-state").textContent =
+        "Human Evaluator is locked until an official Owner PASS is imported.";
+      return {admitted: false, role: activeRole};
+    }
+    activeRole = role;
+    render();
+    return {admitted: true, role};
+  }
+
+  function importAttestation(record) {
+    if (!record || record.schema_version !== "rv2v-human-attestation/1") throw new Error("invalid Owner attestation schema");
+    const expected = {
+      role: "owner",
+      result: "PASS",
+      repository: config.repository,
+      pull_request: config.pullRequest,
+      current_head: config.headCommit,
+      evidence_digest: config.evidenceDigest
+    };
+    for (const [field, value] of Object.entries(expected)) {
+      if (record[field] !== value) throw new Error(`Owner attestation ${field} differs`);
+    }
+    if (JSON.stringify(record.reviewed_sample_ids) !== JSON.stringify(config.sampleIds)) throw new Error("Owner sample order differs");
+    if (!Array.isArray(record.checklist) || !record.checklist.every((item, index) =>
+      item.sample_id === config.sampleIds[index]
+      && checkIds.every(checkId => item.checks?.[checkId] === true)
+    )) throw new Error("Owner checklist is incomplete");
+    officialOwner = record;
+    render();
+    return {imported: true, evidence_digest: config.evidenceDigest};
+  }
+
+  function state() {
+    const officialOwnerActive = activeRole === "owner" && Boolean(officialOwner);
+    const value = officialOwnerActive
+      ? {
+          decision: officialOwner.result,
+          notes: officialOwner.notes || "",
+          createdAt: officialOwner.recorded_at_utc || officialOwner.review_exported_at_utc || null
+        }
+      : states[activeRole];
+    return {
+      schema_version: "rv2v-browser-review-state/1",
+      workflow: config.workflow,
+      role: activeRole,
+      evidence_digest: config.evidenceDigest,
+      repository: config.repository,
+      pull_request: config.pullRequest,
+      head_commit: config.headCommit,
+      playback_mode: config.mode,
+      played_sample_count: config.sampleIds.filter(id => mediaComplete(activeRole, id)).length,
+      checklist: checklist(activeRole),
+      decision: value.decision,
+      notes: officialOwnerActive ? (value.notes || "") : "",
+      official_owner_pass: Boolean(officialOwner),
+      export_ready: Boolean(value.decision)
+        && checklistComplete(activeRole)
+    };
+  }
+
+  function buildExport() {
+    const current = state();
+    if (!current.export_ready) throw new Error("review export is not ready");
+    return {
+      schema_version: "rv2v-review-export/1",
+      workflow: config.workflow,
+      role: activeRole,
+      evidence_digest: config.evidenceDigest,
+      repository: config.repository,
+      pull_request: config.pullRequest,
+      head_commit: config.headCommit,
+      response: current.decision,
+      checklist: current.checklist,
+      notes: current.notes,
+      created_at_utc: states[activeRole].createdAt
+    };
+  }
+
+  let pairSyncing = false;
+  const synchronizedVideos = video => {
+    const pair = config.pairBySample[video.dataset.sampleId] || [];
+    if (!pair.includes(video.dataset.mediaId)) return [];
+    return pair.filter(id => id !== video.dataset.mediaId)
+      .map(id => document.querySelector(`[data-media-id="${CSS.escape(id)}"]`))
+      .filter(Boolean);
+  };
+  const synchronizePair = (video, action) => {
+    if (config.mode !== "synchronized" || pairSyncing) return;
+    const others = synchronizedVideos(video);
+    if (!others.length) return;
+    pairSyncing = true;
+    try {
+      others.forEach(other => {
+        if (Number.isFinite(video.currentTime)
+            && Math.abs((other.currentTime || 0) - video.currentTime) > .08) {
+          other.currentTime = video.currentTime;
+        }
+        if (action === "play") other.play().catch(() => {});
+        if (action === "pause" && !video.ended) other.pause();
+      });
+    } finally {
+      pairSyncing = false;
+    }
+  };
+  document.querySelectorAll("video[data-media-id]").forEach(video => {
+    video.addEventListener("play", () => {
+      video.dataset.playbackRole = activeRole;
+      synchronizePair(video, "play");
+    });
+    video.addEventListener("pause", () => synchronizePair(video, "pause"));
+    video.addEventListener("seeking", () => synchronizePair(video, "seek"));
+    video.addEventListener("timeupdate", () => synchronizePair(video, "time"));
+    video.addEventListener("ended", () => {
+      const role = video.dataset.playbackRole || activeRole;
+      if (role === "owner" && officialOwner) {
+        render();
+        return;
+      }
+      states[role].played[video.dataset.mediaId] = true;
+      save(role);
+      if (config.mode === "continuation") {
+        const sequence = config.startMediaBySample[video.dataset.sampleId];
+        const currentIndex = sequence.indexOf(video.dataset.mediaId);
+        const nextId = currentIndex >= 0 ? sequence[currentIndex + 1] : null;
+        if (nextId) document.querySelector(`[data-media-id="${CSS.escape(nextId)}"]`)?.play().catch(() => {});
+      }
+      render();
+    });
+  });
+  document.querySelectorAll("[data-start-sample]").forEach(button => {
+    button.addEventListener("click", () => {
+      const media = config.startMediaBySample[button.dataset.startSample]
+        .map(id => document.querySelector(`[data-media-id="${CSS.escape(id)}"]`));
+      const selected = config.mode === "continuation" ? media.slice(0, 1) : media;
+      selected.forEach(video => video?.play().catch(() => {}));
+    });
+  });
+  document.querySelectorAll("[data-human-check]").forEach(box => {
+    box.addEventListener("change", () => {
+      const role = box.dataset.reviewRole;
+      if (role === "owner" && officialOwner) {
+        render();
+        return;
+      }
+      states[role].checks[checkKey(box.dataset.checkSample, box.dataset.checkId)] = box.checked;
+      save(role);
+      render();
+    });
+  });
+  document.querySelectorAll("[data-complete-sample]").forEach(button => {
+    button.addEventListener("click", () => {
+      const sampleId = button.dataset.completeSample;
+      if (!admitted(activeRole) || (activeRole === "owner" && officialOwner)) return;
+      if (!mediaComplete(activeRole, sampleId)) {
+        throw new Error("Complete all required media before checking this sample.");
+      }
+      for (const checkId of checkIds) {
+        states[activeRole].checks[checkKey(sampleId, checkId)] = true;
+      }
+      save(activeRole);
+      render();
+    });
+  });
+  document.querySelectorAll("[data-role-select]").forEach(button =>
+    button.addEventListener("click", () => setRole(button.dataset.roleSelect))
+  );
+  decisionToggle.addEventListener("click", () => {
+    setDecisionCollapsed(!decisionPanel.classList.contains("is-collapsed"));
+  });
+  document.getElementById("next-incomplete").addEventListener("click", nearestIncomplete);
+  document.getElementById("import-attestation").addEventListener("change", async event => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    try {
+      importAttestation(JSON.parse(await file.text()));
+      document.getElementById("role-state").textContent =
+        "Official Owner PASS imported; Human Evaluator is now available.";
+    } catch (error) {
+      document.getElementById("role-state").textContent = error.message;
+      event.target.value = "";
+    }
+  });
+  for (const decision of ["PASS", "FAIL"]) {
+    document.getElementById(decision.toLowerCase()).addEventListener("click", () => {
+      if (activeRole === "owner" && officialOwner) {
+        throw new Error("official Owner decision is read-only");
+      }
+      if (!checklistComplete(activeRole)) throw new Error("checklist is incomplete");
+      states[activeRole].decision = decision;
+      states[activeRole].createdAt = new Date().toISOString();
+      save(activeRole);
+      render();
+    });
+  }
+  document.getElementById("export").addEventListener("click", () => {
+    const payload = JSON.stringify(buildExport(), null, 2) + "\n";
+    const url = URL.createObjectURL(new Blob([payload], {type: "application/json"}));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `rv2v-${activeRole}-${config.evidenceDigest}.json`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 0);
+  });
+  window.rv2vReview = {setRole, nearestIncomplete, importAttestation, buildExport};
+  window.rv2vReviewState = state;
+  setDecisionCollapsed(Boolean(uiState.decisionCollapsed));
+  render();
+})();
+</script>
+</body>
+</html>
