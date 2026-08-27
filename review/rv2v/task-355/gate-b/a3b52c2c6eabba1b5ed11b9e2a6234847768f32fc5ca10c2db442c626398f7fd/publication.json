@@ -1,0 +1,18 @@
+{
+  "schema_version": "rv2v-publication-receipt/1",
+  "workflow": "engineering-workflow/3.5.0",
+  "stage": "gate-b",
+  "repository": "hipo-dev/rv2v-reasoning",
+  "pull_request": 58,
+  "head_commit": "f240e9544338a511e3aa1b972a7ea71aba3772b7",
+  "evidence_digest": "a3b52c2c6eabba1b5ed11b9e2a6234847768f32fc5ca10c2db442c626398f7fd",
+  "hosted_url": "https://asysama.github.io/rv2v-task355-review/review/rv2v/task-355/gate-b/a3b52c2c6eabba1b5ed11b9e2a6234847768f32fc5ca10c2db442c626398f7fd/index.html",
+  "html_sha256": "27f5ddbcebe805481ed289e1f2ce8b547e0367e24cb02ef845fe80781366b51b",
+  "html_bytes": 127385,
+  "resource_count": 25,
+  "resources_sha256": "104f3276959cc0a70d1a91b7448bde2ba29f029efae6cce0d952b798f4633113",
+  "http_verification_digest": "ce991e0ac0bbc798430d25d851555ce1c15f7b50a9c83cf57c4a9827b0e758db",
+  "http_verified": true,
+  "verified_at_utc": "2026-08-27T11:43:38.761908+00:00",
+  "publication_digest": "a3702facd4cc76394420ddcb8cfe4ba7420f2bb752cf43eb2e794ecb1647fc09"
+}
